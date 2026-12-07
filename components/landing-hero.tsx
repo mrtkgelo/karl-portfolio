@@ -17,6 +17,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import EducationJourney from "@/components/education-journey";
 import ExperienceTimeline from "@/components/experience-timeline";
 import OfflineEditorCanvas from "@/components/offline-editor-canvas";
+import ProjectsSection from "@/components/projects-section";
 
 type Dashboard = "dev" | "offline";
 const colorThemes = ["day", "night", "neutral"] as const;
@@ -174,7 +175,7 @@ export default function LandingHero() {
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               >
-                k
+                k.
               </motion.span>
               <div className="loading-track" aria-hidden="true">
                 <motion.span
@@ -205,11 +206,17 @@ export default function LandingHero() {
           <header
             className={`site-header${isCompact ? " is-compact" : ""}`}
           >
-            <a className="brand" href="#home" aria-label="Karl Marteja, home">
+            <a
+              className="brand"
+              href="#home"
+              aria-label={`${isOffline ? "Kairo Hues" : "Karl Marteja"}, home`}
+            >
               <span className="logo-mark" aria-hidden="true">
-                k
+                k.
               </span>
-              <span className="brand-name">{isOffline ? "KAIRO" : "KARL"}</span>
+              <span className="brand-name">
+                {isOffline ? "KAIRO.HUES" : "KARL MARTEJA"}
+              </span>
             </a>
 
             <nav className="desktop-nav" aria-label="Primary navigation">
@@ -276,7 +283,6 @@ export default function LandingHero() {
               <ExperienceTimeline />
             )}
           </section>
-
           {!isOffline && (
             <section
               className="next-section education-section-shell"
@@ -287,6 +293,7 @@ export default function LandingHero() {
               <EducationJourney />
             </section>
           )}
+          {!isOffline && <ProjectsSection />}
         </main>
       </>
     </MotionConfig>
