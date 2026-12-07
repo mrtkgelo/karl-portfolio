@@ -14,6 +14,7 @@ import {
   useReducedMotion,
 } from "motion/react";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import EducationJourney from "@/components/education-journey";
 import ExperienceTimeline from "@/components/experience-timeline";
 import OfflineEditorCanvas from "@/components/offline-editor-canvas";
 
@@ -275,6 +276,17 @@ export default function LandingHero() {
               <ExperienceTimeline />
             )}
           </section>
+
+          {!isOffline && (
+            <section
+              className="next-section education-section-shell"
+              id="education"
+              aria-labelledby="education-title"
+            >
+              <div className="experience-glow" aria-hidden="true" />
+              <EducationJourney />
+            </section>
+          )}
         </main>
       </>
     </MotionConfig>
