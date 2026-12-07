@@ -14,9 +14,11 @@ export default function SiteNav() {
   const links = isPlay
     ? [{ label: "Collections", href: "#collections" }]
     : [
-        { label: "Work", href: "/#work" },
-        { label: "Approach", href: "/#approach" },
+        { label: "Projects", href: "/#projects" },
         { label: "About", href: "/#about" },
+        { label: "Skills", href: "/#skills" },
+        { label: "Journey", href: "/#journey" },
+        { label: "Contact", href: "/#contact" },
       ];
 
   const closeMenu = () => setMenuOpen(false);
@@ -25,6 +27,7 @@ export default function SiteNav() {
     <header className={`site-header${isPlay ? " site-header-play" : ""}`}>
       <div className="nav-container">
         <Link
+          aria-current={!isPlay ? "page" : undefined}
           aria-label="Kairo home"
           className="brand-lockup"
           href="/"
@@ -33,16 +36,15 @@ export default function SiteNav() {
           <span className="brand-mark">k.</span>
           <span className="brand-name">
             KAIRO<span className="brand-period">.</span>
-            <span className="brand-role">DEVELOPER</span>
+            <span className="brand-role">
+              {isPlay ? "KAIRO.HUES" : "DEVELOPER"}
+            </span>
           </span>
         </Link>
 
         <nav aria-label="Main navigation" className="desktop-nav">
           {links.map((link) => (
             <Link
-              aria-current={
-                isPlay ? undefined : link.href === "/#work" ? "location" : undefined
-              }
               className="nav-link"
               href={link.href}
               key={link.label}
@@ -51,7 +53,6 @@ export default function SiteNav() {
             </Link>
           ))}
           <Link
-            aria-current={isPlay ? "page" : undefined}
             className={`mode-switch${isPlay ? " mode-switch-active" : ""}`}
             href={isPlay ? "/" : "/play"}
           >

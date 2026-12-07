@@ -18,9 +18,10 @@ export default function Reveal({
 
   return (
     <motion.div
-      animate={{ opacity: 1, y: 0 }}
       className={className}
       initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.16, margin: "0px 0px -36px 0px" }}
       transition={{
         duration: prefersReducedMotion ? 0 : 0.55,
         delay: prefersReducedMotion ? 0 : delay,
