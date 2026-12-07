@@ -55,6 +55,14 @@ npm run dev
 
 Open http://localhost:3000 in your browser.
 
+## Updating portfolio content
+
+Professional portfolio content is kept in `data/portfolio.ts`. Replace the
+bracketed placeholders with verified personal details. Project repository,
+preview, and image fields are optional; leave them `null` until you have a real
+URL or image to show. Skills, experience, certifications, exploration topics,
+and contact links can be added to their typed collections in that file.
+
 ## Deployment
 
 Deployment is planned using Vercel.
