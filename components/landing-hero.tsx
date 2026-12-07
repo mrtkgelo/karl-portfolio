@@ -14,6 +14,7 @@ import {
   useReducedMotion,
 } from "motion/react";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import ExperienceTimeline from "@/components/experience-timeline";
 import OfflineEditorCanvas from "@/components/offline-editor-canvas";
 
 type Dashboard = "dev" | "offline";
@@ -271,11 +272,7 @@ export default function LandingHero() {
             {isOffline ? (
               <OfflineEditorCanvas />
             ) : (
-              <div className="next-section-inner">
-                <h2 className="next-section-title" id="next-section-title">
-                  {firstSection.label}
-                </h2>
-              </div>
+              <ExperienceTimeline />
             )}
           </section>
         </main>
