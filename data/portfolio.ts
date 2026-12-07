@@ -5,22 +5,41 @@ export type PortfolioLink = {
 
 export type ProjectStatus = "placeholder" | "in-progress" | "complete";
 
+export type ProjectImage = {
+  src: string;
+  alt: string;
+  caption?: string;
+};
+
+export type ProjectCaseStudy = {
+  overview: string | null;
+  motivation: string | null;
+  objectives: string[];
+  contributions: string[];
+  designArchitecture: string | null;
+  implementation: string | null;
+  challenges: string | null;
+  solutions: string[];
+  results: string | null;
+  lessonsLearned: string[];
+  gallery: ProjectImage[];
+};
+
 export type Project = {
-  name: string;
-  description: string;
+  slug: string | null;
+  title: string;
+  summary: string;
+  description: string | null;
   category: string;
   technologies: string[];
   status: ProjectStatus;
+  featured: boolean;
   repositoryUrl: string | null;
-  previewUrl: string | null;
-  previewImage: {
-    src: string;
-    alt: string;
-  } | null;
-  details: {
-    title: string;
-    paragraphs: string[];
-  } | null;
+  liveUrl: string | null;
+  role: string | null;
+  timeline: string | null;
+  thumbnail: ProjectImage | null;
+  caseStudy: ProjectCaseStudy;
 };
 
 export type SkillGroup = {
@@ -94,15 +113,32 @@ export const portfolioContent: PortfolioContent = {
   },
   projects: [
     {
-      name: "[Add project name]",
-      description: "[Add a short description of the project and your role.]",
+      slug: "project-template",
+      title: "[Add project name]",
+      summary: "[Add a short project summary.]",
+      description: null,
       category: "[Add project category]",
       technologies: [],
       status: "placeholder",
+      featured: true,
       repositoryUrl: null,
-      previewUrl: null,
-      previewImage: null,
-      details: null,
+      liveUrl: null,
+      role: null,
+      timeline: null,
+      thumbnail: null,
+      caseStudy: {
+        overview: null,
+        motivation: null,
+        objectives: [],
+        contributions: [],
+        designArchitecture: null,
+        implementation: null,
+        challenges: null,
+        solutions: [],
+        results: null,
+        lessonsLearned: [],
+        gallery: [],
+      },
     },
   ],
   skillGroups: [
@@ -129,3 +165,7 @@ export const portfolioContent: PortfolioContent = {
     links: [],
   },
 };
+
+export function getProjectBySlug(slug: string): Project | undefined {
+  return portfolioContent.projects.find((project) => project.slug === slug);
+}

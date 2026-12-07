@@ -1,5 +1,11 @@
 import Image from "next/image";
-import { ArrowDownRight, ArrowUpRight, Code2 } from "lucide-react";
+import Link from "next/link";
+import {
+  ArrowDownRight,
+  ArrowRight,
+  ArrowUpRight,
+  Code2,
+} from "lucide-react";
 import type { Project } from "@/data/portfolio";
 
 type ProjectCardProps = {
@@ -15,16 +21,17 @@ const statusLabels: Record<Project["status"], string> = {
 
 export default function ProjectCard({ project, index }: ProjectCardProps) {
   return (
-    <article className={`project-card${index === 0 ? " project-card-featured" : ""}`}>
+    <article
+      className={`project-card${project.featured ? " project-card-featured" : ""}`}
+    >
       <div className="project-preview">
-        {project.previewImage ? (
+        {project.thumbnail ? (
           <Image
-            alt={project.previewImage.alt}
+            alt={project.thumbnail.alt}
             className="project-preview-image"
             fill
             sizes="(max-width: 760px) 100vw, 60vw"
-            src={project.previewImage.src}
-            unoptimized
+            src={project.thumbnail.src}
           />
         ) : (
           <div className="project-preview-empty">
@@ -49,8 +56,14 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
       <div className="project-card-content">
         <div className="project-heading-row">
           <div>
-            <p className="project-eyebrow">Featured project</p>
-            <h3>{project.name}</h3>
+            <p className="project-eyebrow">
+              {project.status === "placeholder"
+                ? "Case-study template"
+                : project.featured
+                  ? "Featured project"
+                  : "Selected project"}
+            </p>
+            <h3>{project.title}</h3>
           </div>
           <ArrowDownRight
             aria-hidden="true"
@@ -58,7 +71,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
             size={20}
           />
         </div>
-        <p className="project-description">{project.description}</p>
+        <p className="project-description">{project.summary}</p>
         <ul aria-label="Technologies" className="project-technologies">
           {project.technologies.length > 0 ? (
             project.technologies.map((technology) => (
@@ -76,23 +89,24 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
           ) : (
             <span>[Add project repository URL]</span>
           )}
-          {project.previewUrl ? (
-            <a href={project.previewUrl} rel="noreferrer" target="_blank">
+          {project.liveUrl ? (
+            <a href={project.liveUrl} rel="noreferrer" target="_blank">
               Live preview <ArrowUpRight aria-hidden="true" size={14} />
             </a>
           ) : (
             <span>[Add live preview URL]</span>
           )}
         </div>
-        {project.details && (
-          <details className="project-details">
-            <summary>{project.details.title}</summary>
-            <div>
-              {project.details.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-          </details>
+        {project.slug && (
+          <Link
+            className="project-detail-link"
+            href={`/projects/${project.slug}`}
+          >
+            {project.status === "placeholder"
+              ? "Open case-study template"
+              : "Read case study"}
+            <ArrowRight aria-hidden="true" size={14} />
+          </Link>
         )}
       </div>
     </article>

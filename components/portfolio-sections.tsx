@@ -96,7 +96,11 @@ export function ProjectsSection() {
         </Reveal>
         <div className="project-grid">
           {portfolioContent.projects.map((project, index) => (
-            <Reveal delay={index * 0.1} key={`${project.name}-${index}`}>
+            <Reveal
+              className={`project-entry${project.featured ? " project-entry-featured" : ""}`}
+              delay={index * 0.1}
+              key={project.slug ?? `${project.title}-${index}`}
+            >
               <ProjectCard index={index} project={project} />
             </Reveal>
           ))}

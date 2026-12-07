@@ -58,10 +58,16 @@ Open http://localhost:3000 in your browser.
 ## Updating portfolio content
 
 Professional portfolio content is kept in `data/portfolio.ts`. Replace the
-bracketed placeholders with verified personal details. Project repository,
-preview, and image fields are optional; leave them `null` until you have a real
-URL or image to show. Skills, experience, certifications, exploration topics,
-and contact links can be added to their typed collections in that file.
+bracketed placeholders with verified personal details. Project entries support
+featured placement, a URL slug, summary, technologies, optional role and
+timeline, case-study sections, repository/live links, and thumbnail/gallery
+images. Leave optional fields empty until you have real content. Add image files
+to `public/` and use their root-relative paths (for example
+`/projects/preview.webp`) in project image fields. A non-null project slug
+enables its `/projects/[slug]` case-study route.
+
+Skills, education, experience, certifications, exploration topics, and contact
+links can also be added to their typed collections in that file.
 
 ## Deployment
 
