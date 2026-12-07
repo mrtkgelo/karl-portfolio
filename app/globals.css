@@ -423,6 +423,34 @@ button {
   margin: 0 auto;
 }
 
+.experience-page {
+  min-height: 100svh;
+  padding: clamp(24px, 5vh, 48px) clamp(24px, 7vw, 112px) 96px;
+  background: var(--cream);
+  color: var(--cream-foreground);
+}
+
+.experience-page-toolbar {
+  width: min(100%, 1456px);
+  margin: 0 auto clamp(24px, 5vh, 48px);
+  text-align: right;
+}
+
+.experience-page-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.experience-page-close:hover,
+.experience-page-close:focus-visible {
+  color: var(--green);
+}
+
 .offline-editor-canvas {
   position: relative;
   width: min(100%, 1456px);
@@ -652,6 +680,27 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
+.experience-group + .experience-group {
+  margin-top: clamp(36px, 5vh, 60px);
+}
+
+.experience-group-title {
+  margin: 0 0 14px;
+  color: var(--green);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.experience-empty {
+  margin: 0;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
 .experience-list {
   position: relative;
   display: grid;
@@ -863,6 +912,7 @@ button {
   color: var(--cream-foreground);
   cursor: pointer;
   font-size: 0.78rem;
+  text-decoration: none;
   transition:
     color 180ms ease,
     border-color 180ms ease;
