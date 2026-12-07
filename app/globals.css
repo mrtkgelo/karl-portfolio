@@ -420,6 +420,232 @@ button {
   padding: clamp(32px, 6vh, 64px) clamp(20px, 7vw, 100px);
 }
 
+.education-section-shell {
+  overflow: hidden;
+  scroll-margin-top: 48px;
+}
+
+.education-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 0.55fr);
+  align-items: end;
+  gap: clamp(24px, 5vw, 80px);
+  margin-bottom: clamp(36px, 6vh, 68px);
+}
+
+.education-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
+  align-items: stretch;
+  gap: clamp(28px, 7vw, 112px);
+}
+
+.education-selector {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 18px;
+}
+
+.education-stage {
+  position: relative;
+  display: grid;
+  min-height: 104px;
+  grid-template-columns: 32px 48px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 16px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--cream) 88%, transparent);
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.education-stage:hover,
+.education-stage:focus-visible {
+  transform: translateX(4px);
+  border-color: var(--green);
+}
+
+.education-stage.is-selected {
+  border-color: var(--green);
+  background: color-mix(in srgb, var(--green) 10%, var(--cream));
+}
+
+.education-stage-number {
+  align-self: start;
+  padding-top: 5px;
+  color: var(--green);
+  font-size: 0.65rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+}
+
+.education-stage-icon,
+.education-detail-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid var(--line);
+  color: var(--green);
+}
+
+.education-stage-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.education-stage-copy > span {
+  color: var(--muted);
+  font-size: 0.63rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.education-stage-copy strong {
+  font-family: "Thunder", "Arial Narrow", Impact, sans-serif;
+  font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.education-stage-arrow {
+  color: var(--muted);
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.education-stage.is-selected .education-stage-arrow {
+  color: var(--green);
+  transform: translate(2px, 2px);
+}
+
+.education-connector {
+  position: absolute;
+  top: calc(100% + 1px);
+  left: 39px;
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+}
+
+.education-detail {
+  min-width: 0;
+}
+
+.education-detail-card {
+  min-height: 100%;
+  padding: clamp(24px, 4vw, 44px);
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--green) 8%, transparent),
+      transparent 55%
+    ),
+    color-mix(in srgb, var(--cream) 94%, transparent);
+}
+
+.education-detail-topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.education-detail-title {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: clamp(28px, 5vh, 52px);
+}
+
+.education-detail-icon {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 auto;
+}
+
+.education-detail-title .experience-eyebrow {
+  margin-bottom: 5px;
+}
+
+.education-detail-title h3 {
+  margin: 0;
+  font-family: "Thunder", "Arial Narrow", Impact, sans-serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+.education-detail-note {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.education-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 28px 0 0;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.education-facts div:last-child {
+  grid-column: 1 / -1;
+}
+
+.education-facts dt {
+  color: var(--muted);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.education-facts dd {
+  margin: 7px 0 0;
+  font-size: 0.88rem;
+}
+
+.education-detail-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.69rem;
+  line-height: 1.5;
+}
+
+.education-detail-footer svg {
+  flex: 0 0 auto;
+  color: var(--green);
+}
+
 .next-section-inner {
   position: relative;
   z-index: 1;
@@ -1809,6 +2035,41 @@ summary:focus-visible {
     padding-left: 24px;
   }
 
+  .education-heading {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .education-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .education-selector {
+    gap: 12px;
+  }
+
+  .education-stage {
+    min-height: 88px;
+    grid-template-columns: 24px 42px minmax(0, 1fr) 18px;
+    gap: 11px;
+    padding: 14px 12px;
+  }
+
+  .education-stage-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .education-connector {
+    left: 29px;
+    height: 12px;
+  }
+
+  .education-detail-card {
+    padding: 24px 20px;
+  }
+
   .project-section {
     padding-right: 24px;
     padding-left: 24px;
@@ -1999,6 +2260,14 @@ summary:focus-visible {
 
   .project-dialog::backdrop {
     animation: none;
+  }
+
+  .education-stage {
+    transition: none;
+  }
+
+  .education-stage-arrow {
+    transition: none;
   }
 
   .experience-dialog[open] {
