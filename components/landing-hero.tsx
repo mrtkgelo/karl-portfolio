@@ -1,0 +1,285 @@
+"use client";
+
+import {
+  ArrowRightLeft,
+  Leaf,
+  Moon,
+  Sun,
+  type LucideIcon,
+} from "lucide-react";
+import {
+  AnimatePresence,
+  MotionConfig,
+  motion,
+  useReducedMotion,
+} from "motion/react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import OfflineEditorCanvas from "@/components/offline-editor-canvas";
+
+type Dashboard = "dev" | "offline";
+const colorThemes = ["day", "night", "neutral"] as const;
+type ColorTheme = (typeof colorThemes)[number];
+const themeChangeEvent = "portfolio-theme-change";
+const themeLabels: Record<ColorTheme, string> = {
+  day: "Day",
+  night: "Night",
+  neutral: "Neutral",
+};
+const themeIcons: Record<ColorTheme, LucideIcon> = {
+  day: Sun,
+  night: Moon,
+  neutral: Leaf,
+};
+
+function subscribeToTheme(onChange: () => void) {
+  window.addEventListener(themeChangeEvent, onChange);
+  return () => window.removeEventListener(themeChangeEvent, onChange);
+}
+
+function getThemeSnapshot(): ColorTheme {
+  return (
+    colorThemes.find(
+      (candidate) => candidate === document.documentElement.dataset.theme,
+    ) ?? "day"
+  );
+}
+
+function getServerThemeSnapshot(): ColorTheme {
+  return "day";
+}
+
+const navigation: Record<Dashboard, { label: string; href: string }[]> = {
+  dev: [
+    { label: "Experience", href: "#experience" },
+    { label: "Education", href: "#education" },
+    { label: "Projects", href: "#projects" },
+    { label: "Stack", href: "#stack" },
+    { label: "Certification", href: "#certification" },
+    { label: "Contacts", href: "#contacts" },
+  ],
+  offline: [
+    { label: "Graphics", href: "#graphics" },
+    { label: "Stickers", href: "#stickers" },
+    { label: "Music", href: "#music" },
+    { label: "Movie", href: "#movie" },
+    { label: "Events", href: "#events" },
+  ],
+};
+
+const loadingStages = [
+  "INITIALIZING DEV ENVIRONMENT",
+  "COMPILING INTERFACE",
+  "LOADING PORTFOLIO ASSETS",
+  "READY",
+];
+
+export default function LandingHero() {
+  const shouldReduceMotion = useReducedMotion();
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadingStage, setLoadingStage] = useState(0);
+  const [isCompact, setIsCompact] = useState(false);
+  const [dashboard, setDashboard] = useState<Dashboard>("dev");
+  const theme = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
+  const isOffline = dashboard === "offline";
+  const ThemeIcon = themeIcons[theme];
+  const firstSection = isOffline
+    ? { id: "graphics", label: "Graphics" }
+    : { id: "experience", label: "Experience" };
+
+  useEffect(() => {
+    const timeout = window.setTimeout(
+      () => setIsLoading(false),
+      shouldReduceMotion ? 0 : 3000,
+    );
+    const interval = shouldReduceMotion
+      ? undefined
+      : window.setInterval(
+          () =>
+            setLoadingStage((stage) =>
+              Math.min(stage + 1, loadingStages.length - 1),
+            ),
+          750,
+        );
+
+    return () => {
+      window.clearTimeout(timeout);
+      if (interval !== undefined) window.clearInterval(interval);
+    };
+  }, [shouldReduceMotion]);
+
+  useEffect(() => {
+    const updateCompactState = () => setIsCompact(window.scrollY > 24);
+
+    updateCompactState();
+    window.addEventListener("scroll", updateCompactState, { passive: true });
+
+    return () => window.removeEventListener("scroll", updateCompactState);
+  }, []);
+
+  useEffect(() => {
+    const storedTheme = window.localStorage.getItem("portfolio-theme");
+    const savedTheme = colorThemes.find(
+      (candidate) => candidate === storedTheme,
+    );
+    const initialTheme =
+      savedTheme ??
+      (storedTheme === "dark"
+        ? "night"
+        : storedTheme === "light"
+          ? "day"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "night"
+            : "day");
+
+    document.documentElement.dataset.theme = initialTheme;
+    window.dispatchEvent(new Event(themeChangeEvent));
+  }, []);
+
+  const dashboardLinks = navigation[dashboard];
+  const links = dashboardLinks;
+
+  const toggleTheme = () => {
+    const nextTheme =
+      colorThemes[(colorThemes.indexOf(theme) + 1) % colorThemes.length];
+    document.documentElement.dataset.theme = nextTheme;
+    window.localStorage.setItem("portfolio-theme", nextTheme);
+    window.dispatchEvent(new Event(themeChangeEvent));
+  };
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <>
+        <AnimatePresence>
+          {isLoading && (
+            <motion.div
+              className="loading-screen"
+              role="status"
+              aria-label="Loading portfolio"
+              initial={{ opacity: 1 }}
+              exit={{
+                opacity: 0,
+                transition: { duration: shouldReduceMotion ? 0 : 0.4 },
+              }}
+            >
+              <motion.span
+                className="logo-mark loading-mark"
+                aria-hidden="true"
+                initial={{ scale: 0.78, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              >
+                k
+              </motion.span>
+              <div className="loading-track" aria-hidden="true">
+                <motion.span
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0 : 3,
+                    ease: "linear",
+                  }}
+                />
+              </div>
+              <motion.span
+                className="loading-label"
+                aria-live="polite"
+                aria-atomic="true"
+                key={loadingStages[loadingStage]}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                {loadingStages[loadingStage]}
+              </motion.span>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <main className="portfolio-page" inert={isLoading} aria-hidden={isLoading}>
+          <header
+            className={`site-header${isCompact ? " is-compact" : ""}`}
+          >
+            <a className="brand" href="#home" aria-label="Karl Marteja, home">
+              <span className="logo-mark" aria-hidden="true">
+                k
+              </span>
+              <span className="brand-name">{isOffline ? "KAIRO" : "KARL"}</span>
+            </a>
+
+            <nav className="desktop-nav" aria-label="Primary navigation">
+              {links.map((item) => (
+                <a key={item.label} href={item.href}>
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+
+            <details className="mobile-menu">
+              <summary aria-label="Toggle navigation">Menu</summary>
+              <nav className="mobile-nav" aria-label="Mobile navigation">
+                {links.map((item) => (
+                  <a key={item.label} href={item.href}>
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+            </details>
+
+            <div className="header-actions">
+              <button
+                className="theme-toggle"
+                type="button"
+                aria-label={`Current theme: ${themeLabels[theme]}. Switch to ${themeLabels[colorThemes[(colorThemes.indexOf(theme) + 1) % colorThemes.length]]} theme`}
+                title={`Current theme: ${themeLabels[theme]}`}
+                onClick={toggleTheme}
+              >
+                <ThemeIcon size={17} strokeWidth={1.7} aria-hidden="true" />
+              </button>
+              <button
+                className="dashboard-switch"
+                type="button"
+                aria-label={`Switch to ${isOffline ? "developer" : "Life Offline"} dashboard`}
+                aria-pressed={isOffline}
+                onClick={() =>
+                  setDashboard(isOffline ? "dev" : "offline")
+                }
+              >
+                <span>{isOffline ? "DEV MODE" : "LIFE OFFLINE"}</span>
+                <ArrowRightLeft size={15} strokeWidth={1.7} aria-hidden="true" />
+              </button>
+            </div>
+          </header>
+
+          <section
+            className={`home-hero${isOffline ? " home-hero--offline" : " home-hero--dev"}`}
+            id="home"
+            aria-label="Home"
+          >
+            {!isOffline && <div className="hero-ambience" aria-hidden="true" />}
+          </section>
+
+          <section
+            className={`next-section${isOffline ? " next-section--offline" : ""}`}
+            id={firstSection.id}
+            aria-labelledby="next-section-title"
+          >
+            {!isOffline && <div className="experience-glow" aria-hidden="true" />}
+            {isOffline ? (
+              <OfflineEditorCanvas />
+            ) : (
+              <div className="next-section-inner">
+                <h2 className="next-section-title" id="next-section-title">
+                  {firstSection.label}
+                </h2>
+              </div>
+            )}
+          </section>
+        </main>
+      </>
+    </MotionConfig>
+  );
+}
