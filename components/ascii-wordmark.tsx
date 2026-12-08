@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 
 type AsciiWordmarkProps = {
   wordmark: string;
+  animateIn: boolean;
 };
 
 type GlyphCell = {
@@ -25,11 +26,11 @@ type PointerPosition = {
 };
 
 const glyphs = ".:-+*=#%@KEXSIO";
-const pushRadius = 10;
-const spring = 0.025;
-const damping = 0.5;
-const forceScale = 0.0125;
-const immediateShove = 1.15;
+const pushRadius = 14;
+const spring = 0.038;
+const damping = 0.68;
+const forceScale = 0.045;
+const immediateShove = 4;
 const colorSteps = 20;
 
 function parseHexColor(value: string, fallback: [number, number, number]) {
@@ -71,7 +72,10 @@ function randomGlyph(baseIndex: number) {
   return glyphs[min + Math.floor(Math.random() * (max - min + 1))];
 }
 
-export default function AsciiWordmark({ wordmark }: AsciiWordmarkProps) {
+export default function AsciiWordmark({
+  wordmark,
+  animateIn,
+}: AsciiWordmarkProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -89,6 +93,7 @@ export default function AsciiWordmark({ wordmark }: AsciiWordmarkProps) {
     let cellSize = 8;
     let step = 10;
     let pointer: PointerPosition | null = null;
+    let introPending = animateIn;
     let colorRamp = makeColorRamp([241, 240, 231], [161, 184, 148]);
     let animationFrame = 0;
     let flickerInterval = 0;
@@ -123,10 +128,12 @@ export default function AsciiWordmark({ wordmark }: AsciiWordmarkProps) {
           const distance = Math.hypot(deltaX, deltaY);
 
           if (distance < pushRadius) {
-            weight = (1 - distance / pushRadius) ** 2;
+            weight = (1 - distance / pushRadius) ** 1.5;
             if (distance > 0) {
               directionX = deltaX / distance;
               directionY = deltaY / distance;
+            } else {
+              directionX = 1;
             }
             responseX = directionX * weight * immediateShove;
             responseY = directionY * weight * immediateShove;
@@ -274,6 +281,22 @@ export default function AsciiWordmark({ wordmark }: AsciiWordmarkProps) {
         }
       }
 
+      if (introPending && !reducedMotionQuery.matches) {
+        const centerColumn = columns / 2;
+        const centerRow = rows / 2;
+
+        for (const cell of cells) {
+          const directionX = cell.column - centerColumn;
+          const directionY = cell.row - centerRow;
+          const distance = Math.hypot(directionX, directionY) || 1;
+          const spread = 3 + Math.random() * 6;
+
+          cell.offsetX = (directionX / distance) * spread;
+          cell.offsetY = (directionY / distance) * spread;
+        }
+        introPending = false;
+      }
+
       draw(false);
     };
 
@@ -353,7 +376,7 @@ export default function AsciiWordmark({ wordmark }: AsciiWordmarkProps) {
       reducedMotionQuery.removeEventListener("change", updateMotionPreference);
       window.removeEventListener("portfolio-theme-change", updateTheme);
     };
-  }, [wordmark]);
+  }, [animateIn, wordmark]);
 
   return (
     <div

@@ -19,6 +19,7 @@ import EducationJourney from "@/components/education-journey";
 import ExperienceTimeline from "@/components/experience-timeline";
 import OfflineEditorCanvas from "@/components/offline-editor-canvas";
 import ProjectsSection from "@/components/projects-section";
+import StackSection from "@/components/stack-section";
 
 type Dashboard = "dev" | "offline";
 const colorThemes = ["day", "night", "neutral"] as const;
@@ -272,6 +273,7 @@ export default function LandingHero() {
             {!isOffline && <div className="hero-ambience" aria-hidden="true" />}
             <AsciiWordmark
               wordmark={isOffline ? "KAIRO.HUES" : "KARL MARTEJA"}
+              animateIn={!isLoading}
             />
           </section>
 
@@ -297,7 +299,12 @@ export default function LandingHero() {
               <EducationJourney />
             </section>
           )}
-          {!isOffline && <ProjectsSection />}
+          {!isOffline && (
+            <>
+              <ProjectsSection />
+              <StackSection />
+            </>
+          )}
         </main>
       </>
     </MotionConfig>

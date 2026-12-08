@@ -2547,3 +2547,536 @@ summary:focus-visible {
     animation: none !important;
   }
 }
+
+.stack-section {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: clamp(72px, 12vh, 120px) clamp(24px, 7vw, 112px) 96px;
+  background: var(--cream);
+  color: var(--cream-foreground);
+}
+
+.stack-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.stack-particle {
+  position: absolute;
+  width: 6px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--green) 76%, transparent);
+  animation: stack-particle-glow 3.8s ease-in-out infinite alternate;
+}
+
+.stack-particle--1 {
+  top: 22%;
+  left: 7%;
+}
+
+.stack-particle--2 {
+  top: 30%;
+  right: 8%;
+  animation-delay: -1.2s;
+}
+
+.stack-particle--3 {
+  top: 57%;
+  left: 5%;
+  animation-delay: -2.4s;
+}
+
+.stack-particle--4 {
+  top: 65%;
+  right: 6%;
+  animation-delay: -0.8s;
+}
+
+.stack-particle--5 {
+  bottom: 21%;
+  left: 12%;
+  animation-delay: -1.8s;
+}
+
+.stack-particle--6 {
+  right: 15%;
+  bottom: 17%;
+  animation-delay: -2.8s;
+}
+
+.stack-particle--7 {
+  top: 13%;
+  left: 30%;
+  animation-delay: -0.4s;
+}
+
+.stack-particle--8 {
+  top: 18%;
+  right: 32%;
+  animation-delay: -2s;
+}
+
+@keyframes stack-particle-glow {
+  from {
+    opacity: 0.3;
+    scale: 0.75;
+  }
+
+  to {
+    opacity: 0.95;
+    scale: 1.2;
+  }
+}
+
+.stack-inner {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1120px);
+  margin: 0 auto;
+}
+
+.stack-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 0.55fr);
+  align-items: end;
+  gap: clamp(24px, 5vw, 80px);
+  margin-bottom: clamp(28px, 5vh, 52px);
+}
+
+.stack-eyebrow {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.stack-title {
+  margin: 0;
+  font-family: "Thunder", "Arial Narrow", Impact, sans-serif;
+  font-size: clamp(3.6rem, 8.5vw, 8.4rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.stack-title span {
+  color: var(--green);
+}
+
+.stack-intro {
+  max-width: 32rem;
+  margin: 0 0 0.55rem;
+  color: var(--muted);
+  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+  line-height: 1.6;
+}
+
+.stack-count {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.stack-count strong {
+  color: var(--cream-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.stack-orbit {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 880px);
+  aspect-ratio: 1;
+  margin: clamp(38px, 4vw, 48px) auto 0;
+  --orbit-node-size: clamp(30px, 5vw, 64px);
+}
+
+.stack-orbit-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  width: min(100%, 760px);
+  aspect-ratio: 1;
+  border-radius: 47% 53% 61% 39% / 51% 42% 58% 49%;
+  background: radial-gradient(
+    ellipse at center,
+    var(--experience-glow) 0%,
+    transparent 70%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation:
+    stack-orbit-glow-drift 15s ease-in-out infinite alternate,
+    experience-glow-wobble 21s ease-in-out infinite alternate;
+}
+
+@keyframes stack-orbit-glow-drift {
+  from {
+    transform: translate(-50%, -50%) rotate(-7deg) scale(0.94);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(9deg) scale(1.06);
+  }
+}
+
+.stack-orbit-track {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: var(--orbit-size);
+  height: var(--orbit-size);
+  margin: 0;
+  padding: 0;
+  border: 1px dashed var(--line);
+  border-radius: 50%;
+  list-style: none;
+  pointer-events: none;
+  translate: -50% -50%;
+  animation: stack-orbit-spin var(--orbit-duration) linear infinite;
+  animation-direction: var(--orbit-direction);
+}
+
+.stack-orbit-track--1 {
+  --orbit-size: clamp(112px, 42vw, 380px);
+  --orbit-radius: clamp(56px, 21vw, 190px);
+}
+
+.stack-orbit-track--2 {
+  --orbit-size: clamp(146px, 56vw, 500px);
+  --orbit-radius: clamp(73px, 28vw, 250px);
+}
+
+.stack-orbit-track--3 {
+  --orbit-size: clamp(186px, 72vw, 640px);
+  --orbit-radius: clamp(93px, 36vw, 320px);
+}
+
+.stack-orbit-track--4 {
+  --orbit-size: clamp(212px, 84vw, 760px);
+  --orbit-radius: clamp(106px, 42vw, 380px);
+}
+
+.stack-orbit-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.stack-orbit-hit svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.stack-orbit-hit circle {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 10px;
+  pointer-events: stroke;
+  vector-effect: non-scaling-stroke;
+}
+
+.stack-orbit-category {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 4;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--cream-foreground);
+  box-shadow: 0 8px 20px rgba(32, 35, 29, 0.16);
+  color: var(--cream);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.2;
+  pointer-events: none;
+  translate: -50% calc(-100% - 8px);
+  white-space: nowrap;
+  animation: stack-orbit-category-in 160ms ease-out both;
+}
+
+@keyframes stack-orbit-category-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.stack-orbit-node.stack-orbit-spark {
+  width: 6px;
+  height: 6px;
+  pointer-events: none;
+}
+
+.stack-orbit-spark-dot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--green) 76%, transparent);
+  animation: stack-particle-glow 3.2s ease-in-out infinite alternate;
+}
+
+
+
+.stack-orbit-node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: var(--orbit-node-size);
+  height: var(--orbit-node-size);
+  pointer-events: auto;
+  translate: -50% -50%;
+  transform: rotate(var(--orbit-angle))
+    translateY(calc(0px - var(--orbit-radius)))
+    rotate(calc(0deg - var(--orbit-angle)));
+}
+
+.stack-orbit-logo {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border-radius: 50%;
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+  will-change: translate;
+  transition: translate 480ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.stack-orbit-logo.is-dragging {
+  z-index: 4;
+  cursor: grabbing;
+  transition: none;
+}
+
+.stack-orbit-logo:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 5px;
+}
+
+.stack-orbit-mark {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  animation: stack-orbit-spin var(--orbit-duration) linear infinite;
+  animation-direction: var(--orbit-counter-direction);
+}
+
+.stack-orbit-icon {
+  display: grid;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  place-items: center;
+  border: 1px solid rgba(32, 35, 29, 0.12);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 26px rgba(32, 35, 29, 0.1);
+  transition:
+    box-shadow 180ms ease,
+    scale 180ms ease;
+}
+
+.stack-orbit-icon img {
+  display: block;
+  width: clamp(18px, 3vw, 38px);
+  height: clamp(18px, 3vw, 38px);
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.stack-orbit-logo:hover .stack-orbit-icon,
+.stack-orbit-logo:focus .stack-orbit-icon,
+.stack-orbit-logo.is-dragging .stack-orbit-icon {
+  scale: 1.08;
+  box-shadow: 0 12px 34px rgba(32, 35, 29, 0.2);
+}
+
+.stack-orbit-name {
+  position: absolute;
+  z-index: 5;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--cream-foreground);
+  box-shadow: 0 8px 20px rgba(32, 35, 29, 0.16);
+  color: var(--cream);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.2;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+  white-space: nowrap;
+}
+
+.stack-orbit-logo:hover .stack-orbit-name,
+.stack-orbit-logo:focus .stack-orbit-name {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.stack-orbit-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  width: clamp(72px, 13vw, 148px);
+  aspect-ratio: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--green) 62%, var(--line));
+  border-radius: 50%;
+  background: var(--cream-foreground);
+  box-shadow:
+    0 0 0 9px color-mix(in srgb, var(--green) 12%, transparent),
+    0 18px 56px rgba(32, 35, 29, 0.2);
+  color: var(--cream);
+  transform: translate(-50%, -50%);
+}
+
+.stack-orbit-core::before {
+  position: absolute;
+  inset: 7px;
+  border: 1px dashed color-mix(in srgb, var(--cream) 38%, transparent);
+  border-radius: 50%;
+  content: "";
+}
+
+.stack-orbit-core-mark {
+  margin: -4px 0 0 -4px;
+  font-size: clamp(2.4rem, 5.5vw, 5.3rem);
+  font-weight: 700;
+  letter-spacing: -0.12em;
+  line-height: 1;
+}
+
+
+
+@keyframes stack-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 720px) {
+  .stack-section {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .stack-heading {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .stack-intro {
+    max-width: 36rem;
+    margin: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .stack-section {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .stack-orbit {
+    --orbit-node-size: 18px;
+  }
+
+  .stack-orbit-track--1 {
+    --orbit-size: 32vw;
+    --orbit-radius: 16vw;
+  }
+
+  .stack-orbit-track--2 {
+    --orbit-size: 50vw;
+    --orbit-radius: 25vw;
+  }
+
+  .stack-orbit-track--3 {
+    --orbit-size: 68vw;
+    --orbit-radius: 34vw;
+  }
+
+  .stack-orbit-track--4 {
+    --orbit-size: 86vw;
+    --orbit-radius: 43vw;
+  }
+
+  .stack-orbit-core {
+    width: clamp(54px, 14vw, 76px);
+  }
+
+  .stack-orbit-core-mark {
+    font-size: 1.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-particle,
+  .stack-orbit-spark-dot,
+  .stack-orbit-glow,
+  .stack-orbit-track,
+  .stack-orbit-mark,
+  .stack-orbit-category {
+    animation: none;
+  }
+
+  .stack-orbit-logo,
+  .stack-orbit-icon,
+  .stack-orbit-name {
+    transition: none;
+  }
+}
