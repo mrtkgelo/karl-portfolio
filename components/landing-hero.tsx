@@ -15,6 +15,8 @@ import {
 } from "motion/react";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import AsciiWordmark from "@/components/ascii-wordmark";
+import EducationJourney from "@/components/education-journey";
+import ExperienceTimeline from "@/components/experience-timeline";
 import OfflineEditorCanvas from "@/components/offline-editor-canvas";
 import ProjectsSection from "@/components/projects-section";
 
