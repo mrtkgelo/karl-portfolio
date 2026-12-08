@@ -16,6 +16,7 @@ import {
 import { useEffect, useState, useSyncExternalStore } from "react";
 import AsciiWordmark from "@/components/ascii-wordmark";
 import CertificationsSection from "@/components/certifications-section";
+import ContactFooter from "@/components/contact-footer";
 import EducationJourney from "@/components/education-journey";
 import ExperienceTimeline from "@/components/experience-timeline";
 import OfflineEditorCanvas from "@/components/offline-editor-canvas";
@@ -61,7 +62,7 @@ const navigation: Record<Dashboard, { label: string; href: string }[]> = {
     { label: "Projects", href: "#projects" },
     { label: "Stack", href: "#stack" },
     { label: "Certification", href: "#certification" },
-    { label: "Contacts", href: "#contacts" },
+    { label: "Contact", href: "#contacts" },
   ],
   offline: [
     { label: "Graphics", href: "#graphics" },
@@ -305,6 +306,7 @@ export default function LandingHero() {
               <ProjectsSection />
               <StackSection />
               <CertificationsSection />
+              <ContactFooter />
             </>
           )}
         </main>
