@@ -14,6 +14,7 @@ import {
   useReducedMotion,
 } from "motion/react";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import AsciiWordmark from "@/components/ascii-wordmark";
 import OfflineEditorCanvas from "@/components/offline-editor-canvas";
 
 type Dashboard = "dev" | "offline";
@@ -260,6 +261,9 @@ export default function LandingHero() {
             aria-label="Home"
           >
             {!isOffline && <div className="hero-ambience" aria-hidden="true" />}
+            <AsciiWordmark
+              wordmark={isOffline ? "KAIRO.HUES" : "KARL MARTEJA"}
+            />
           </section>
 
           <section
