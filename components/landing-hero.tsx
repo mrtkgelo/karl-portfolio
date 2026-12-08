@@ -15,6 +15,7 @@ import {
 } from "motion/react";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import AsciiWordmark from "@/components/ascii-wordmark";
+import CertificationsSection from "@/components/certifications-section";
 import EducationJourney from "@/components/education-journey";
 import ExperienceTimeline from "@/components/experience-timeline";
 import OfflineEditorCanvas from "@/components/offline-editor-canvas";
@@ -303,6 +304,7 @@ export default function LandingHero() {
             <>
               <ProjectsSection />
               <StackSection />
+              <CertificationsSection />
             </>
           )}
         </main>
