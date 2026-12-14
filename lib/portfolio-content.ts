@@ -308,6 +308,11 @@ function parseProject(value: unknown, label: string): PortfolioContent["projects
 
   const description = optionalText("description", 4002);
   const details = optionalText("details");
+  const combinedDescription =
+    [description, details].filter(Boolean).join("\n\n") || undefined;
+  if (combinedDescription && combinedDescription.length > 4002) {
+    throw new Error(`${label} combined description cannot exceed 4002 characters.`);
+  }
 
   return {
     slug,
@@ -319,7 +324,7 @@ function parseProject(value: unknown, label: string): PortfolioContent["projects
     image: item.image === undefined
       ? undefined
       : imageSource(item.image, `${label} image`),
-    description: [description, details].filter(Boolean).join("\n\n") || undefined,
+    description: combinedDescription,
     technologies: item.technologies === undefined
       ? undefined
       : list(item.technologies, `${label} technologies`, (technology, name) =>

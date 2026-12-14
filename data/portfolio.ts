@@ -13,7 +13,7 @@ export type Project = {
 };
 
 export function getProjectTitle(project: Project, index: number) {
-  return project.title ?? `Project ${index + 1}`;
+  return project.title ?? `Project ${String(index + 1).padStart(2, "0")}`;
 }
 
 export const projects: Project[] = [
