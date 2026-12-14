@@ -17,7 +17,7 @@ import {
   Sun,
   Trash2,
 } from "lucide-react";
-import { useActionState, useState, useSyncExternalStore } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { savePortfolioAction, signOutAction } from "@/app/studio/actions";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 import type {
@@ -166,17 +166,20 @@ export default function StudioEditor({
   const [content, setContent] = useState(initialContent);
   const [activeSection, setActiveSection] = useState<Section>("profile");
   const [studioMode, setStudioMode] = useState<StudioMode>("dev");
-  const studioTheme = useSyncExternalStore(
-    subscribeToStudioTheme,
-    getStoredStudioTheme,
-    () => "system",
-  );
+  const [studioTheme, setStudioTheme] = useState<StudioTheme>("system");
   const [uploading, setUploading] = useState<string | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [saveState, saveAction, isSaving] = useActionState(savePortfolioAction, {
     ok: false,
     message: "",
   });
+
+  useEffect(() => {
+    const syncTheme = () => setStudioTheme(getStoredStudioTheme());
+    const unsubscribe = subscribeToStudioTheme(syncTheme);
+    syncTheme();
+    return unsubscribe;
+  }, []);
 
   const updateProject = (index: number, patch: Partial<Project>) => {
     setContent((current) => ({
