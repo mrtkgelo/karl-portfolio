@@ -18,12 +18,23 @@ export default function EducationJourney({
           <article className="education-card" key={stage.id}>
             <div className="education-card-school">
               <h3>{stage.institution}</h3>
-              {stage.dates && (
-                <p className="education-card-meta">{stage.dates}</p>
+              {(stage.dates || stage.location) && (
+                <p className="education-card-meta">
+                  {stage.dates && <span>{stage.dates}</span>}
+                  {stage.dates && stage.location && (
+                    <span aria-hidden="true">|</span>
+                  )}
+                  {stage.location && <span>{stage.location}</span>}
+                </p>
               )}
             </div>
 
             <p className="education-card-program">{stage.program}</p>
+            {stage.description && (
+              <p className="education-card-description">
+                {stage.description}
+              </p>
+            )}
           </article>
         ))}
       </div>
