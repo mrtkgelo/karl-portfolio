@@ -82,6 +82,7 @@ function Field({
   multiline = false,
   type = "text",
   placeholder,
+  wide = false,
 }: {
   label: string;
   value: string;
@@ -89,9 +90,10 @@ function Field({
   multiline?: boolean;
   type?: string;
   placeholder?: string;
+  wide?: boolean;
 }) {
   return (
-    <label className="studio-field">
+    <label className={`studio-field${wide ? " studio-field--wide" : ""}`}>
       <span>{label}</span>
       {multiline ? (
         <textarea
@@ -406,9 +408,8 @@ export default function StudioEditor({
   const addExperience = (groupIndex: number) => {
     const experience: Experience = {
       id: createId("experience"),
-      category: "Employment",
+      companyName: "",
       title: "",
-      organization: "",
       place: "",
       dateRange: "",
       description: "",
@@ -572,10 +573,12 @@ export default function StudioEditor({
                       </div>
                       <div className="studio-form-grid studio-form-grid--three">
                         <Field
-                          label="Category"
-                          value={experience.category}
-                          onChange={(category) =>
-                            updateExperience(groupIndex, entryIndex, { category })
+                          label="Company name"
+                          value={experience.companyName}
+                          onChange={(companyName) =>
+                            updateExperience(groupIndex, entryIndex, {
+                              companyName,
+                            })
                           }
                         />
                         <Field
@@ -583,15 +586,6 @@ export default function StudioEditor({
                           value={experience.title}
                           onChange={(title) =>
                             updateExperience(groupIndex, entryIndex, { title })
-                          }
-                        />
-                        <Field
-                          label="Organization"
-                          value={experience.organization}
-                          onChange={(organization) =>
-                            updateExperience(groupIndex, entryIndex, {
-                              organization,
-                            })
                           }
                         />
                         <Field
@@ -614,6 +608,7 @@ export default function StudioEditor({
                           label="Description"
                           value={experience.description}
                           multiline
+                          wide
                           onChange={(description) =>
                             updateExperience(groupIndex, entryIndex, {
                               description,
@@ -621,7 +616,7 @@ export default function StudioEditor({
                           }
                         />
                         <label className="studio-upload-field">
-                          <span>Organization logo</span>
+                          <span>Logo (optional)</span>
                           <input
                             accept="image/*"
                             type="file"
@@ -654,11 +649,23 @@ export default function StudioEditor({
                         <div className="studio-logo-preview">
                           <Image
                             src={experience.logo}
-                            alt={`${experience.organization} logo`}
+                            alt="Experience logo"
                             width={56}
                             height={56}
                             unoptimized
                           />
+                          <button
+                            className="studio-secondary-button"
+                            type="button"
+                            onClick={() =>
+                              updateExperience(groupIndex, entryIndex, {
+                                logo: "",
+                              })
+                            }
+                          >
+                            <Trash2 size={15} aria-hidden="true" />
+                            Remove logo
+                          </button>
                         </div>
                       )}
                     </div>

@@ -1,26 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import {
-  Briefcase,
-  Heart,
-  MapPin,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useRef, useState, type KeyboardEvent } from "react";
 
 type Experience = {
   id: string;
-  category: string;
+  companyName: string;
   title: string;
-  organization: string;
   place: string;
   dateRange: string;
   description: string;
   logo?: string;
-  Icon?: LucideIcon;
 };
 
 type ExperienceGroup = {
@@ -44,36 +35,30 @@ const defaultExperienceGroups: ExperienceGroup[] = [
     experiences: [
       {
         id: "freelance",
-        category: "Freelance",
+        companyName: "Client or independent",
         title: "Add freelance role",
-        organization: "Client or independent",
         place: "Location or remote",
         dateRange: "Add date range",
         description:
           "Describe the client work or independent contribution here.",
-        Icon: Briefcase,
       },
       {
         id: "contract",
-        category: "Contract",
+        companyName: "Company or client",
         title: "Add contract role",
-        organization: "Company or client",
         place: "Location or remote",
         dateRange: "Add date range",
         description:
           "Add the scope of the contract and the work you contributed.",
-        Icon: Briefcase,
       },
       {
         id: "client-project",
-        category: "Freelance project",
+        companyName: "Client name",
         title: "Add client project",
-        organization: "Client or independent",
         place: "Location or remote",
         dateRange: "Add date range",
         description:
           "Summarize a project completed for a client or independently.",
-        Icon: Briefcase,
       },
     ],
   },
@@ -84,35 +69,29 @@ const defaultExperienceGroups: ExperienceGroup[] = [
     experiences: [
       {
         id: "organization",
-        category: "Organization leadership",
+        companyName: "Organization name",
         title: "Add leadership role",
-        organization: "Student organization",
         place: "Campus or community",
         dateRange: "Add date range",
         description:
           "Add your role in the organization and the work you contributed.",
-        Icon: Users,
       },
       {
         id: "community",
-        category: "Community",
+        companyName: "Community organization",
         title: "Add volunteer experience",
-        organization: "Community organization",
         place: "Location or remote",
         dateRange: "Add date range",
         description: "Add a community, volunteer, or service role here.",
-        Icon: Heart,
       },
       {
         id: "organization-role",
-        category: "Organization",
+        companyName: "Organization name",
         title: "Add organization role",
-        organization: "Student organization or community group",
         place: "Campus or community",
         dateRange: "Add date range",
         description:
           "Describe your involvement and contributions to the organization.",
-        Icon: Users,
       },
     ],
   },
@@ -160,25 +139,6 @@ function createExperienceTabs(sourceGroups: ExperienceGroup[]) {
       experiences: matchingGroups.flatMap((group) => group.experiences),
     };
   });
-}
-
-function getExperienceIcon(experience: Experience): LucideIcon {
-  if (experience.Icon) return experience.Icon;
-
-  const normalizedCategory = experience.category.toLowerCase();
-  if (
-    normalizedCategory.includes("community") ||
-    normalizedCategory.includes("volunteer")
-  ) {
-    return Heart;
-  }
-  if (
-    normalizedCategory.includes("organization") ||
-    normalizedCategory.includes("leadership")
-  ) {
-    return Users;
-  }
-  return Briefcase;
 }
 
 export default function ExperienceTimeline({
@@ -230,9 +190,6 @@ export default function ExperienceTimeline({
             Experience
           </Heading>
         </div>
-        <p className="experience-intro">
-          A timeline of professional, freelance, and leadership experience.
-        </p>
       </header>
 
       <div
@@ -275,8 +232,6 @@ export default function ExperienceTimeline({
         {activeGroup.experiences.length > 0 ? (
           <ol className="experience-list">
             {activeGroup.experiences.map((experience, index) => {
-              const Icon = getExperienceIcon(experience);
-
               return (
                 <motion.li
                   className="experience-item"
@@ -296,35 +251,27 @@ export default function ExperienceTimeline({
                   <span className="experience-marker" aria-hidden="true" />
                   <article className="experience-entry">
                     <header className="experience-entry-header">
-                      <span className="experience-logo" aria-hidden="true">
-                        {experience.logo ? (
-                          <Image
-                            src={experience.logo}
-                            alt=""
-                            width={34}
-                            height={34}
-                            unoptimized
-                          />
-                        ) : (
-                          <Icon size={21} strokeWidth={1.6} />
+                      <div className="experience-entry-brand">
+                        {experience.logo && (
+                          <span className="experience-logo" aria-hidden="true">
+                            <Image
+                              src={experience.logo}
+                              alt=""
+                              width={48}
+                              height={48}
+                              unoptimized
+                            />
+                          </span>
                         )}
-                      </span>
-                      <span className="experience-entry-organization">
-                        <span className="experience-category">
-                          {experience.category}
-                        </span>
-                        <span className="experience-organization">
-                          {experience.organization}
-                        </span>
-                      </span>
-                      <span className="experience-place">
-                        <MapPin
-                          size={14}
-                          strokeWidth={1.6}
-                          aria-hidden="true"
-                        />
-                        {experience.place}
-                      </span>
+                        <div className="experience-entry-company">
+                          <span className="experience-company-name">
+                            {experience.companyName}
+                          </span>
+                          <span className="experience-place">
+                            {experience.place}
+                          </span>
+                        </div>
+                      </div>
                     </header>
                     <h3 className="experience-item-title">
                       {experience.title}
