@@ -21,10 +21,6 @@ export default function CertificationsSection() {
   const [selectedCertificate, setSelectedCertificate] =
     useState<Certificate | null>(null);
   const activeFolderId = hoveredFolderId ?? selectedFolderId;
-  const certificateCount = certificationFolders.reduce(
-    (count, folder) => count + folder.certificates.length,
-    0,
-  );
 
   return (
     <>
@@ -46,27 +42,11 @@ export default function CertificationsSection() {
             }}
           >
             <div>
-              <p className="experience-eyebrow">05 / Learning in practice</p>
               <h2 className="next-section-title" id="certifications-title">
                 Certifications<span>.</span>
               </h2>
             </div>
-            <p className="experience-intro">
-              A growing archive of leadership, networking, and computer
-              science certificates. Hover to preview a folder, or open it to
-              view every certificate inside.
-            </p>
           </motion.header>
-
-          <div className="certifications-count">
-            <span>
-              <strong>{certificateCount.toString().padStart(2, "0")}</strong>{" "}
-              {certificateCount === 1 ? "certificate" : "certificates"}
-            </span>
-            <span>
-              {certificationFolders.length.toString().padStart(2, "0")} FOLDERS
-            </span>
-          </div>
 
           <div className="certification-folders">
             {certificationFolders.map((folder, folderIndex) => {
@@ -130,9 +110,7 @@ export default function CertificationsSection() {
                     </span>
                     <span className="certification-folder-bottom">
                       <span>
-                        {folder.certificates.length
-                          .toString()
-                          .padStart(2, "0")}{" "}
+                        {folder.certificates.length}{" "}
                         {folder.certificates.length === 1
                           ? "CERTIFICATE"
                           : "CERTIFICATES"}

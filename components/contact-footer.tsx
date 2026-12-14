@@ -45,7 +45,6 @@ export default function ContactFooter() {
       <div className="contact-ambience" aria-hidden="true" />
       <div className="contact-panel">
         <div className="contact-main">
-          <p className="contact-eyebrow">06 / THE NEXT THING STARTS HERE</p>
           <h2 className="contact-title" id="contact-title">
             <span className="contact-sr-only">Build with me.</span>
             <span className="contact-verb" aria-hidden="true">
@@ -60,7 +59,7 @@ export default function ContactFooter() {
             </span>
           </h2>
           <p className="contact-invitation">
-            Have an idea, a project, or just want to talk? I’m all ears.
+            Have something in mind?
           </p>
           <a className="contact-cta" href={`mailto:${email}`}>
             <Mail size={17} strokeWidth={1.8} aria-hidden="true" />

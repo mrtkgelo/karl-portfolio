@@ -2,7 +2,6 @@
 
 import {
   ArrowDownRight,
-  BookOpen,
   GraduationCap,
   School,
 } from "lucide-react";
@@ -12,25 +11,21 @@ import { useState } from "react";
 const educationStages = [
   {
     id: "senior-high",
-    number: "01",
     label: "Senior High School",
     shortLabel: "Senior high",
     Icon: School,
     institution: "Add your school name",
     program: "Add your strand",
     dates: "Add years attended",
-    note: "The beginning of the academic journey.",
   },
   {
     id: "college",
-    number: "02",
     label: "College",
     shortLabel: "College",
     Icon: GraduationCap,
     institution: "Add your college",
     program: "Add your program",
     dates: "Add years attended",
-    note: "The next chapter in the academic journey.",
   },
 ] as const;
 
@@ -46,14 +41,10 @@ export default function EducationJourney() {
     <div className="next-section-inner education-section">
       <header className="education-heading">
         <div>
-          <p className="experience-eyebrow">Learning journey / 02 chapters</p>
           <h2 className="next-section-title" id="education-title">
             Education
           </h2>
         </div>
-        <p className="experience-intro">
-          Two steps in my academic journey. Choose a chapter to explore.
-        </p>
       </header>
 
       <div className="education-layout">
@@ -62,7 +53,7 @@ export default function EducationJourney() {
           role="group"
           aria-label="Choose an education stage"
         >
-          {educationStages.map((stage, index) => {
+          {educationStages.map((stage) => {
             const Icon = stage.Icon;
             const isSelected = stage.id === selectedStage.id;
 
@@ -74,7 +65,6 @@ export default function EducationJourney() {
                 aria-pressed={isSelected}
                 onClick={() => setSelectedId(stage.id)}
               >
-                <span className="education-stage-number">{stage.number}</span>
                 <span className="education-stage-icon" aria-hidden="true">
                   <Icon size={20} strokeWidth={1.6} />
                 </span>
@@ -88,9 +78,6 @@ export default function EducationJourney() {
                   strokeWidth={1.6}
                   aria-hidden="true"
                 />
-                {index === 0 && (
-                  <span className="education-connector" aria-hidden="true" />
-                )}
               </button>
             );
           })}
@@ -107,8 +94,7 @@ export default function EducationJourney() {
               transition={{ duration: shouldReduceMotion ? 0 : 0.22 }}
             >
               <div className="education-detail-topline">
-                <span>Selected chapter</span>
-                <span>{selectedStage.number} / 02</span>
+                <span>{selectedStage.label}</span>
               </div>
 
               <div className="education-detail-title">
@@ -116,12 +102,9 @@ export default function EducationJourney() {
                   <StageIcon size={25} strokeWidth={1.5} />
                 </span>
                 <div>
-                  <p className="experience-eyebrow">{selectedStage.number}</p>
                   <h3>{selectedStage.label}</h3>
                 </div>
               </div>
-
-              <p className="education-detail-note">{selectedStage.note}</p>
 
               <dl className="education-facts">
                 <div>
@@ -137,11 +120,6 @@ export default function EducationJourney() {
                   <dd>{selectedStage.dates}</dd>
                 </div>
               </dl>
-
-              <div className="education-detail-footer">
-                <BookOpen size={16} strokeWidth={1.6} aria-hidden="true" />
-                <span>School details can be added when you&apos;re ready.</span>
-              </div>
             </motion.article>
           </AnimatePresence>
         </div>
