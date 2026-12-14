@@ -9,6 +9,7 @@ export type Experience = {
   category: string;
   title: string;
   organization: string;
+  logo: string;
   place: string;
   dateRange: string;
   description: string;
@@ -32,7 +33,7 @@ export type EducationStage = {
 
 export type StackTechnology = {
   name: string;
-  slug: string;
+  logo: string;
 };
 
 export type StackGroup = {
@@ -78,6 +79,7 @@ export const defaultPortfolioContent: PortfolioContent = {
           category: "Freelance",
           title: "Add freelance role",
           organization: "Client or independent",
+          logo: "",
           place: "Location or remote",
           dateRange: "Add date range",
           description:
@@ -88,6 +90,7 @@ export const defaultPortfolioContent: PortfolioContent = {
           category: "Contract",
           title: "Add contract role",
           organization: "Company or client",
+          logo: "",
           place: "Location or remote",
           dateRange: "Add date range",
           description:
@@ -98,6 +101,7 @@ export const defaultPortfolioContent: PortfolioContent = {
           category: "Freelance project",
           title: "Add client project",
           organization: "Client or independent",
+          logo: "",
           place: "Location or remote",
           dateRange: "Add date range",
           description:
@@ -115,6 +119,7 @@ export const defaultPortfolioContent: PortfolioContent = {
           category: "Organization leadership",
           title: "Add leadership role",
           organization: "Student organization",
+          logo: "",
           place: "Campus or community",
           dateRange: "Add date range",
           description:
@@ -125,6 +130,7 @@ export const defaultPortfolioContent: PortfolioContent = {
           category: "Community",
           title: "Add volunteer experience",
           organization: "Community organization",
+          logo: "",
           place: "Location or remote",
           dateRange: "Add date range",
           description: "Add a community, volunteer, or service role here.",
@@ -134,6 +140,7 @@ export const defaultPortfolioContent: PortfolioContent = {
           category: "Organization",
           title: "Add organization role",
           organization: "Student organization or community group",
+          logo: "",
           place: "Campus or community",
           dateRange: "Add date range",
           description:
@@ -166,39 +173,39 @@ export const defaultPortfolioContent: PortfolioContent = {
       title: "Languages",
       phase: 0,
       technologies: [
-        { name: "PHP", slug: "php" },
-        { name: "JavaScript", slug: "javascript" },
-        { name: "Python", slug: "python" },
-        { name: "Java", slug: "java" },
+        { name: "PHP", logo: "/stack/php.svg" },
+        { name: "JavaScript", logo: "/stack/javascript.svg" },
+        { name: "Python", logo: "/stack/python.svg" },
+        { name: "Java", logo: "/stack/java.svg" },
       ],
     },
     {
       title: "Frameworks & Libraries",
       phase: 45,
       technologies: [
-        { name: "Laravel", slug: "laravel" },
-        { name: "Angular", slug: "angular" },
-        { name: "Livewire", slug: "livewire" },
-        { name: "Tailwind CSS", slug: "tailwindcss" },
+        { name: "Laravel", logo: "/stack/laravel.svg" },
+        { name: "Angular", logo: "/stack/angular.svg" },
+        { name: "Livewire", logo: "/stack/livewire.svg" },
+        { name: "Tailwind CSS", logo: "/stack/tailwindcss.svg" },
       ],
     },
     {
       title: "Databases",
       phase: 0,
       technologies: [
-        { name: "MySQL", slug: "mysql" },
-        { name: "SQLite", slug: "sqlite" },
+        { name: "MySQL", logo: "/stack/mysql.svg" },
+        { name: "SQLite", logo: "/stack/sqlite.svg" },
       ],
     },
     {
       title: "Tools & Platforms",
       phase: 54,
       technologies: [
-        { name: "Git", slug: "git" },
-        { name: "GitHub", slug: "github" },
-        { name: "Docker", slug: "docker" },
-        { name: "Railway", slug: "railway" },
-        { name: "Vercel", slug: "vercel" },
+        { name: "Git", logo: "/stack/git.svg" },
+        { name: "GitHub", logo: "/stack/github.svg" },
+        { name: "Docker", logo: "/stack/docker.svg" },
+        { name: "Railway", logo: "/stack/railway.svg" },
+        { name: "Vercel", logo: "/stack/vercel.svg" },
       ],
     },
   ],
@@ -267,6 +274,20 @@ function httpUrl(value: unknown, label: string): string {
   }
   if (url.protocol !== "http:" && url.protocol !== "https:") {
     throw new Error(`${label} must use http or https.`);
+  }
+  return result;
+}
+
+function imageSource(value: unknown, label: string): string {
+  const result = text(value, label, 2000);
+  if (
+    result &&
+    !(
+      (result.startsWith("/") && !result.startsWith("//")) ||
+      /^https?:\/\//i.test(result)
+    )
+  ) {
+    throw new Error(`${label} must be a site path or http(s) URL.`);
   }
   return result;
 }
@@ -370,6 +391,7 @@ export function parsePortfolioContent(value: unknown): PortfolioContent {
             category: requiredText(experience.category, `${entryLabel} category`, 120),
             title: requiredText(experience.title, `${entryLabel} title`, 160),
             organization: requiredText(experience.organization, `${entryLabel} organization`, 160),
+            logo: imageSource(experience.logo ?? "", `${entryLabel} logo`),
             place: text(experience.place, `${entryLabel} place`, 160),
             dateRange: text(experience.dateRange, `${entryLabel} date range`, 80),
             description: text(experience.description, `${entryLabel} description`),
@@ -411,13 +433,17 @@ export function parsePortfolioContent(value: unknown): PortfolioContent {
         : 0,
       technologies: list(group.technologies, `${label} technologies`, (value, name) => {
         const technology = record(value, name);
-        const slug = requiredText(technology.slug, `${name} icon slug`, 80);
-        if (!/^[a-z0-9-]+$/.test(slug)) {
-          throw new Error(`${name} icon slug can only contain lowercase letters, numbers, and hyphens.`);
-        }
+        const legacySlug =
+          typeof technology.slug === "string"
+            ? text(technology.slug, `${name} legacy icon slug`, 80)
+            : "";
         return {
           name: requiredText(technology.name, `${name} name`, 80),
-          slug,
+          logo: imageSource(
+            technology.logo ??
+              (legacySlug ? `/stack/${legacySlug}.svg` : ""),
+            `${name} logo`,
+          ),
         };
       }),
     };

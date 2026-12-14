@@ -7,12 +7,7 @@ import {
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import type { StackGroup } from "@/lib/portfolio-content";
-
-type Technology = {
-  name: string;
-  slug: string;
-};
+import type { StackGroup, StackTechnology } from "@/lib/portfolio-content";
 
 type DragOrigin = {
   pointerId: number;
@@ -29,7 +24,7 @@ const orbitSparkAngles = [
   [18, 90, 162, 234, 306],
 ] as const;
 
-function OrbitLogo({ technology }: { technology: Technology }) {
+function OrbitLogo({ technology }: { technology: StackTechnology }) {
   const dragOrigin = useRef<DragOrigin | null>(null);
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLSpanElement>) => {
@@ -96,15 +91,22 @@ function OrbitLogo({ technology }: { technology: Technology }) {
     >
       <span className="stack-orbit-mark">
         <span className="stack-orbit-icon">
-          <Image
-            src={`/stack/${technology.slug}.svg`}
-            alt=""
-            width={40}
-            height={40}
-            onError={(event) => {
-              event.currentTarget.style.visibility = "hidden";
-            }}
-          />
+          {technology.logo ? (
+            <Image
+              src={technology.logo}
+              alt=""
+              width={40}
+              height={40}
+              unoptimized
+              onError={(event) => {
+                event.currentTarget.style.visibility = "hidden";
+              }}
+            />
+          ) : (
+            <span className="stack-orbit-fallback" aria-hidden="true">
+              {technology.name.slice(0, 1)}
+            </span>
+          )}
         </span>
         <span className="stack-orbit-name" aria-hidden="true">
           {technology.name}
@@ -170,7 +172,11 @@ export default function StackSection({ groups }: { groups: StackGroup[] }) {
                 onFocus={() => setHoveredCategory(group.title)}
                 onBlur={() => setHoveredCategory(null)}
               >
-                <li className="stack-orbit-hit" aria-hidden="true">
+                <li
+                  className="stack-orbit-hit"
+                  key={`${group.title}-hit-area`}
+                  aria-hidden="true"
+                >
                   <svg viewBox="0 0 100 100">
                     <circle cx="50" cy="50" r="49" />
                   </svg>
@@ -183,7 +189,7 @@ export default function StackSection({ groups }: { groups: StackGroup[] }) {
                   return (
                     <li
                       className="stack-orbit-node"
-                      key={technology.slug}
+                      key={`${technology.name}-${technologyIndex}`}
                       style={
                         { "--orbit-angle": `${angle}deg` } as CSSProperties
                       }

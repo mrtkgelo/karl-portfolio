@@ -40,9 +40,7 @@ export default function CertificationFolderPage({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.45 }}
           >
-            <p className="experience-eyebrow">{folder.status}</p>
             <h1 id="certification-page-title">{folder.title}</h1>
-            <p>{folder.description}</p>
           </motion.header>
 
           <div className="certification-page-count">
