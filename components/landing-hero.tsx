@@ -298,8 +298,7 @@ export default function LandingHero({ content }: { content: PortfolioContent }) 
               id="education"
               aria-labelledby="education-title"
             >
-              <div className="experience-glow" aria-hidden="true" />
-              <EducationJourney stages={content.educationStages} />
+              <EducationJourney />
             </section>
           )}
           {!isOffline && (

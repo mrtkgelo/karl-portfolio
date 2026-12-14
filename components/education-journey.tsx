@@ -1,123 +1,74 @@
-"use client";
+import Image from "next/image";
 
-import {
-  ArrowDownRight,
-  GraduationCap,
-  School,
-} from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useState } from "react";
-import type { EducationStage } from "@/lib/portfolio-content";
+type EducationStage = {
+  id: string;
+  institution: string;
+  logo?: string;
+  location: string;
+  dates: string;
+  program: string;
+  description: string;
+};
 
-export default function EducationJourney({
-  stages,
-}: {
-  stages: EducationStage[];
-}) {
-  const shouldReduceMotion = useReducedMotion();
-  const [selectedId, setSelectedId] = useState<string>(stages[0]?.id ?? "");
-  const selectedStage =
-    stages.find((stage) => stage.id === selectedId) ?? stages[0];
+const educationStages: EducationStage[] = [
+  {
+    id: "senior-high",
+    institution: "Add your school name",
+    location: "Add location",
+    dates: "Add years attended",
+    program: "Add your strand",
+    description: "The beginning of the academic journey.",
+  },
+  {
+    id: "college",
+    institution: "Add your college",
+    location: "Add location",
+    dates: "Add years attended",
+    program: "Add your program",
+    description: "The next chapter in the academic journey.",
+  },
+] as const;
 
-  if (!selectedStage) {
-    return (
-      <div className="next-section-inner education-section">
-        <header className="education-heading">
-          <div>
-            <h2 className="next-section-title" id="education-title">
-              Education
-            </h2>
-          </div>
-        </header>
-        <p className="experience-empty">Add education details in the portfolio studio.</p>
-      </div>
-    );
-  }
-
-  const StageIcon = selectedStage.id === "senior-high" ? School : GraduationCap;
-
+export default function EducationJourney() {
   return (
     <div className="next-section-inner education-section">
       <header className="education-heading">
-        <div>
-          <h2 className="next-section-title" id="education-title">
-            Education
-          </h2>
-        </div>
+        <h2 className="next-section-title" id="education-title">
+          Education
+        </h2>
       </header>
 
-      <div className="education-layout">
-        <div
-          className="education-selector"
-          role="group"
-          aria-label="Choose an education stage"
-        >
-          {stages.map((stage) => {
-            const Icon = stage.id === "senior-high" ? School : GraduationCap;
-            const isSelected = stage.id === selectedStage.id;
-
-            return (
-              <button
-                className={`education-stage${isSelected ? " is-selected" : ""}`}
-                key={stage.id}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => setSelectedId(stage.id)}
-              >
-                <span className="education-stage-icon" aria-hidden="true">
-                  <Icon size={20} strokeWidth={1.6} />
-                </span>
-                <span className="education-stage-copy">
-                  <span>{stage.shortLabel}</span>
-                  <strong>{stage.label}</strong>
-                </span>
-                <ArrowDownRight
-                  className="education-stage-arrow"
-                  size={18}
-                  strokeWidth={1.6}
-                  aria-hidden="true"
-                />
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="education-detail" aria-live="polite">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.article
-              className="education-detail-card"
-              key={selectedStage.id}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.22 }}
+      <div className="education-cards">
+        {educationStages.map((stage) => (
+          <article className="education-card" key={stage.id}>
+            <div
+              className={`education-card-heading${stage.logo ? " has-logo" : ""}`}
             >
-              <div className="education-detail-title">
-                <span className="education-detail-icon" aria-hidden="true">
-                  <StageIcon size={25} strokeWidth={1.5} />
-                </span>
-                <div>
-                  <h3>{selectedStage.label}</h3>
+              {stage.logo && (
+                <div className="education-card-logo">
+                  <Image
+                    src={stage.logo}
+                    alt={`${stage.institution} logo`}
+                    fill
+                    sizes="72px"
+                    style={{ objectFit: "cover", objectPosition: "center" }}
+                  />
                 </div>
+              )}
+              <div className="education-card-school">
+                <h3>{stage.institution}</h3>
+                <p className="education-card-meta">
+                  <span>{stage.location}</span>
+                  <span aria-hidden="true">|</span>
+                  <span>{stage.dates}</span>
+                </p>
               </div>
+            </div>
 
-              <dl className="education-facts">
-                <div>
-                  <dt>Institution</dt>
-                  <dd>{selectedStage.institution}</dd>
-                </div>
-                <div>
-                  <dt>Program</dt>
-                  <dd>{selectedStage.program}</dd>
-                </div>
-                <div>
-                  <dt>Years</dt>
-                  <dd>{selectedStage.dates}</dd>
-                </div>
-              </dl>
-            </motion.article>
-          </AnimatePresence>
-        </div>
+            <p className="education-card-program">{stage.program}</p>
+            <p className="education-card-description">{stage.description}</p>
+          </article>
+        ))}
       </div>
     </div>
   );
