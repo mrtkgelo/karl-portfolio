@@ -5,7 +5,8 @@ import ExperienceTimeline from "@/components/experience-timeline";
 
 export const metadata: Metadata = {
   title: "Experience | KARL — Developer Portfolio",
-  description: "Explore Karl's freelance, contract, and leadership experience.",
+  description:
+    "Explore Karl's professional, freelance, and leadership experience.",
 };
 
 export default function ExperiencePage() {
