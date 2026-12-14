@@ -430,6 +430,8 @@ export default function StudioEditor({
       institution: "",
       program: "",
       dates: "",
+      location: "",
+      description: "",
     };
     setContent((current) => ({
       ...current,
@@ -687,7 +689,7 @@ export default function StudioEditor({
             <SectionHeading
               eyebrow="03 / LEARNING"
               title="Education"
-              description="Manage the schools, programs, and dates shown in your education journey."
+              description="Manage schools, programs, dates, locations, and descriptions shown in your education journey."
               onAdd={addEducation}
               addLabel="Add education"
             />
@@ -723,6 +725,22 @@ export default function StudioEditor({
                       label="Years attended"
                       value={stage.dates}
                       onChange={(dates) => updateEducation(index, { dates })}
+                    />
+                    <Field
+                      label="School location"
+                      value={stage.location}
+                      onChange={(location) =>
+                        updateEducation(index, { location })
+                      }
+                    />
+                    <Field
+                      label="Description"
+                      value={stage.description}
+                      onChange={(description) =>
+                        updateEducation(index, { description })
+                      }
+                      multiline
+                      wide
                     />
                   </div>
                 </article>

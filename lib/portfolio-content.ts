@@ -27,6 +27,8 @@ export type EducationStage = {
   institution: string;
   program: string;
   dates: string;
+  location: string;
+  description: string;
 };
 
 export type StackTechnology = {
@@ -148,6 +150,8 @@ export const defaultPortfolioContent: PortfolioContent = {
       institution: "Add your school name",
       program: "Add your strand",
       dates: "Add years attended",
+      location: "Add location",
+      description: "Add a short description of your studies.",
     },
     {
       id: "college",
@@ -155,6 +159,8 @@ export const defaultPortfolioContent: PortfolioContent = {
       institution: "Add your college",
       program: "Add your program",
       dates: "Add years attended",
+      location: "Add location",
+      description: "Add a short description of your studies.",
     },
   ],
   projects,
@@ -406,6 +412,12 @@ export function parsePortfolioContent(value: unknown): PortfolioContent {
       institution: requiredText(stage.institution, `${label} institution`, 160),
       program: requiredText(stage.program, `${label} program`, 160),
       dates: text(stage.dates, `${label} dates`, 80),
+      location: text(stage.location ?? "", `${label} location`, 160),
+      description: text(
+        stage.description ?? "",
+        `${label} description`,
+        2000,
+      ),
     };
   });
   assertUnique(
