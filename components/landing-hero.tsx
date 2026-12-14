@@ -286,7 +286,6 @@ export default function LandingHero({ content }: { content: PortfolioContent }) 
             id={firstSection.id}
             aria-labelledby="next-section-title"
           >
-            {!isOffline && <div className="experience-glow" aria-hidden="true" />}
             {isOffline ? (
               <OfflineEditorCanvas />
             ) : (
