@@ -517,6 +517,51 @@ button {
   line-height: 1.7;
 }
 
+@media (max-width: 760px) {
+  .education-cards {
+    gap: 14px;
+  }
+
+  .education-card {
+    min-height: 0;
+    padding: 20px 14px;
+  }
+
+  .education-card-heading.has-logo {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+
+  .education-card-logo {
+    width: 48px;
+  }
+
+  .education-card-school h3 {
+    font-size: clamp(1.1rem, 4.5vw, 1.8rem);
+  }
+}
+
+@media (max-width: 420px) {
+  .education-cards {
+    gap: 10px;
+  }
+
+  .education-card {
+    padding: 16px 10px;
+  }
+
+  .education-card-heading.has-logo {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+
+  .education-card-logo {
+    width: 40px;
+  }
+
+  .education-card-school h3 {
+    font-size: clamp(1rem, 4.8vw, 1.35rem);
+  }
+}
+
 .next-section-inner {
   position: relative;
   z-index: 1;
@@ -3400,15 +3445,6 @@ summary:focus-visible {
 .certification-page-heading {
   max-width: 780px;
 }
-
-  .education-cards {
-    grid-template-columns: 1fr;
-  }
-
-  .education-card {
-    min-height: 0;
-    padding: 28px 24px;
-  }
 
 .certification-gallery-image {
   position: relative;
