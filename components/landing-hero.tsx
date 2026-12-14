@@ -283,7 +283,6 @@ export default function LandingHero() {
               id="education"
               aria-labelledby="education-title"
             >
-              <div className="experience-glow" aria-hidden="true" />
               <EducationJourney />
             </section>
           )}
