@@ -7,35 +7,34 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
+import type { EducationStage } from "@/lib/portfolio-content";
 
-const educationStages = [
-  {
-    id: "senior-high",
-    label: "Senior High School",
-    shortLabel: "Senior high",
-    Icon: School,
-    institution: "Add your school name",
-    program: "Add your strand",
-    dates: "Add years attended",
-  },
-  {
-    id: "college",
-    label: "College",
-    shortLabel: "College",
-    Icon: GraduationCap,
-    institution: "Add your college",
-    program: "Add your program",
-    dates: "Add years attended",
-  },
-] as const;
-
-export default function EducationJourney() {
+export default function EducationJourney({
+  stages,
+}: {
+  stages: EducationStage[];
+}) {
   const shouldReduceMotion = useReducedMotion();
-  const [selectedId, setSelectedId] = useState<string>(educationStages[0].id);
+  const [selectedId, setSelectedId] = useState<string>(stages[0]?.id ?? "");
   const selectedStage =
-    educationStages.find((stage) => stage.id === selectedId) ??
-    educationStages[0];
-  const StageIcon = selectedStage.Icon;
+    stages.find((stage) => stage.id === selectedId) ?? stages[0];
+
+  if (!selectedStage) {
+    return (
+      <div className="next-section-inner education-section">
+        <header className="education-heading">
+          <div>
+            <h2 className="next-section-title" id="education-title">
+              Education
+            </h2>
+          </div>
+        </header>
+        <p className="experience-empty">Add education details in the portfolio studio.</p>
+      </div>
+    );
+  }
+
+  const StageIcon = selectedStage.id === "senior-high" ? School : GraduationCap;
 
   return (
     <div className="next-section-inner education-section">
@@ -53,8 +52,8 @@ export default function EducationJourney() {
           role="group"
           aria-label="Choose an education stage"
         >
-          {educationStages.map((stage) => {
-            const Icon = stage.Icon;
+          {stages.map((stage) => {
+            const Icon = stage.id === "senior-high" ? School : GraduationCap;
             const isSelected = stage.id === selectedStage.id;
 
             return (

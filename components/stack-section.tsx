@@ -7,6 +7,7 @@ import {
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from "react";
+import type { StackGroup } from "@/lib/portfolio-content";
 
 type Technology = {
   name: string;
@@ -19,48 +20,6 @@ type DragOrigin = {
   clientY: number;
   orbitAngle: number;
 };
-
-const stackGroups = [
-  {
-    title: "Languages",
-    phase: 0,
-    technologies: [
-      { name: "PHP", slug: "php" },
-      { name: "JavaScript", slug: "javascript" },
-      { name: "Python", slug: "python" },
-      { name: "Java", slug: "java" },
-    ],
-  },
-  {
-    title: "Frameworks & Libraries",
-    phase: 45,
-    technologies: [
-      { name: "Laravel", slug: "laravel" },
-      { name: "Angular", slug: "angular" },
-      { name: "Livewire", slug: "livewire" },
-      { name: "Tailwind CSS", slug: "tailwindcss" },
-    ],
-  },
-  {
-    title: "Databases",
-    phase: 0,
-    technologies: [
-      { name: "MySQL", slug: "mysql" },
-      { name: "SQLite", slug: "sqlite" },
-    ],
-  },
-  {
-    title: "Tools & Platforms",
-    phase: 54,
-    technologies: [
-      { name: "Git", slug: "git" },
-      { name: "GitHub", slug: "github" },
-      { name: "Docker", slug: "docker" },
-      { name: "Railway", slug: "railway" },
-      { name: "Vercel", slug: "vercel" },
-    ],
-  },
-] as const;
 
 const orbitDuration = "64s";
 const orbitSparkAngles = [
@@ -142,6 +101,9 @@ function OrbitLogo({ technology }: { technology: Technology }) {
             alt=""
             width={40}
             height={40}
+            onError={(event) => {
+              event.currentTarget.style.visibility = "hidden";
+            }}
           />
         </span>
         <span className="stack-orbit-name" aria-hidden="true">
@@ -152,7 +114,7 @@ function OrbitLogo({ technology }: { technology: Technology }) {
   );
 }
 
-export default function StackSection() {
+export default function StackSection({ groups }: { groups: StackGroup[] }) {
   const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
 
   return (
@@ -187,7 +149,7 @@ export default function StackSection() {
               {hoveredCategory}
             </span>
           )}
-          {stackGroups.map((group, groupIndex) => {
+          {groups.map((group, groupIndex) => {
             const direction = groupIndex % 2 === 0 ? "reverse" : "normal";
             const counterDirection =
               direction === "normal" ? "reverse" : "normal";
@@ -230,7 +192,7 @@ export default function StackSection() {
                     </li>
                   );
                 })}
-                {orbitSparkAngles[groupIndex].map((angle, sparkIndex) => (
+                {(orbitSparkAngles[groupIndex % orbitSparkAngles.length] ?? []).map((angle, sparkIndex) => (
                   <li
                     className="stack-orbit-node stack-orbit-spark"
                     key={`${group.title}-spark-${sparkIndex}`}

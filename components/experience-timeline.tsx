@@ -7,123 +7,34 @@ import {
   MapPin,
   Users,
   X,
-  type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import type {
+  Experience,
+  ExperienceGroup,
+} from "@/lib/portfolio-content";
 
-type Experience = {
-  id: string;
-  category: string;
-  title: string;
-  organization: string;
-  place: string;
-  dateRange: string;
-  description: string;
-  Icon: LucideIcon;
-};
+function getExperienceIcon(category: string) {
+  const normalizedCategory = category.toLowerCase();
+  if (normalizedCategory.includes("community") || normalizedCategory.includes("volunteer")) {
+    return Heart;
+  }
+  if (normalizedCategory.includes("organization") || normalizedCategory.includes("leadership")) {
+    return Users;
+  }
+  return Briefcase;
+}
 
-type ExperienceGroup = {
-  id: string;
-  title: string;
-  emptyMessage?: string;
-  experiences: Experience[];
-};
-
-const experienceGroups: ExperienceGroup[] = [
-  {
-    id: "employment",
-    title: "Employment",
-    emptyMessage: "No employment experience yet.",
-    experiences: [],
-  },
-  {
-    id: "freelance-contract",
-    title: "Freelance & Contract",
-    experiences: [
-      {
-        id: "freelance",
-        category: "Freelance",
-        title: "Add freelance role",
-        organization: "Client or independent",
-        place: "Location or remote",
-        dateRange: "Add date range",
-        description:
-          "Describe the client work or independent contribution here.",
-        Icon: Briefcase,
-      },
-      {
-        id: "contract",
-        category: "Contract",
-        title: "Add contract role",
-        organization: "Company or client",
-        place: "Location or remote",
-        dateRange: "Add date range",
-        description:
-          "Add the scope of the contract and the work you contributed.",
-        Icon: Briefcase,
-      },
-      {
-        id: "client-project",
-        category: "Freelance project",
-        title: "Add client project",
-        organization: "Client or independent",
-        place: "Location or remote",
-        dateRange: "Add date range",
-        description:
-          "Summarize a project completed for a client or independently.",
-        Icon: Briefcase,
-      },
-    ],
-  },
-  {
-    id: "organizations-leadership",
-    title: "Organizations & Leadership",
-    experiences: [
-      {
-        id: "organization",
-        category: "Organization leadership",
-        title: "Add leadership role",
-        organization: "Student organization",
-        place: "Campus or community",
-        dateRange: "Add date range",
-        description:
-          "Add your role in the organization and the work you contributed.",
-        Icon: Users,
-      },
-      {
-        id: "community",
-        category: "Community",
-        title: "Add volunteer experience",
-        organization: "Community organization",
-        place: "Location or remote",
-        dateRange: "Add date range",
-        description: "Add a community, volunteer, or service role here.",
-        Icon: Heart,
-      },
-      {
-        id: "organization-role",
-        category: "Organization",
-        title: "Add organization role",
-        organization: "Student organization or community group",
-        place: "Campus or community",
-        dateRange: "Add date range",
-        description:
-          "Describe your involvement and contributions to the organization.",
-        Icon: Users,
-      },
-    ],
-  },
-];
-
-const experiences = experienceGroups.flatMap((group) => group.experiences);
 const initialVisiblePerGroup = 2;
 
 export default function ExperienceTimeline({
   mode = "preview",
+  experienceGroups,
 }: {
   mode?: "preview" | "full";
+  experienceGroups: ExperienceGroup[];
 }) {
   const isFullPage = mode === "full";
   const shouldReduceMotion = useReducedMotion();
@@ -140,6 +51,7 @@ export default function ExperienceTimeline({
     (count, group) => count + group.experiences.length,
     0,
   );
+  const experiences = experienceGroups.flatMap((group) => group.experiences);
   const remainingCount = experiences.length - visibleExperienceCount;
   const Heading = isFullPage ? "h1" : "h2";
 
@@ -192,7 +104,7 @@ export default function ExperienceTimeline({
               {group.experiences.length > 0 ? (
                 <ol className="experience-list">
                   {group.experiences.map((experience) => {
-                    const Icon = experience.Icon;
+                    const Icon = getExperienceIcon(experience.category);
                     const index = experiences.findIndex(
                       (item) => item.id === experience.id,
                     );

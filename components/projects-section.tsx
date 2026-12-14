@@ -7,7 +7,6 @@ import { useEffect, useRef, useState } from "react";
 import ProjectCard from "@/components/project-card";
 import {
   getProjectTitle,
-  projects,
   type Project,
 } from "@/data/portfolio";
 
@@ -15,8 +14,10 @@ const previewLimit = 5;
 
 export default function ProjectsSection({
   mode = "preview",
+  projects,
 }: {
   mode?: "preview" | "full";
+  projects: Project[];
 }) {
   const isFullPage = mode === "full";
   const shouldReduceMotion = useReducedMotion();

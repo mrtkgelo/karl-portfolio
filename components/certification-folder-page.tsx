@@ -70,12 +70,19 @@ export default function CertificationFolderPage({
                   onClick={() => setSelectedCertificate(certificate)}
                 >
                   <span className="certification-gallery-image">
-                    <Image
-                      src={certificate.image}
-                      alt={certificate.alt}
-                      fill
-                      sizes="(max-width: 760px) 90vw, 40vw"
-                    />
+                    {certificate.image ? (
+                      <Image
+                        src={certificate.image}
+                        alt={certificate.alt}
+                        fill
+                        sizes="(max-width: 760px) 90vw, 40vw"
+                        unoptimized
+                      />
+                    ) : (
+                      <span className="certification-page-empty">
+                        Scan not uploaded.
+                      </span>
+                    )}
                     <ArrowUpRight
                       className="certification-gallery-open"
                       size={18}
