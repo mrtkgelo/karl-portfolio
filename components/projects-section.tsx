@@ -8,7 +8,6 @@ import { useEffect, useRef, useState } from "react";
 import ProjectCard from "@/components/project-card";
 import {
   getProjectTitle,
-  projects,
   type Project,
 } from "@/data/portfolio";
 
@@ -16,15 +15,16 @@ const previewLimit = 5;
 
 export default function ProjectsSection({
   mode = "preview",
+  projects,
 }: {
   mode?: "preview" | "full";
+  projects: Project[];
 }) {
   const isFullPage = mode === "full";
   const shouldReduceMotion = useReducedMotion();
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const visibleProjects = isFullPage ? projects : projects.slice(0, previewLimit);
-  const remainingCount = projects.length - visibleProjects.length;
   const selectedProjectIndex = selectedProject
     ? projects.indexOf(selectedProject)
     : -1;
@@ -50,7 +50,6 @@ export default function ProjectsSection({
         <div className="project-section-inner">
           <header className="project-heading">
             <div>
-              <p className="project-eyebrow">A few things I&apos;ve been building</p>
               <Heading className="project-section-title" id="projects-title">
                 What I&apos;ve Cooked<span>.</span>
               </Heading>
@@ -72,23 +71,14 @@ export default function ProjectsSection({
             </div>
           ) : (
             <div className="project-empty">
-              <span className="project-empty-index">01 — 00</span>
-              <p>The next good idea starts here.</p>
-              <span>New work is on its way.</span>
+              <p>More work coming soon.</p>
             </div>
           )}
 
           {!isFullPage && (
             <div className="project-more">
-              <span>
-                {remainingCount > 0
-                  ? `${remainingCount} more ${remainingCount === 1 ? "project" : "projects"} to explore`
-                  : "A growing collection of work"}
-              </span>
               <Link className="project-more-link" href="/projects">
-                {remainingCount > 0
-                  ? `View ${remainingCount} more ${remainingCount === 1 ? "project" : "projects"}`
-                  : `View all projects (${projects.length.toString().padStart(2, "0")})`}
+                View all projects
                 <ArrowRight size={17} strokeWidth={1.7} aria-hidden="true" />
               </Link>
             </div>
@@ -134,10 +124,7 @@ export default function ProjectsSection({
               transition={{ duration: shouldReduceMotion ? 0 : 0.22 }}
             >
               <div className="project-dialog-topline">
-                <span>
-                  PROJECT {selectedProjectIndex + 1} /{" "}
-                  {projects.length.toString().padStart(2, "0")}
-                </span>
+                <span>Project details</span>
                 <button
                   className="project-dialog-close"
                   type="button"

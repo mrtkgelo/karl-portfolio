@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { X } from "lucide-react";
 import Link from "next/link";
 import ProjectsSection from "@/components/projects-section";
+import { getPortfolioContent } from "@/lib/portfolio-content";
 
 export const metadata: Metadata = {
   title: "Projects | KARL — Developer Portfolio",
@@ -9,6 +11,15 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
+  return (
+    <Suspense fallback={<div className="studio-loading">Loading projects…</div>}>
+      <ProjectsContent />
+    </Suspense>
+  );
+}
+
+async function ProjectsContent() {
+  const content = await getPortfolioContent();
   return (
     <main className="project-page">
       <div className="project-page-toolbar">
@@ -21,7 +32,7 @@ export default function ProjectsPage() {
           <span>Back</span>
         </Link>
       </div>
-      <ProjectsSection mode="full" />
+      <ProjectsSection mode="full" projects={content.projects} />
     </main>
   );
 }
