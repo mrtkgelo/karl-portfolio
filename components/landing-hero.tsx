@@ -14,8 +14,15 @@ import {
   useReducedMotion,
 } from "motion/react";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import AsciiWordmark from "@/components/ascii-wordmark";
+import CertificationsSection from "@/components/certifications-section";
+import ContactFooter from "@/components/contact-footer";
+import EducationJourney from "@/components/education-journey";
 import ExperienceTimeline from "@/components/experience-timeline";
 import OfflineEditorCanvas from "@/components/offline-editor-canvas";
+import ProjectsSection from "@/components/projects-section";
+import StackSection from "@/components/stack-section";
+import type { PortfolioContent } from "@/lib/portfolio-content";
 
 type Dashboard = "dev" | "offline";
 const colorThemes = ["day", "night", "neutral"] as const;
@@ -56,7 +63,7 @@ const navigation: Record<Dashboard, { label: string; href: string }[]> = {
     { label: "Projects", href: "#projects" },
     { label: "Stack", href: "#stack" },
     { label: "Certification", href: "#certification" },
-    { label: "Contacts", href: "#contacts" },
+    { label: "Contact", href: "#contacts" },
   ],
   offline: [
     { label: "Graphics", href: "#graphics" },
@@ -74,7 +81,7 @@ const loadingStages = [
   "READY",
 ];
 
-export default function LandingHero() {
+export default function LandingHero({ content }: { content: PortfolioContent }) {
   const shouldReduceMotion = useReducedMotion();
   const [isLoading, setIsLoading] = useState(true);
   const [loadingStage, setLoadingStage] = useState(0);
@@ -173,7 +180,7 @@ export default function LandingHero() {
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               >
-                k
+                k.
               </motion.span>
               <div className="loading-track" aria-hidden="true">
                 <motion.span
@@ -204,11 +211,17 @@ export default function LandingHero() {
           <header
             className={`site-header${isCompact ? " is-compact" : ""}`}
           >
-            <a className="brand" href="#home" aria-label="Karl Marteja, home">
+            <a
+              className="brand"
+              href="#home"
+              aria-label={`${isOffline ? "Kairo Hues" : content.displayName}, home`}
+            >
               <span className="logo-mark" aria-hidden="true">
-                k
+                k.
               </span>
-              <span className="brand-name">{isOffline ? "KAIRO" : "KARL"}</span>
+              <span className="brand-name">
+                {isOffline ? "KAIRO.HUES" : content.displayName}
+              </span>
             </a>
 
             <nav className="desktop-nav" aria-label="Primary navigation">
@@ -261,6 +274,10 @@ export default function LandingHero() {
             aria-label="Home"
           >
             {!isOffline && <div className="hero-ambience" aria-hidden="true" />}
+            <AsciiWordmark
+              wordmark={isOffline ? "KAIRO.HUES" : "KARL MARTEJA"}
+              animateIn={!isLoading}
+            />
           </section>
 
           <section
@@ -272,9 +289,30 @@ export default function LandingHero() {
             {isOffline ? (
               <OfflineEditorCanvas />
             ) : (
-              <ExperienceTimeline />
+              <ExperienceTimeline experienceGroups={content.experienceGroups} />
             )}
           </section>
+          {!isOffline && (
+            <section
+              className="next-section education-section-shell"
+              id="education"
+              aria-labelledby="education-title"
+            >
+              <div className="experience-glow" aria-hidden="true" />
+              <EducationJourney stages={content.educationStages} />
+            </section>
+          )}
+          {!isOffline && (
+            <>
+              <ProjectsSection projects={content.projects} />
+              <StackSection groups={content.stackGroups} />
+              <CertificationsSection folders={content.certificationFolders} />
+              <ContactFooter
+                contact={content.contact}
+                displayName={content.displayName}
+              />
+            </>
+          )}
         </main>
       </>
     </MotionConfig>
