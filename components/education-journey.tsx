@@ -92,10 +92,6 @@ export default function EducationJourney({
               exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.22 }}
             >
-              <div className="education-detail-topline">
-                <span>{selectedStage.label}</span>
-              </div>
-
               <div className="education-detail-title">
                 <span className="education-detail-icon" aria-hidden="true">
                   <StageIcon size={25} strokeWidth={1.5} />

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   ArrowUpRight,
   Briefcase,
@@ -140,11 +141,18 @@ export default function ExperienceTimeline({
 
                           <span className="experience-item-content">
                             <span className="experience-item-heading">
-                              <span
-                                className="experience-logo"
-                                aria-hidden="true"
-                              >
-                                <Icon size={21} strokeWidth={1.6} />
+                              <span className="experience-logo">
+                                {experience.logo ? (
+                                  <Image
+                                    src={experience.logo}
+                                    alt={`${experience.organization} logo`}
+                                    width={34}
+                                    height={34}
+                                    unoptimized
+                                  />
+                                ) : (
+                                  <Icon size={21} strokeWidth={1.6} aria-hidden="true" />
+                                )}
                               </span>
                               <span className="experience-item-copy">
                                 <span className="experience-category">

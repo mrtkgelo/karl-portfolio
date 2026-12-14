@@ -10,11 +10,14 @@ import {
   GraduationCap,
   Layers3,
   LogOut,
+  Monitor,
+  Moon,
   Plus,
   Save,
+  Sun,
   Trash2,
 } from "lucide-react";
-import { useActionState, useState } from "react";
+import { useActionState, useState, useSyncExternalStore } from "react";
 import { savePortfolioAction, signOutAction } from "@/app/studio/actions";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 import type {
@@ -34,6 +37,30 @@ type Section =
   | "stack"
   | "certifications"
   | "contact";
+type StudioMode = "dev" | "offline";
+type StudioTheme = "system" | "light" | "dark";
+
+const themeStorageKey = "portfolio-studio-theme";
+const themeChangeEvent = "portfolio-studio-theme-change";
+
+function getStoredStudioTheme(): StudioTheme {
+  const savedTheme = window.localStorage.getItem(themeStorageKey);
+  return savedTheme === "light" || savedTheme === "dark" ? savedTheme : "system";
+}
+
+function subscribeToStudioTheme(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(themeChangeEvent, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(themeChangeEvent, onChange);
+  };
+}
+
+function setStoredStudioTheme(theme: StudioTheme) {
+  window.localStorage.setItem(themeStorageKey, theme);
+  window.dispatchEvent(new Event(themeChangeEvent));
+}
 
 const sections: { id: Section; label: string; Icon: typeof Layers3 }[] = [
   { id: "profile", label: "Profile", Icon: ContactRound },
@@ -138,6 +165,12 @@ export default function StudioEditor({
 }) {
   const [content, setContent] = useState(initialContent);
   const [activeSection, setActiveSection] = useState<Section>("profile");
+  const [studioMode, setStudioMode] = useState<StudioMode>("dev");
+  const studioTheme = useSyncExternalStore(
+    subscribeToStudioTheme,
+    getStoredStudioTheme,
+    () => "system",
+  );
   const [uploading, setUploading] = useState<string | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [saveState, saveAction, isSaving] = useActionState(savePortfolioAction, {
@@ -252,27 +285,26 @@ export default function StudioEditor({
     }));
   };
 
-  const uploadCertificate = async (
-    folderIndex: number,
-    certificateIndex: number,
+  const uploadImage = async (
     file: File,
+    imageType: "certificates" | "experience-logos" | "stack-logos",
     uploadId: string,
-  ) => {
+  ): Promise<string | null> => {
     setUploadError(null);
     if (!file.type.startsWith("image/")) {
       setUploadError("Choose an image file.");
-      return;
+      return null;
     }
     if (file.size > 10 * 1024 * 1024) {
       setUploadError("Images must be 10 MB or smaller.");
-      return;
+      return null;
     }
 
     setUploading(uploadId);
     try {
       const supabase = createSupabaseBrowserClient();
       const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
-      const path = `certificates/${crypto.randomUUID()}-${safeName}`;
+      const path = `${imageType}/${crypto.randomUUID()}-${safeName}`;
       const { error } = await supabase.storage
         .from("portfolio-assets")
         .upload(path, file, {
@@ -283,20 +315,58 @@ export default function StudioEditor({
 
       if (error) {
         setUploadError(`Upload failed: ${error.message}`);
-        return;
+        return null;
       }
 
       const { data } = supabase.storage
         .from("portfolio-assets")
         .getPublicUrl(path);
-      updateCertificate(folderIndex, certificateIndex, { image: data.publicUrl });
+      return data.publicUrl;
     } catch (error) {
       setUploadError(
-        error instanceof Error ? error.message : "Certificate upload failed.",
+        error instanceof Error ? error.message : "Image upload failed.",
       );
+      return null;
     } finally {
       setUploading(null);
     }
+  };
+
+  const uploadCertificate = async (
+    folderIndex: number,
+    certificateIndex: number,
+    file: File,
+    uploadId: string,
+  ) => {
+    const image = await uploadImage(file, "certificates", uploadId);
+    if (image) updateCertificate(folderIndex, certificateIndex, { image });
+  };
+
+  const uploadExperienceLogo = async (
+    groupIndex: number,
+    entryIndex: number,
+    file: File,
+    uploadId: string,
+  ) => {
+    const logo = await uploadImage(file, "experience-logos", uploadId);
+    if (logo) updateExperience(groupIndex, entryIndex, { logo });
+  };
+
+  const uploadStackLogo = async (
+    groupIndex: number,
+    technologyIndex: number,
+    file: File,
+    uploadId: string,
+  ) => {
+    const logo = await uploadImage(file, "stack-logos", uploadId);
+    if (!logo) return;
+
+    const group = content.stackGroups[groupIndex];
+    updateStack(groupIndex, {
+      technologies: group.technologies.map((technology, index) =>
+        index === technologyIndex ? { ...technology, logo } : technology,
+      ),
+    });
   };
 
   const addProject = () => {
@@ -339,6 +409,7 @@ export default function StudioEditor({
       place: "",
       dateRange: "",
       description: "",
+      logo: "",
     };
     updateExperienceGroup(groupIndex, {
       experiences: [
@@ -377,7 +448,7 @@ export default function StudioEditor({
     updateStack(groupIndex, {
       technologies: [
         ...group.technologies,
-        { name: "", slug: "javascript" },
+        { name: "", logo: "" },
       ],
     });
   };
@@ -546,7 +617,47 @@ export default function StudioEditor({
                             })
                           }
                         />
+                        <label className="studio-upload-field">
+                          <span>Organization logo</span>
+                          <input
+                            accept="image/*"
+                            type="file"
+                            disabled={
+                              uploading ===
+                              `experience:${groupIndex}:${entryIndex}`
+                            }
+                            onChange={(event) => {
+                              const file = event.target.files?.[0];
+                              if (file) {
+                                void uploadExperienceLogo(
+                                  groupIndex,
+                                  entryIndex,
+                                  file,
+                                  `experience:${groupIndex}:${entryIndex}`,
+                                );
+                              }
+                              event.currentTarget.value = "";
+                            }}
+                          />
+                          <small>
+                            {uploading ===
+                            `experience:${groupIndex}:${entryIndex}`
+                              ? "Uploading…"
+                              : "Choose an image, up to 10 MB"}
+                          </small>
+                        </label>
                       </div>
+                      {experience.logo && (
+                        <div className="studio-logo-preview">
+                          <Image
+                            src={experience.logo}
+                            alt={`${experience.organization} logo`}
+                            width={56}
+                            height={56}
+                            unoptimized
+                          />
+                        </div>
+                      )}
                     </div>
                   ))}
                   <button
@@ -761,7 +872,7 @@ export default function StudioEditor({
                     onChange={(title) => updateStack(groupIndex, { title })}
                   />
                   {group.technologies.map((technology, index) => (
-                    <div className="studio-inline-row" key={`${technology.slug}-${index}`}>
+                    <div className="studio-inline-row" key={`${technology.name}-${index}`}>
                       <Field
                         label="Technology"
                         value={technology.name}
@@ -774,18 +885,43 @@ export default function StudioEditor({
                           })
                         }
                       />
-                      <Field
-                        label="Icon slug"
-                        value={technology.slug}
-                        onChange={(slug) =>
-                          updateStack(groupIndex, {
-                            technologies: group.technologies.map(
-                              (item, itemIndex) =>
-                                itemIndex === index ? { ...item, slug } : item,
-                            ),
-                          })
-                        }
-                      />
+                      <label className="studio-upload-field">
+                        <span>Logo image</span>
+                        <input
+                          accept="image/*"
+                          type="file"
+                          disabled={
+                            uploading === `stack:${groupIndex}:${index}`
+                          }
+                          onChange={(event) => {
+                            const file = event.target.files?.[0];
+                            if (file) {
+                              void uploadStackLogo(
+                                groupIndex,
+                                index,
+                                file,
+                                `stack:${groupIndex}:${index}`,
+                              );
+                            }
+                            event.currentTarget.value = "";
+                          }}
+                        />
+                        <small>
+                          {uploading === `stack:${groupIndex}:${index}`
+                            ? "Uploading…"
+                            : "Choose an image, up to 10 MB"}
+                        </small>
+                      </label>
+                      {technology.logo && (
+                        <Image
+                          className="studio-inline-logo"
+                          src={technology.logo}
+                          alt={`${technology.name} logo`}
+                          width={40}
+                          height={40}
+                          unoptimized
+                        />
+                      )}
                       <RemoveButton
                         label={`Remove ${technology.name || "technology"}`}
                         onClick={() =>
@@ -1177,7 +1313,7 @@ export default function StudioEditor({
   );
 
   return (
-    <div className="studio-dashboard">
+    <div className="studio-dashboard" data-theme={studioTheme}>
       <form action={saveAction} className="studio-dashboard-form">
         <input
           type="hidden"
@@ -1200,6 +1336,7 @@ export default function StudioEditor({
                 className={`studio-nav-item${activeSection === id ? " is-active" : ""}`}
                 key={id}
                 type="button"
+                disabled={studioMode === "offline"}
                 onClick={() => setActiveSection(id)}
               >
                 <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
@@ -1236,17 +1373,58 @@ export default function StudioEditor({
               </strong>
             </div>
             <div className="studio-topbar-actions">
+              <div className="studio-mode-switch" role="group" aria-label="Portfolio mode">
+                <button
+                  type="button"
+                  aria-pressed={studioMode === "dev"}
+                  className={studioMode === "dev" ? "is-active" : ""}
+                  onClick={() => setStudioMode("dev")}
+                >
+                  Dev Mode
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={studioMode === "offline"}
+                  className={studioMode === "offline" ? "is-active" : ""}
+                  onClick={() => setStudioMode("offline")}
+                >
+                  Life Offline
+                </button>
+              </div>
+              <div className="studio-theme-switch" role="group" aria-label="Editor color theme">
+                {(
+                  [
+                    ["system", Monitor, "System"],
+                    ["light", Sun, "Light"],
+                    ["dark", Moon, "Dark"],
+                  ] as const
+                ).map(([theme, Icon, label]) => (
+                  <button
+                    key={theme}
+                    type="button"
+                    aria-label={`${label} color theme`}
+                    aria-pressed={studioTheme === theme}
+                    title={`${label} theme`}
+                    className={studioTheme === theme ? "is-active" : ""}
+                    onClick={() => setStoredStudioTheme(theme)}
+                  >
+                    <Icon size={15} aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
               <Link className="studio-view-site" href="/" target="_blank">
                 View live site <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
-              <button
-                className="studio-save-button"
-                type="submit"
-                disabled={isSaving}
-              >
-                <Save size={16} aria-hidden="true" />
-                {isSaving ? "Saving…" : "Save changes"}
-              </button>
+              {studioMode === "dev" && (
+                <button
+                  className="studio-save-button"
+                  type="submit"
+                  disabled={isSaving}
+                >
+                  <Save size={16} aria-hidden="true" />
+                  {isSaving ? "Saving…" : "Save changes"}
+                </button>
+              )}
             </div>
           </header>
           <section className="studio-content">
@@ -1278,11 +1456,16 @@ export default function StudioEditor({
                 {saveState.message}
               </p>
             )}
-            <div className="studio-editor-panel">{renderActiveSection()}</div>
-            <footer className="studio-content-footer">
-              <span>Changes are published immediately after saving.</span>
-              <span>Drafts and undo history are not enabled yet.</span>
-            </footer>
+            <div className="studio-editor-panel">
+              {studioMode === "dev" ? (
+                renderActiveSection()
+              ) : (
+                <div className="studio-offline-panel">
+                  <h2>Life Offline</h2>
+                  <p>Offline content controls will be added next.</p>
+                </div>
+              )}
+            </div>
           </section>
         </main>
       </form>

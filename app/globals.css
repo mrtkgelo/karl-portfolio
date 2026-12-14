@@ -4176,3 +4176,176 @@ summary:focus-visible {
     transform: none;
   }
 }
+
+.experience-eyebrow,
+.project-eyebrow,
+.stack-eyebrow,
+.contact-eyebrow {
+  display: none;
+}
+
+.next-section-title,
+.project-section-title,
+.stack-title {
+  font-size: clamp(2.8rem, 6vw, 5.6rem);
+  line-height: 0.96;
+}
+
+.experience-list {
+  gap: 12px;
+  padding-left: 0;
+}
+
+.experience-list::before,
+.experience-item::before {
+  display: none;
+}
+
+.experience-item,
+.experience-item:last-child {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--cream) 92%, transparent);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.experience-item:hover,
+.experience-item:focus-within {
+  border-color: var(--green);
+}
+
+.experience-item-trigger {
+  gap: 22px;
+  padding: clamp(16px, 2.5vw, 26px);
+}
+
+.experience-description {
+  display: none;
+}
+
+.experience-logo,
+.education-stage,
+.education-detail-card,
+.project-card,
+.project-card-open,
+.project-artwork-window,
+.project-tag,
+.project-dialog,
+.project-action,
+.stack-orbit-icon,
+.certification-folder,
+.certification-file,
+.certification-view-all,
+.certification-gallery-card,
+.certification-gallery-open,
+.certification-page-empty,
+.contact-panel,
+.contact-cta,
+.contact-social-link,
+.editor-resize-handle {
+  border-radius: 8px;
+}
+
+.education-layout {
+  gap: clamp(20px, 4vw, 56px);
+}
+
+.education-selector {
+  gap: 12px;
+}
+
+.education-detail-topline,
+.education-facts,
+.education-count,
+.project-count,
+.certifications-count,
+.certification-page-count,
+.certification-folder-bottom,
+.contact-footer-content {
+  border-top: 0;
+  border-bottom: 0;
+}
+
+.education-facts {
+  gap: 12px;
+  padding: 18px 0 0;
+}
+
+.education-facts > div {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+
+.education-facts div:last-child {
+  grid-column: auto;
+}
+
+.project-section .project-grid {
+  margin-top: 0;
+}
+
+.project-card-description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.certification-folder {
+  border-radius: 8px;
+}
+
+.certification-folder-tab,
+.certification-folder-topline {
+  display: none;
+}
+
+.certification-folder-bottom {
+  padding-top: 0;
+}
+
+.certification-folder-row,
+.certification-gallery-card {
+  border-radius: 8px;
+}
+
+.certification-folder-row.is-open .certification-folder {
+  transform: translateY(3px);
+}
+
+.certification-file-title {
+  border-radius: 4px;
+}
+
+.contact-panel {
+  border-bottom: 1px solid color-mix(in srgb, var(--green) 30%, var(--line));
+}
+
+.contact-footer-content {
+  padding-top: 0;
+}
+
+.contact-social-link {
+  width: 42px;
+  height: 42px;
+}
+
+@media (max-width: 760px) {
+  .next-section-title,
+  .project-section-title,
+  .stack-title {
+    font-size: clamp(2.6rem, 10vw, 4.2rem);
+  }
+
+  .experience-item-trigger {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .education-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
