@@ -142,11 +142,6 @@ export default function ExperienceTimeline({
   );
   const remainingCount = experiences.length - visibleExperienceCount;
   const Heading = isFullPage ? "h1" : "h2";
-  const selectedIndex = selectedExperience
-    ? experiences.findIndex(
-        (experience) => experience.id === selectedExperience.id,
-      ) + 1
-    : 0;
 
   const closeDetails = () => {
     const dialog = dialogRef.current;
@@ -171,26 +166,11 @@ export default function ExperienceTimeline({
       <div className="next-section-inner experience-section">
         <header className="experience-heading">
           <div>
-            <p className="experience-eyebrow">Undergraduate experience log</p>
             <Heading className="next-section-title" id="next-section-title">
               Experience
             </Heading>
           </div>
-          <p className="experience-intro">
-            Experience, grouped by employment, freelance and contract work,
-            and organizations and leadership.
-          </p>
         </header>
-
-        <div className="experience-count" aria-live="polite">
-          <span>
-            <strong>{experiences.length.toString().padStart(2, "0")}</strong>{" "}
-            editable placeholders
-          </span>
-          <span>
-            {visibleExperienceCount} shown
-          </span>
-        </div>
 
         <div
           className="experience-timeline"
@@ -216,7 +196,6 @@ export default function ExperienceTimeline({
                     const index = experiences.findIndex(
                       (item) => item.id === experience.id,
                     );
-                    const sequence = (index + 1).toString().padStart(2, "0");
 
                     return (
                       <motion.li
@@ -242,10 +221,6 @@ export default function ExperienceTimeline({
                           onClick={() => setSelectedExperience(experience)}
                         >
                           <span className="experience-date">
-                            <span className="experience-sequence">
-                              {sequence} /{" "}
-                              {experiences.length.toString().padStart(2, "0")}
-                            </span>
                             <span className="experience-date-range">
                               {experience.dateRange}
                             </span>
@@ -309,15 +284,11 @@ export default function ExperienceTimeline({
 
         {!isFullPage && remainingCount > 0 && (
           <div className="experience-more">
-            <span className="experience-more-note">
-              {remainingCount} more placeholder
-              {remainingCount === 1 ? "" : "s"} to explore
-            </span>
             <Link
               className="experience-more-button"
               href="/experience"
             >
-              View all ({experiences.length}) experiences
+              View all experience
               <ArrowUpRight size={17} strokeWidth={1.7} aria-hidden="true" />
             </Link>
           </div>
@@ -349,10 +320,7 @@ export default function ExperienceTimeline({
         {selectedExperience && (
           <article className="experience-dialog-content">
             <div className="experience-dialog-topline">
-              <span>
-                Experience {selectedIndex.toString().padStart(2, "0")} /{" "}
-                {experiences.length.toString().padStart(2, "0")}
-              </span>
+              <span>Experience</span>
               <button
                 className="experience-dialog-close"
                 type="button"

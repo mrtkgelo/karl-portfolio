@@ -70,11 +70,6 @@ const orbitSparkAngles = [
   [18, 90, 162, 234, 306],
 ] as const;
 
-const stackTechnologyCount = stackGroups.reduce(
-  (total, group) => total + group.technologies.length,
-  0,
-);
-
 function OrbitLogo({ technology }: { technology: Technology }) {
   const dragOrigin = useRef<DragOrigin | null>(null);
 
@@ -179,23 +174,11 @@ export default function StackSection() {
       <div className="stack-inner">
         <header className="stack-heading">
           <div>
-            <p className="stack-eyebrow">04 / The current toolkit</p>
             <h2 className="stack-title" id="stack-title">
               My stack<span>.</span>
             </h2>
           </div>
-          <p className="stack-intro">
-            A growing set of technologies I use to build, shape, and ship ideas.
-          </p>
         </header>
-
-        <div className="stack-count">
-          <span>
-            <strong>{stackTechnologyCount.toString().padStart(2, "0")}</strong>{" "}
-            technologies
-          </span>
-          <span>FOUR ORBITS · FIFTEEN TECHNOLOGIES</span>
-        </div>
 
         <div className="stack-orbit">
           <div className="stack-orbit-glow" aria-hidden="true" />

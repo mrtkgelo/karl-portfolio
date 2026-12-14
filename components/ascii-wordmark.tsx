@@ -88,6 +88,10 @@ export default function AsciiWordmark({
     );
     const mobileQuery = window.matchMedia("(max-width: 720px)");
     const cells: GlyphCell[] = [];
+    const asciiFont =
+      getComputedStyle(document.documentElement)
+        .getPropertyValue("--font-ascii")
+        .trim() || '"Teko"';
     let width = 0;
     let height = 0;
     let cellSize = 8;
@@ -97,6 +101,7 @@ export default function AsciiWordmark({
     let colorRamp = makeColorRamp([241, 240, 231], [161, 184, 148]);
     let animationFrame = 0;
     let flickerInterval = 0;
+    let isMounted = true;
 
     const refreshColors = () => {
       const styles = getComputedStyle(document.documentElement);
@@ -111,7 +116,7 @@ export default function AsciiWordmark({
 
     const draw = (integrate: boolean) => {
       context.clearRect(0, 0, width, height);
-      context.font = `${cellSize}px "Courier New", monospace`;
+      context.font = `${cellSize}px ${asciiFont}, "Courier New", monospace`;
       context.textAlign = "center";
       context.textBaseline = "middle";
 
@@ -222,13 +227,13 @@ export default function AsciiWordmark({
       const bannerWidth = width * 0.9;
       const bannerHeight = Math.min(width * 0.24, height * 0.58);
       let fontSize = bannerHeight * 0.8;
-      sampleContext.font = `900 ${fontSize}px "Arial Black", Arial, sans-serif`;
+      sampleContext.font = `700 ${fontSize}px ${asciiFont}, "Arial Narrow", sans-serif`;
       const textWidth = sampleContext.measureText(wordmark).width;
       if (textWidth > bannerWidth) {
         fontSize *= bannerWidth / textWidth;
       }
 
-      sampleContext.font = `900 ${fontSize}px "Arial Black", Arial, sans-serif`;
+      sampleContext.font = `700 ${fontSize}px ${asciiFont}, "Arial Narrow", sans-serif`;
       sampleContext.fillStyle = "#fff";
       sampleContext.textAlign = "center";
       sampleContext.textBaseline = "middle";
@@ -357,6 +362,9 @@ export default function AsciiWordmark({
 
     refreshColors();
     rebuildGrid();
+    void document.fonts.load(`700 100px ${asciiFont}`).then(() => {
+      if (isMounted) rebuildGrid();
+    });
     startAnimation();
 
     const resizeObserver = new ResizeObserver(rebuildGrid);
@@ -368,6 +376,7 @@ export default function AsciiWordmark({
     window.addEventListener("portfolio-theme-change", updateTheme);
 
     return () => {
+      isMounted = false;
       stopAnimation();
       resizeObserver.disconnect();
       canvas.removeEventListener("pointerenter", updatePointer);
