@@ -296,6 +296,7 @@ export default function StudioEditor({
       | "certificates"
       | "education-logos"
       | "experience-logos"
+      | "projects"
       | "stack-logos",
     uploadId: string,
   ): Promise<string | null> => {
@@ -387,6 +388,15 @@ export default function StudioEditor({
     });
   };
 
+  const uploadProjectImage = async (
+    projectIndex: number,
+    file: File,
+    uploadId: string,
+  ) => {
+    const image = await uploadImage(file, "projects", uploadId);
+    if (image) updateProject(projectIndex, { image });
+  };
+
   const addProject = () => {
     setContent((current) => ({
       ...current,
@@ -396,11 +406,9 @@ export default function StudioEditor({
           slug: createId("project"),
           title: "",
           category: "",
-          year: new Date().getFullYear().toString(),
-          previewUrl: "",
-          previewHeading: "",
+          date: new Date().getFullYear().toString(),
+          image: "",
           description: "",
-          details: "",
           technologies: [],
           githubUrl: null,
           liveUrl: null,
@@ -816,7 +824,7 @@ export default function StudioEditor({
             <SectionHeading
               eyebrow="04 / SELECTED WORK"
               title="Projects"
-              description="Edit project cards, descriptions, links, and technology tags."
+              description="Manage project details, screenshots, links, and technology tags."
               onAdd={addProject}
               addLabel="Add project"
             />
@@ -837,11 +845,6 @@ export default function StudioEditor({
                       onChange={(title) => updateProject(index, { title })}
                     />
                     <Field
-                      label="URL slug"
-                      value={project.slug}
-                      onChange={(slug) => updateProject(index, { slug })}
-                    />
-                    <Field
                       label="Category"
                       value={project.category ?? ""}
                       onChange={(category) =>
@@ -849,37 +852,18 @@ export default function StudioEditor({
                       }
                     />
                     <Field
-                      label="Year"
-                      value={project.year ?? ""}
-                      onChange={(year) => updateProject(index, { year })}
-                    />
-                    <Field
-                      label="Card preview label"
-                      value={project.previewUrl ?? ""}
-                      onChange={(previewUrl) =>
-                        updateProject(index, { previewUrl })
-                      }
-                    />
-                    <Field
-                      label="Card preview heading"
-                      value={project.previewHeading ?? ""}
-                      onChange={(previewHeading) =>
-                        updateProject(index, { previewHeading })
-                      }
+                      label="Date"
+                      value={project.date ?? ""}
+                      onChange={(date) => updateProject(index, { date })}
                     />
                     <Field
                       label="Description"
                       value={project.description ?? ""}
                       multiline
+                      wide
                       onChange={(description) =>
                         updateProject(index, { description })
                       }
-                    />
-                    <Field
-                      label="Full details"
-                      value={project.details ?? ""}
-                      multiline
-                      onChange={(details) => updateProject(index, { details })}
                     />
                     <Field
                       label="Technologies (comma separated)"
@@ -893,6 +877,50 @@ export default function StudioEditor({
                         })
                       }
                     />
+                    <div className="studio-upload-field studio-field--wide">
+                      <span>Upload system screenshot</span>
+                      <input
+                        aria-label="Upload system screenshot"
+                        accept="image/*"
+                        type="file"
+                        disabled={uploading === `project:${index}`}
+                        onChange={(event) => {
+                          const file = event.target.files?.[0];
+                          if (file) {
+                            void uploadProjectImage(
+                              index,
+                              file,
+                              `project:${index}`,
+                            );
+                          }
+                          event.currentTarget.value = "";
+                        }}
+                      />
+                      <small>
+                        {uploading === `project:${index}`
+                          ? "Uploading…"
+                          : "Any image format (max 10 MB). Landscape images work best."}
+                      </small>
+                      {project.image && (
+                        <div className="studio-project-image-preview">
+                          <Image
+                            src={project.image}
+                            alt="Project screenshot preview"
+                            width={720}
+                            height={405}
+                            unoptimized
+                          />
+                          <button
+                            className="studio-secondary-button"
+                            type="button"
+                            onClick={() => updateProject(index, { image: "" })}
+                          >
+                            <Trash2 size={15} aria-hidden="true" />
+                            Remove image
+                          </button>
+                        </div>
+                      )}
+                    </div>
                     <Field
                       label="GitHub URL"
                       value={project.githubUrl ?? ""}
@@ -927,6 +955,11 @@ export default function StudioEditor({
                 </article>
               ))}
             </div>
+            {uploadError && (
+              <p className="studio-form-error" role="alert">
+                {uploadError}
+              </p>
+            )}
           </>
         );
       case "stack":

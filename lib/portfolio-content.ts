@@ -306,15 +306,20 @@ function parseProject(value: unknown, label: string): PortfolioContent["projects
     throw new Error(`${label} slug can only contain lowercase letters, numbers, and hyphens.`);
   }
 
+  const description = optionalText("description", 4002);
+  const details = optionalText("details");
+
   return {
     slug,
     title: optionalText("title", 160),
     category: optionalText("category", 120),
-    year: optionalText("year", 20),
-    previewUrl: optionalText("previewUrl", 120),
-    previewHeading: optionalText("previewHeading", 160),
-    description: optionalText("description"),
-    details: optionalText("details"),
+    date: item.date === undefined
+      ? optionalText("year", 20)
+      : optionalText("date", 80),
+    image: item.image === undefined
+      ? undefined
+      : imageSource(item.image, `${label} image`),
+    description: [description, details].filter(Boolean).join("\n\n") || undefined,
     technologies: item.technologies === undefined
       ? undefined
       : list(item.technologies, `${label} technologies`, (technology, name) =>

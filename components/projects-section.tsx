@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, ArrowUpRight, Github, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
@@ -50,14 +51,14 @@ export default function ProjectsSection({
           <header className="project-heading">
             <div>
               <Heading className="project-section-title" id="projects-title">
-                Selected work<span>.</span>
+                What I&apos;ve Cooked<span>.</span>
               </Heading>
             </div>
           </header>
 
           {visibleProjects.length > 0 ? (
             <div
-              className={`project-grid${visibleProjects.length === 1 ? " project-grid--single" : ""}`}
+              className={`project-grid project-grid--${mode}${visibleProjects.length === 1 ? " project-grid--single" : ""}`}
             >
               {visibleProjects.map((project, index) => (
                 <ProjectCard
@@ -135,9 +136,23 @@ export default function ProjectsSection({
                 </button>
               </div>
 
+              {selectedProject.image && (
+                <Image
+                  className="project-dialog-image"
+                  src={selectedProject.image}
+                  alt={`${selectedProjectTitle} system screenshot`}
+                  width={1200}
+                  height={675}
+                  unoptimized
+                />
+              )}
               <p className="project-dialog-category">
-                {selectedProject.category ?? "Project placeholder"}{" "}
-                <span>·</span> {selectedProject.year ?? "Coming soon"}
+                {selectedProject.category ?? "Project"}{" "}
+                {selectedProject.date && (
+                  <>
+                    <span>·</span> {selectedProject.date}
+                  </>
+                )}
               </p>
               <h2 className="project-dialog-title">
                 {selectedProjectTitle}
@@ -146,12 +161,6 @@ export default function ProjectsSection({
                 {selectedProject.description ??
                   "Project details will be added soon."}
               </p>
-              {selectedProject.details && (
-                <p className="project-dialog-details">
-                  {selectedProject.details}
-                </p>
-              )}
-
               {(selectedProject.technologies?.length ?? 0) > 0 && (
                 <div className="project-dialog-tech">
                   <span>BUILT WITH</span>
