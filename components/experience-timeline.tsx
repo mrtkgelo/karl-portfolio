@@ -1,341 +1,293 @@
 "use client";
 
-import {
-  ArrowUpRight,
-  Briefcase,
-  Code2,
-  GraduationCap,
-  Heart,
-  MapPin,
-  Users,
-  X,
-  type LucideIcon,
-} from "lucide-react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 
 type Experience = {
   id: string;
-  category: string;
+  companyName: string;
   title: string;
-  organization: string;
   place: string;
   dateRange: string;
   description: string;
-  Icon: LucideIcon;
+  logo?: string;
 };
 
-const experiences: Experience[] = [
+type ExperienceGroup = {
+  id: string;
+  title: string;
+  emptyMessage: string;
+  experiences: Experience[];
+};
+
+const defaultExperienceGroups: ExperienceGroup[] = [
   {
-    id: "internship",
-    category: "Internship",
-    title: "Add internship role",
-    organization: "Company or organization",
-    place: "Location or remote",
-    dateRange: "Add date range",
-    description:
-      "Add a short summary of your responsibilities, contributions, and what you learned.",
-    Icon: Briefcase,
-  },
-  {
-    id: "organization",
-    category: "Organization leadership",
-    title: "Add leadership role",
-    organization: "Student organization",
-    place: "Campus or community",
-    dateRange: "Add date range",
-    description:
-      "Add your role in the organization and the work you contributed.",
-    Icon: Users,
-  },
-  {
-    id: "personal-project",
-    category: "Personal project",
-    title: "Add project title",
-    organization: "Independent or academic",
-    place: "Location or remote",
-    dateRange: "Add date range",
-    description:
-      "Describe what you made, your contribution, and its purpose.",
-    Icon: Code2,
-  },
-  {
-    id: "academic",
-    category: "Academic experience",
-    title: "Add academic experience",
-    organization: "Institution or program",
-    place: "Campus or community",
-    dateRange: "Add date range",
-    description:
-      "Add relevant coursework, campus work, or an academic contribution.",
-    Icon: GraduationCap,
+    id: "professional",
+    title: "Professional",
+    emptyMessage: "Professional experience will appear here.",
+    experiences: [],
   },
   {
     id: "freelance",
-    category: "Freelance",
-    title: "Add freelance role",
-    organization: "Client or independent",
-    place: "Location or remote",
-    dateRange: "Add date range",
-    description:
-      "Describe the client work or independent contribution here.",
-    Icon: Briefcase,
+    title: "Freelance",
+    emptyMessage: "Freelance experience will appear here.",
+    experiences: [
+      {
+        id: "freelance",
+        companyName: "Client or independent",
+        title: "Add freelance role",
+        place: "Location or remote",
+        dateRange: "Add date range",
+        description:
+          "Describe the client work or independent contribution here.",
+      },
+      {
+        id: "contract",
+        companyName: "Company or client",
+        title: "Add contract role",
+        place: "Location or remote",
+        dateRange: "Add date range",
+        description:
+          "Add the scope of the contract and the work you contributed.",
+      },
+      {
+        id: "client-project",
+        companyName: "Client name",
+        title: "Add client project",
+        place: "Location or remote",
+        dateRange: "Add date range",
+        description:
+          "Summarize a project completed for a client or independently.",
+      },
+    ],
   },
   {
-    id: "community",
-    category: "Community",
-    title: "Add volunteer experience",
-    organization: "Community organization",
-    place: "Location or remote",
-    dateRange: "Add date range",
-    description: "Add a community, volunteer, or service role here.",
-    Icon: Heart,
+    id: "leadership",
+    title: "Leadership",
+    emptyMessage: "Leadership experience will appear here.",
+    experiences: [
+      {
+        id: "organization",
+        companyName: "Organization name",
+        title: "Add leadership role",
+        place: "Campus or community",
+        dateRange: "Add date range",
+        description:
+          "Add your role in the organization and the work you contributed.",
+      },
+      {
+        id: "community",
+        companyName: "Community organization",
+        title: "Add volunteer experience",
+        place: "Location or remote",
+        dateRange: "Add date range",
+        description: "Add a community, volunteer, or service role here.",
+      },
+      {
+        id: "organization-role",
+        companyName: "Organization name",
+        title: "Add organization role",
+        place: "Campus or community",
+        dateRange: "Add date range",
+        description:
+          "Describe your involvement and contributions to the organization.",
+      },
+    ],
   },
 ];
 
-const initialVisibleCount = 4;
+const experienceTabDefinitions = [
+  {
+    id: "professional",
+    title: "Professional",
+    emptyMessage: "Professional experience will appear here.",
+  },
+  {
+    id: "freelance",
+    title: "Freelance",
+    emptyMessage: "Freelance experience will appear here.",
+  },
+  {
+    id: "leadership",
+    title: "Leadership",
+    emptyMessage: "Leadership experience will appear here.",
+  },
+] as const;
 
-export default function ExperienceTimeline() {
+function getExperienceTabId(group: ExperienceGroup) {
+  const identifier = `${group.id} ${group.title}`.toLowerCase();
+
+  if (/leadership|organization|community|volunteer/.test(identifier)) {
+    return "leadership";
+  }
+  if (/freelance|contract/.test(identifier)) {
+    return "freelance";
+  }
+  return "professional";
+}
+
+function createExperienceTabs(sourceGroups: ExperienceGroup[]) {
+  return experienceTabDefinitions.map((tab) => {
+    const matchingGroups = sourceGroups.filter(
+      (group) => getExperienceTabId(group) === tab.id,
+    );
+
+    return {
+      ...tab,
+      emptyMessage: matchingGroups[0]?.emptyMessage ?? tab.emptyMessage,
+      experiences: matchingGroups.flatMap((group) => group.experiences),
+    };
+  });
+}
+
+export default function ExperienceTimeline({
+  mode = "preview",
+  experienceGroups: suppliedExperienceGroups,
+}: {
+  mode?: "preview" | "full";
+  experienceGroups?: ExperienceGroup[];
+}) {
+  const isFullPage = mode === "full";
   const shouldReduceMotion = useReducedMotion();
-  const [showAll, setShowAll] = useState(false);
-  const [selectedExperience, setSelectedExperience] =
-    useState<Experience | null>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const visibleExperiences = showAll
-    ? experiences
-    : experiences.slice(0, initialVisibleCount);
-  const remainingCount = experiences.length - initialVisibleCount;
-  const selectedIndex = selectedExperience
-    ? experiences.findIndex(
-        (experience) => experience.id === selectedExperience.id,
-      ) + 1
-    : 0;
+  const groups = createExperienceTabs(
+    suppliedExperienceGroups ?? defaultExperienceGroups,
+  );
+  const [activeGroupId, setActiveGroupId] = useState(groups[0].id);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const activeGroup =
+    groups.find((group) => group.id === activeGroupId) ?? groups[0];
+  const Heading = isFullPage ? "h1" : "h2";
 
-  const closeDetails = () => {
-    const dialog = dialogRef.current;
-    if (dialog?.open) dialog.close();
-    setSelectedExperience(null);
+  const handleTabKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    let nextIndex: number | undefined;
+
+    if (event.key === "ArrowRight") {
+      nextIndex = (index + 1) % groups.length;
+    }
+    if (event.key === "ArrowLeft") {
+      nextIndex = (index - 1 + groups.length) % groups.length;
+    }
+    if (event.key === "Home") nextIndex = 0;
+    if (event.key === "End") nextIndex = groups.length - 1;
+
+    if (nextIndex !== undefined) {
+      event.preventDefault();
+      setActiveGroupId(groups[nextIndex].id);
+      tabRefs.current[nextIndex]?.focus();
+    }
   };
 
-  useEffect(() => {
-    const dialog = dialogRef.current;
-
-    if (!dialog) return;
-
-    if (selectedExperience && !dialog.open) {
-      dialog.showModal();
-    } else if (!selectedExperience && dialog.open) {
-      dialog.close();
-    }
-  }, [selectedExperience]);
-
   return (
-    <>
-      <div className="next-section-inner experience-section">
-        <header className="experience-heading">
-          <div>
-            <p className="experience-eyebrow">Undergraduate experience log</p>
-            <h2 className="next-section-title" id="next-section-title">
-              Experience
-            </h2>
-          </div>
-          <p className="experience-intro">
-            A growing timeline of internships, campus involvement, and things
-            made along the way.
-          </p>
-        </header>
-
-        <div className="experience-count" aria-live="polite">
-          <span>
-            <strong>{experiences.length.toString().padStart(2, "0")}</strong>{" "}
-            editable placeholders
-          </span>
-          <span>
-            {showAll ? experiences.length : initialVisibleCount} shown
-          </span>
+    <div className="next-section-inner experience-section">
+      <header className="experience-heading">
+        <div>
+          <p className="experience-eyebrow">Undergraduate experience log</p>
+          <Heading className="next-section-title" id="next-section-title">
+            Experience
+          </Heading>
         </div>
+      </header>
 
-        <div className="experience-timeline">
-          <ol className="experience-list" id="experience-list">
-            {visibleExperiences.map((experience, index) => {
-              const Icon = experience.Icon;
-              const sequence = (index + 1).toString().padStart(2, "0");
+      <div
+        className="experience-tabs"
+        role="tablist"
+        aria-label="Experience type"
+      >
+        {groups.map((group, index) => {
+          const isActive = group.id === activeGroupId;
 
+          return (
+            <button
+              aria-controls={`experience-panel-${group.id}`}
+              aria-selected={isActive}
+              className="experience-tab"
+              id={`experience-tab-${group.id}`}
+              key={group.id}
+              onClick={() => setActiveGroupId(group.id)}
+              onKeyDown={(event) => handleTabKeyDown(event, index)}
+              ref={(element) => {
+                tabRefs.current[index] = element;
+              }}
+              role="tab"
+              tabIndex={isActive ? 0 : -1}
+              type="button"
+            >
+              {group.title}
+            </button>
+          );
+        })}
+      </div>
+
+      <section
+        aria-labelledby={`experience-tab-${activeGroup.id}`}
+        className="experience-timeline"
+        id={`experience-panel-${activeGroup.id}`}
+        role="tabpanel"
+        tabIndex={0}
+      >
+        {activeGroup.experiences.length > 0 ? (
+          <ol className="experience-list">
+            {activeGroup.experiences.map((experience, index) => {
               return (
                 <motion.li
                   className="experience-item"
                   key={experience.id}
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.18 }}
+                  viewport={{ once: true, amount: 0.2 }}
                   transition={{
-                    duration: shouldReduceMotion ? 0 : 0.45,
-                    delay: shouldReduceMotion ? 0 : Math.min(index, 3) * 0.06,
+                    duration: shouldReduceMotion ? 0 : 0.5,
+                    delay: shouldReduceMotion ? 0 : Math.min(index, 3) * 0.08,
                     ease: "easeOut",
                   }}
                 >
-                  <button
-                    className="experience-item-trigger"
-                    type="button"
-                    aria-label={`View details for ${experience.title}`}
-                    onClick={() => setSelectedExperience(experience)}
-                  >
-                    <span className="experience-date">
-                      <span className="experience-sequence">
-                        {sequence} /{" "}
-                        {experiences.length.toString().padStart(2, "0")}
-                      </span>
-                      <span className="experience-date-range">
-                        {experience.dateRange}
-                      </span>
-                    </span>
-
-                    <span className="experience-item-content">
-                      <span className="experience-item-heading">
-                        <span className="experience-logo" aria-hidden="true">
-                          <Icon size={21} strokeWidth={1.6} />
-                        </span>
-                        <span className="experience-item-copy">
-                          <span className="experience-category">
-                            {experience.category}
+                  <time className="experience-date">
+                    {experience.dateRange}
+                  </time>
+                  <span className="experience-marker" aria-hidden="true" />
+                  <article className="experience-entry">
+                    <header className="experience-entry-header">
+                      <div className="experience-entry-brand">
+                        {experience.logo && (
+                          <span className="experience-logo" aria-hidden="true">
+                            <Image
+                              src={experience.logo}
+                              alt=""
+                              width={48}
+                              height={48}
+                              unoptimized
+                            />
                           </span>
-                          <span
-                            className="experience-item-title"
-                            role="heading"
-                            aria-level={3}
-                          >
-                            {experience.title}
+                        )}
+                        <div className="experience-entry-company">
+                          <span className="experience-company-name">
+                            {experience.companyName}
                           </span>
-                          <span className="experience-organization">
-                            {experience.organization}
+                          <span className="experience-place">
+                            {experience.place}
                           </span>
-                        </span>
-                        <ArrowUpRight
-                          className="experience-open-icon"
-                          size={20}
-                          strokeWidth={1.6}
-                          aria-hidden="true"
-                        />
-                      </span>
-                      <span className="experience-item-footer">
-                        <span className="experience-description">
-                          {experience.description}
-                        </span>
-                        <span className="experience-place">
-                          <MapPin size={14} strokeWidth={1.6} aria-hidden="true" />
-                          {experience.place}
-                        </span>
-                      </span>
-                    </span>
-                  </button>
+                        </div>
+                      </div>
+                    </header>
+                    <h3 className="experience-item-title">
+                      {experience.title}
+                    </h3>
+                    <p className="experience-description">
+                      {experience.description}
+                    </p>
+                  </article>
                 </motion.li>
               );
             })}
           </ol>
-        </div>
-
-        {remainingCount > 0 && (
-          <div className="experience-more">
-            <span className="experience-more-note">
-              {showAll
-                ? "You are viewing the full placeholder timeline."
-                : `${remainingCount} more placeholder${remainingCount === 1 ? "" : "s"} to explore`}
-            </span>
-            <button
-              className="experience-more-button"
-              type="button"
-              aria-expanded={showAll}
-              aria-controls="experience-list"
-              onClick={() => setShowAll((isShowingAll) => !isShowingAll)}
-            >
-              {showAll ? "Show fewer" : `View ${remainingCount} more`}
-              <ArrowUpRight
-                className={showAll ? "is-rotated" : ""}
-                size={17}
-                strokeWidth={1.7}
-                aria-hidden="true"
-              />
-            </button>
-          </div>
+        ) : (
+          <p className="experience-empty">{activeGroup.emptyMessage}</p>
         )}
-      </div>
-
-      <dialog
-        className="experience-dialog"
-        ref={dialogRef}
-        aria-labelledby="experience-dialog-title"
-        aria-describedby="experience-dialog-description"
-        onCancel={(event) => {
-          event.preventDefault();
-          closeDetails();
-        }}
-        onClose={() => setSelectedExperience(null)}
-        onKeyDown={(event) => {
-          if (event.key === "Escape") {
-            event.preventDefault();
-            closeDetails();
-          }
-        }}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) {
-            closeDetails();
-          }
-        }}
-      >
-        {selectedExperience && (
-          <article className="experience-dialog-content">
-            <div className="experience-dialog-topline">
-              <span>
-                Experience {selectedIndex.toString().padStart(2, "0")} /{" "}
-                {experiences.length.toString().padStart(2, "0")}
-              </span>
-              <button
-                className="experience-dialog-close"
-                type="button"
-                aria-label="Close experience details"
-                onClick={closeDetails}
-              >
-                <X size={19} strokeWidth={1.7} aria-hidden="true" />
-                <span>Close</span>
-              </button>
-            </div>
-
-            <p className="experience-category">
-              {selectedExperience.category}
-            </p>
-            <h2
-              className="experience-dialog-title"
-              id="experience-dialog-title"
-            >
-              {selectedExperience.title}
-            </h2>
-            <p className="experience-dialog-organization">
-              {selectedExperience.organization}
-            </p>
-
-            <div className="experience-dialog-meta">
-              <div>
-                <span>Date range</span>
-                <p>{selectedExperience.dateRange}</p>
-              </div>
-              <div>
-                <span>Place</span>
-                <p>{selectedExperience.place}</p>
-              </div>
-            </div>
-
-            <p
-              className="experience-dialog-description"
-              id="experience-dialog-description"
-            >
-              {selectedExperience.description}
-            </p>
-            <p className="experience-dialog-placeholder">
-              Placeholder content - replace with your details when ready.
-            </p>
-          </article>
-        )}
-      </dialog>
-    </>
+      </section>
+    </div>
   );
 }
