@@ -284,7 +284,6 @@ export default function LandingHero() {
             id={firstSection.id}
             aria-labelledby="next-section-title"
           >
-            {!isOffline && <div className="experience-glow" aria-hidden="true" />}
             {isOffline ? (
               <OfflineEditorCanvas />
             ) : (
@@ -297,7 +296,6 @@ export default function LandingHero() {
               id="education"
               aria-labelledby="education-title"
             >
-              <div className="experience-glow" aria-hidden="true" />
               <EducationJourney />
             </section>
           )}

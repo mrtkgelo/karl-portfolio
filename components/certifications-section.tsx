@@ -29,7 +29,6 @@ export default function CertificationsSection() {
         id="certification"
         aria-labelledby="certifications-title"
       >
-        <div className="experience-glow" aria-hidden="true" />
         <div className="certifications-inner">
           <motion.header
             className="certifications-heading"

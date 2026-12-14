@@ -42,7 +42,6 @@ export default function ContactFooter() {
       id="contacts"
       aria-labelledby="contact-title"
     >
-      <div className="contact-ambience" aria-hidden="true" />
       <div className="contact-panel">
         <div className="contact-main">
           <h2 className="contact-title" id="contact-title">
