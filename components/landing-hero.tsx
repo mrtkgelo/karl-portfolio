@@ -147,8 +147,9 @@ export default function LandingHero({ content }: { content: PortfolioContent }) 
     window.dispatchEvent(new Event(themeChangeEvent));
   }, []);
 
-  const dashboardLinks = navigation[dashboard];
-  const links = dashboardLinks;
+  const links = navigation[dashboard].filter(
+    (item) => item.href !== "#education" || content.educationStages.length > 0,
+  );
 
   const toggleTheme = () => {
     const nextTheme =
@@ -292,13 +293,13 @@ export default function LandingHero({ content }: { content: PortfolioContent }) 
               <ExperienceTimeline experienceGroups={content.experienceGroups} />
             )}
           </section>
-          {!isOffline && (
+          {!isOffline && content.educationStages.length > 0 && (
             <section
               className="next-section education-section-shell"
               id="education"
               aria-labelledby="education-title"
             >
-              <EducationJourney />
+              <EducationJourney stages={content.educationStages} />
             </section>
           )}
           {!isOffline && (
