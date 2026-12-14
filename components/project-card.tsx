@@ -17,7 +17,6 @@ export default function ProjectCard({
   const shouldReduceMotion = useReducedMotion();
   const projectTitle = getProjectTitle(project, index);
   const isPlaceholder = project.isPlaceholder === true;
-
   return (
     <motion.article
       className={`project-card${isPlaceholder ? " project-card--placeholder" : ""}`}
@@ -48,11 +47,14 @@ export default function ProjectCard({
           ) : (
             <span className="project-card-image-empty" aria-hidden="true">
               <ImageIcon size={28} strokeWidth={1.3} />
-              <span>{isPlaceholder ? "Project coming soon" : "Screenshot coming soon"}</span>
+              <span>
+                {isPlaceholder ? "Project coming soon" : "Screenshot coming soon"}
+              </span>
             </span>
           )}
           <span className="project-card-image-overlay" aria-hidden="true" />
         </span>
+
         <span className="project-card-body">
           <span className="project-card-title-row">
             <span className="project-card-title" role="heading" aria-level={3}>

@@ -865,18 +865,6 @@ export default function StudioEditor({
                         updateProject(index, { description })
                       }
                     />
-                    <Field
-                      label="Technologies (comma separated)"
-                      value={project.technologies?.join(", ") ?? ""}
-                      onChange={(value) =>
-                        updateProject(index, {
-                          technologies: value
-                            .split(",")
-                            .map((item) => item.trim())
-                            .filter(Boolean),
-                        })
-                      }
-                    />
                     <div className="studio-upload-field studio-field--wide">
                       <span>Upload system screenshot</span>
                       <input
@@ -921,6 +909,18 @@ export default function StudioEditor({
                         </div>
                       )}
                     </div>
+                    <Field
+                      label="Technologies (comma separated)"
+                      value={project.technologies?.join(", ") ?? ""}
+                      onChange={(value) =>
+                        updateProject(index, {
+                          technologies: value
+                            .split(",")
+                            .map((item) => item.trim())
+                            .filter(Boolean),
+                        })
+                      }
+                    />
                     <Field
                       label="GitHub URL"
                       value={project.githubUrl ?? ""}
