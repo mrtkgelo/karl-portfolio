@@ -6,9 +6,8 @@ import { projects } from "@/data/portfolio";
 
 export type Experience = {
   id: string;
-  category: string;
+  companyName: string;
   title: string;
-  organization: string;
   logo: string;
   place: string;
   dateRange: string;
@@ -76,9 +75,8 @@ export const defaultPortfolioContent: PortfolioContent = {
       experiences: [
         {
           id: "freelance",
-          category: "Freelance",
+          companyName: "Client or independent",
           title: "Add freelance role",
-          organization: "Client or independent",
           logo: "",
           place: "Location or remote",
           dateRange: "Add date range",
@@ -87,9 +85,8 @@ export const defaultPortfolioContent: PortfolioContent = {
         },
         {
           id: "contract",
-          category: "Contract",
+          companyName: "Company or client",
           title: "Add contract role",
-          organization: "Company or client",
           logo: "",
           place: "Location or remote",
           dateRange: "Add date range",
@@ -98,9 +95,8 @@ export const defaultPortfolioContent: PortfolioContent = {
         },
         {
           id: "client-project",
-          category: "Freelance project",
+          companyName: "Client name",
           title: "Add client project",
-          organization: "Client or independent",
           logo: "",
           place: "Location or remote",
           dateRange: "Add date range",
@@ -116,9 +112,8 @@ export const defaultPortfolioContent: PortfolioContent = {
       experiences: [
         {
           id: "organization",
-          category: "Organization leadership",
+          companyName: "Organization name",
           title: "Add leadership role",
-          organization: "Student organization",
           logo: "",
           place: "Campus or community",
           dateRange: "Add date range",
@@ -127,9 +122,8 @@ export const defaultPortfolioContent: PortfolioContent = {
         },
         {
           id: "community",
-          category: "Community",
+          companyName: "Community organization",
           title: "Add volunteer experience",
-          organization: "Community organization",
           logo: "",
           place: "Location or remote",
           dateRange: "Add date range",
@@ -137,9 +131,8 @@ export const defaultPortfolioContent: PortfolioContent = {
         },
         {
           id: "organization-role",
-          category: "Organization",
+          companyName: "Organization name",
           title: "Add organization role",
-          organization: "Student organization or community group",
           logo: "",
           place: "Campus or community",
           dateRange: "Add date range",
@@ -388,9 +381,12 @@ export function parsePortfolioContent(value: unknown): PortfolioContent {
           const experience = record(entry, entryLabel);
           return {
             id: requiredText(experience.id, `${entryLabel} id`, 80),
-            category: requiredText(experience.category, `${entryLabel} category`, 120),
+            companyName: requiredText(
+              experience.companyName ?? experience.category,
+              `${entryLabel} company name`,
+              120,
+            ),
             title: requiredText(experience.title, `${entryLabel} title`, 160),
-            organization: requiredText(experience.organization, `${entryLabel} organization`, 160),
             logo: imageSource(experience.logo ?? "", `${entryLabel} logo`),
             place: text(experience.place, `${entryLabel} place`, 160),
             dateRange: text(experience.dateRange, `${entryLabel} date range`, 80),

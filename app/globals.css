@@ -492,7 +492,6 @@ button {
   width: 48px;
   height: 48px;
   place-items: center;
-  border: 1px solid var(--line);
   color: var(--green);
 }
 
@@ -870,10 +869,7 @@ button {
 }
 
 .experience-heading {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(240px, 0.55fr);
-  align-items: end;
-  gap: clamp(24px, 5vw, 80px);
+  display: block;
   margin-bottom: clamp(36px, 6vh, 64px);
 }
 
@@ -884,14 +880,6 @@ button {
   font-weight: 600;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-}
-
-.experience-intro {
-  max-width: 32rem;
-  margin: 0 0 0.55rem;
-  color: var(--muted);
-  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
-  line-height: 1.6;
 }
 
 .experience-tabs {
@@ -960,25 +948,27 @@ button {
   list-style: none;
 }
 
-.experience-list::before {
-  position: absolute;
-  top: 20px;
-  bottom: 40px;
-  left: calc(
-    var(--experience-date-width) + var(--experience-column-gap) + 7px
-  );
-  width: 1px;
-  background: var(--line);
-  content: "";
-}
-
 .experience-item {
+  position: relative;
   display: grid;
   grid-template-columns:
     var(--experience-date-width) 15px minmax(0, 1fr);
   column-gap: var(--experience-column-gap);
   align-items: start;
   padding: 20px 0 42px;
+}
+
+.experience-item:not(:last-child)::after {
+  position: absolute;
+  z-index: 0;
+  top: 35px;
+  bottom: -35px;
+  left: calc(
+    var(--experience-date-width) + var(--experience-column-gap) + 7px
+  );
+  width: 1px;
+  background: var(--line);
+  content: "";
 }
 
 .experience-date {
@@ -1006,30 +996,41 @@ button {
 
 .experience-entry-header {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.experience-entry-brand {
+  display: flex;
+  align-items: flex-start;
   gap: 14px;
-  min-height: 48px;
 }
 
 .experience-logo {
-  display: grid;
+  display: block;
   flex: 0 0 48px;
   width: 48px;
   height: 48px;
-  place-items: center;
-  border: 1px solid var(--line);
-  color: var(--green);
+  overflow: hidden;
 }
 
-.experience-entry-organization {
+.experience-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.experience-entry-company {
   display: flex;
   min-width: 0;
   flex-direction: column;
   gap: 4px;
 }
 
-.experience-category {
+.experience-company-name {
   display: block;
   margin: 0;
   color: var(--green);
@@ -1050,14 +1051,8 @@ button {
   text-transform: uppercase;
 }
 
-.experience-organization {
-  display: block;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
 .experience-description {
-  max-width: 48rem;
+  width: 100%;
   margin: 14px 0 0;
   color: var(--muted);
   font-size: 0.92rem;
@@ -1065,20 +1060,12 @@ button {
 }
 
 .experience-place {
-  display: inline-flex;
-  flex: 0 1 auto;
-  align-items: center;
-  gap: 6px;
-  max-width: 16rem;
+  display: block;
+  max-width: 100%;
   color: var(--muted);
   font-size: 0.76rem;
-  margin-left: auto;
-  text-align: right;
+  text-align: left;
   white-space: normal;
-}
-
-.experience-place svg {
-  color: var(--green);
 }
 
 .experience-empty {
@@ -1980,11 +1967,6 @@ summary:focus-visible {
 
   .experience-title {
     font-size: clamp(3.8rem, 16vw, 7.5rem);
-  }
-
-  .experience-intro {
-    max-width: 36rem;
-    margin: 0;
   }
 
   .experience-item-trigger {
@@ -3678,16 +3660,6 @@ summary:focus-visible {
 }
 
 @media (max-width: 760px) {
-  .experience-heading {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .experience-intro {
-    max-width: 36rem;
-    margin: 0;
-  }
-
   .experience-tabs {
     gap: 24px;
     margin-bottom: 30px;
@@ -3706,9 +3678,7 @@ summary:focus-visible {
     font-size: 0.68rem;
   }
 
-  .experience-entry-header {
-    align-items: flex-start;
-    flex-wrap: wrap;
+  .experience-entry-brand {
     gap: 10px;
   }
 
@@ -3718,15 +3688,8 @@ summary:focus-visible {
     height: 40px;
   }
 
-  .experience-entry-organization {
-    min-height: 40px;
-    justify-content: center;
-  }
-
-  .experience-place {
-    width: 100%;
-    max-width: none;
-    margin-left: 50px;
+  .experience-entry-brand {
+    gap: 10px;
   }
 
   .experience-item-title {
@@ -3772,41 +3735,6 @@ summary:focus-visible {
 .stack-title {
   font-size: clamp(2.8rem, 6vw, 5.6rem);
   line-height: 0.96;
-}
-
-.experience-list {
-  gap: 12px;
-  padding-left: 0;
-}
-
-.experience-list::before,
-.experience-item::before {
-  display: none;
-}
-
-.experience-item,
-.experience-item:last-child {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--cream) 92%, transparent);
-  transition:
-    border-color 180ms ease,
-    background-color 180ms ease;
-}
-
-.experience-item:hover,
-.experience-item:focus-within {
-  border-color: var(--green);
-}
-
-.experience-item-trigger {
-  gap: 22px;
-  padding: clamp(16px, 2.5vw, 26px);
-}
-
-.experience-description {
-  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

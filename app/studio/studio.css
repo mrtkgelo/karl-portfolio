@@ -391,6 +391,10 @@
   font-weight: 600;
 }
 
+.studio-field--wide {
+  grid-column: 1 / -1;
+}
+
 .studio-field input,
 .studio-field textarea,
 .studio-login-form input {
@@ -412,6 +416,10 @@
   min-height: 92px;
   resize: vertical;
   line-height: 1.5;
+}
+
+.studio-field--wide textarea {
+  min-height: 160px;
 }
 
 .studio-field input:focus,
@@ -562,6 +570,21 @@
   color: #747e73;
   font-size: 0.65rem;
   font-weight: 400;
+}
+
+.studio-logo-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.studio-logo-preview img {
+  display: block;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  object-position: center;
 }
 
 .studio-image-preview {
