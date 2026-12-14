@@ -7,14 +7,18 @@ import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import CertificatePreviewDialog from "@/components/certificate-preview-dialog";
 import {
-  certificationFolders,
   type Certificate,
 } from "@/data/certifications";
+import type { CertificationFolder } from "@/data/certifications";
 
 const previewLimit = 3;
 const emptyPreviewSheets = [0, 1, 2];
 
-export default function CertificationsSection() {
+export default function CertificationsSection({
+  folders,
+}: {
+  folders: CertificationFolder[];
+}) {
   const shouldReduceMotion = useReducedMotion();
   const [hoveredFolderId, setHoveredFolderId] = useState<string | null>(null);
   const [selectedFolderId, setSelectedFolderId] = useState<string | null>(null);
@@ -49,7 +53,7 @@ export default function CertificationsSection() {
           </motion.header>
 
           <div className="certification-folders">
-            {certificationFolders.map((folder, folderIndex) => {
+            {folders.map((folder, folderIndex) => {
               const isOpen = activeFolderId === folder.id;
               const visibleCertificates = folder.certificates.slice(
                 0,
@@ -147,12 +151,19 @@ export default function CertificationsSection() {
                               setSelectedCertificate(certificate);
                             }}
                           >
-                            <Image
-                              src={certificate.image}
-                              alt={certificate.alt}
-                              fill
-                              sizes="(max-width: 760px) 85vw, 25vw"
-                            />
+                            {certificate.image ? (
+                              <Image
+                                src={certificate.image}
+                                alt={certificate.alt}
+                                fill
+                                sizes="(max-width: 760px) 85vw, 25vw"
+                                unoptimized
+                              />
+                            ) : (
+                              <span className="certification-file-title">
+                                Scan not uploaded
+                              </span>
+                            )}
                             <span className="certification-file-title">
                               {certificate.title}
                             </span>

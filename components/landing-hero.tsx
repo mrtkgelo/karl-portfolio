@@ -22,6 +22,7 @@ import ExperienceTimeline from "@/components/experience-timeline";
 import OfflineEditorCanvas from "@/components/offline-editor-canvas";
 import ProjectsSection from "@/components/projects-section";
 import StackSection from "@/components/stack-section";
+import type { PortfolioContent } from "@/lib/portfolio-content";
 
 type Dashboard = "dev" | "offline";
 const colorThemes = ["day", "night", "neutral"] as const;
@@ -80,7 +81,7 @@ const loadingStages = [
   "READY",
 ];
 
-export default function LandingHero() {
+export default function LandingHero({ content }: { content: PortfolioContent }) {
   const shouldReduceMotion = useReducedMotion();
   const [isLoading, setIsLoading] = useState(true);
   const [loadingStage, setLoadingStage] = useState(0);
@@ -213,13 +214,13 @@ export default function LandingHero() {
             <a
               className="brand"
               href="#home"
-              aria-label={`${isOffline ? "Kairo Hues" : "Karl Marteja"}, home`}
+              aria-label={`${isOffline ? "Kairo Hues" : content.displayName}, home`}
             >
               <span className="logo-mark" aria-hidden="true">
                 k.
               </span>
               <span className="brand-name">
-                {isOffline ? "KAIRO.HUES" : "KARL MARTEJA"}
+                {isOffline ? "KAIRO.HUES" : content.displayName}
               </span>
             </a>
 
@@ -288,7 +289,7 @@ export default function LandingHero() {
             {isOffline ? (
               <OfflineEditorCanvas />
             ) : (
-              <ExperienceTimeline />
+              <ExperienceTimeline experienceGroups={content.experienceGroups} />
             )}
           </section>
           {!isOffline && (
@@ -298,15 +299,18 @@ export default function LandingHero() {
               aria-labelledby="education-title"
             >
               <div className="experience-glow" aria-hidden="true" />
-              <EducationJourney />
+              <EducationJourney stages={content.educationStages} />
             </section>
           )}
           {!isOffline && (
             <>
-              <ProjectsSection />
-              <StackSection />
-              <CertificationsSection />
-              <ContactFooter />
+              <ProjectsSection projects={content.projects} />
+              <StackSection groups={content.stackGroups} />
+              <CertificationsSection folders={content.certificationFolders} />
+              <ContactFooter
+                contact={content.contact}
+                displayName={content.displayName}
+              />
             </>
           )}
         </main>

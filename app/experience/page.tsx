@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
 import ExperienceTimeline from "@/components/experience-timeline";
+import { getPortfolioContent } from "@/lib/portfolio-content";
 
 export const metadata: Metadata = {
   title: "Experience | KARL — Developer Portfolio",
@@ -9,6 +11,15 @@ export const metadata: Metadata = {
 };
 
 export default function ExperiencePage() {
+  return (
+    <Suspense fallback={<div className="studio-loading">Loading experience…</div>}>
+      <ExperienceContent />
+    </Suspense>
+  );
+}
+
+async function ExperienceContent() {
+  const content = await getPortfolioContent();
   return (
     <main className="experience-page">
       <div className="experience-page-toolbar">
@@ -21,7 +32,10 @@ export default function ExperiencePage() {
           <span>Back</span>
         </Link>
       </div>
-      <ExperienceTimeline mode="full" />
+      <ExperienceTimeline
+        mode="full"
+        experienceGroups={content.experienceGroups}
+      />
     </main>
   );
 }
