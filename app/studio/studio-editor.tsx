@@ -427,7 +427,6 @@ export default function StudioEditor({
     const stage: EducationStage = {
       id: createId("education"),
       label: "",
-      shortLabel: "",
       institution: "",
       program: "",
       dates: "",
@@ -707,13 +706,6 @@ export default function StudioEditor({
                       label="Stage name"
                       value={stage.label}
                       onChange={(label) => updateEducation(index, { label })}
-                    />
-                    <Field
-                      label="Short name"
-                      value={stage.shortLabel}
-                      onChange={(shortLabel) =>
-                        updateEducation(index, { shortLabel })
-                      }
                     />
                     <Field
                       label="Institution"

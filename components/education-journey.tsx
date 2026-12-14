@@ -1,35 +1,10 @@
-import Image from "next/image";
+import type { EducationStage } from "@/lib/portfolio-content";
 
-type EducationStage = {
-  id: string;
-  institution: string;
-  logo?: string;
-  location: string;
-  dates: string;
-  program: string;
-  description: string;
-};
-
-const educationStages: EducationStage[] = [
-  {
-    id: "senior-high",
-    institution: "Add your school name",
-    location: "Add location",
-    dates: "Add years attended",
-    program: "Add your strand",
-    description: "The beginning of the academic journey.",
-  },
-  {
-    id: "college",
-    institution: "Add your college",
-    location: "Add location",
-    dates: "Add years attended",
-    program: "Add your program",
-    description: "The next chapter in the academic journey.",
-  },
-] as const;
-
-export default function EducationJourney() {
+export default function EducationJourney({
+  stages,
+}: {
+  stages: EducationStage[];
+}) {
   return (
     <div className="next-section-inner education-section">
       <header className="education-heading">
@@ -39,34 +14,16 @@ export default function EducationJourney() {
       </header>
 
       <div className="education-cards">
-        {educationStages.map((stage) => (
+        {stages.map((stage) => (
           <article className="education-card" key={stage.id}>
-            <div
-              className={`education-card-heading${stage.logo ? " has-logo" : ""}`}
-            >
-              {stage.logo && (
-                <div className="education-card-logo">
-                  <Image
-                    src={stage.logo}
-                    alt={`${stage.institution} logo`}
-                    fill
-                    sizes="72px"
-                    style={{ objectFit: "cover", objectPosition: "center" }}
-                  />
-                </div>
+            <div className="education-card-school">
+              <h3>{stage.institution}</h3>
+              {stage.dates && (
+                <p className="education-card-meta">{stage.dates}</p>
               )}
-              <div className="education-card-school">
-                <h3>{stage.institution}</h3>
-                <p className="education-card-meta">
-                  <span>{stage.location}</span>
-                  <span aria-hidden="true">|</span>
-                  <span>{stage.dates}</span>
-                </p>
-              </div>
             </div>
 
             <p className="education-card-program">{stage.program}</p>
-            <p className="education-card-description">{stage.description}</p>
           </article>
         ))}
       </div>

@@ -24,7 +24,6 @@ export type ExperienceGroup = {
 export type EducationStage = {
   id: string;
   label: string;
-  shortLabel: string;
   institution: string;
   program: string;
   dates: string;
@@ -146,7 +145,6 @@ export const defaultPortfolioContent: PortfolioContent = {
     {
       id: "senior-high",
       label: "Senior High School",
-      shortLabel: "Senior high",
       institution: "Add your school name",
       program: "Add your strand",
       dates: "Add years attended",
@@ -154,7 +152,6 @@ export const defaultPortfolioContent: PortfolioContent = {
     {
       id: "college",
       label: "College",
-      shortLabel: "College",
       institution: "Add your college",
       program: "Add your program",
       dates: "Add years attended",
@@ -406,7 +403,6 @@ export function parsePortfolioContent(value: unknown): PortfolioContent {
     return {
       id: requiredText(stage.id, `${label} id`, 80),
       label: requiredText(stage.label, `${label} label`, 120),
-      shortLabel: requiredText(stage.shortLabel, `${label} short label`, 80),
       institution: requiredText(stage.institution, `${label} institution`, 160),
       program: requiredText(stage.program, `${label} program`, 160),
       dates: text(stage.dates, `${label} dates`, 80),
