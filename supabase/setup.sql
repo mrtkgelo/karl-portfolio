@@ -80,7 +80,7 @@ values (
   'portfolio-assets',
   true,
   10485760,
-  array['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif']
+  null
 )
 on conflict (id) do update
 set
