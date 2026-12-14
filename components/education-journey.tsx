@@ -1,128 +1,62 @@
-"use client";
+import Image from "next/image";
+import type { EducationStage } from "@/lib/portfolio-content";
 
-import {
-  ArrowDownRight,
-  GraduationCap,
-  School,
-} from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useState } from "react";
-
-const educationStages = [
-  {
-    id: "senior-high",
-    label: "Senior High School",
-    shortLabel: "Senior high",
-    Icon: School,
-    institution: "Add your school name",
-    program: "Add your strand",
-    dates: "Add years attended",
-  },
-  {
-    id: "college",
-    label: "College",
-    shortLabel: "College",
-    Icon: GraduationCap,
-    institution: "Add your college",
-    program: "Add your program",
-    dates: "Add years attended",
-  },
-] as const;
-
-export default function EducationJourney() {
-  const shouldReduceMotion = useReducedMotion();
-  const [selectedId, setSelectedId] = useState<string>(educationStages[0].id);
-  const selectedStage =
-    educationStages.find((stage) => stage.id === selectedId) ??
-    educationStages[0];
-  const StageIcon = selectedStage.Icon;
-
+export default function EducationJourney({
+  stages,
+}: {
+  stages: EducationStage[];
+}) {
   return (
     <div className="next-section-inner education-section">
       <header className="education-heading">
-        <div>
-          <h2 className="next-section-title" id="education-title">
-            Education
-          </h2>
-        </div>
+        <h2 className="next-section-title" id="education-title">
+          Education
+        </h2>
       </header>
 
-      <div className="education-layout">
-        <div
-          className="education-selector"
-          role="group"
-          aria-label="Choose an education stage"
-        >
-          {educationStages.map((stage) => {
-            const Icon = stage.Icon;
-            const isSelected = stage.id === selectedStage.id;
-
-            return (
-              <button
-                className={`education-stage${isSelected ? " is-selected" : ""}`}
-                key={stage.id}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => setSelectedId(stage.id)}
-              >
-                <span className="education-stage-icon" aria-hidden="true">
-                  <Icon size={20} strokeWidth={1.6} />
-                </span>
-                <span className="education-stage-copy">
-                  <span>{stage.shortLabel}</span>
-                  <strong>{stage.label}</strong>
-                </span>
-                <ArrowDownRight
-                  className="education-stage-arrow"
-                  size={18}
-                  strokeWidth={1.6}
-                  aria-hidden="true"
-                />
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="education-detail" aria-live="polite">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.article
-              className="education-detail-card"
-              key={selectedStage.id}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.22 }}
+      <div className="education-cards">
+        {stages.map((stage) => (
+          <article className="education-card" key={stage.id}>
+            <div
+              className={`education-card-heading${stage.logo ? " has-logo" : ""}`}
             >
-              <div className="education-detail-topline">
-                <span>{selectedStage.label}</span>
+              {stage.logo && (
+                <div className="education-card-logo">
+                  <Image
+                    src={stage.logo}
+                    alt=""
+                    fill
+                    sizes="(max-width: 420px) 40px, (max-width: 760px) 48px, 72px"
+                    unoptimized
+                    style={{ objectFit: "cover", objectPosition: "center" }}
+                  />
+                </div>
+              )}
+              <div className="education-card-school">
+                <h3>{stage.institution}</h3>
+                {(stage.dates || stage.location) && (
+                  <p className="education-card-meta">
+                    {stage.dates && <span>{stage.dates}</span>}
+                    {stage.dates && stage.location && (
+                      <span aria-hidden="true">|</span>
+                    )}
+                    {stage.location && <span>{stage.location}</span>}
+                  </p>
+                )}
               </div>
+            </div>
 
-              <div className="education-detail-title">
-                <span className="education-detail-icon" aria-hidden="true">
-                  <StageIcon size={25} strokeWidth={1.5} />
-                </span>
-                <div>
-                  <h3>{selectedStage.label}</h3>
-                </div>
-              </div>
-
-              <dl className="education-facts">
-                <div>
-                  <dt>Institution</dt>
-                  <dd>{selectedStage.institution}</dd>
-                </div>
-                <div>
-                  <dt>Program</dt>
-                  <dd>{selectedStage.program}</dd>
-                </div>
-                <div>
-                  <dt>Years</dt>
-                  <dd>{selectedStage.dates}</dd>
-                </div>
-              </dl>
-            </motion.article>
-          </AnimatePresence>
-        </div>
+            <div className="education-card-course">
+              <h4 className="education-card-stage">{stage.label}</h4>
+              <p className="education-card-program">{stage.program}</p>
+            </div>
+            {stage.description && (
+              <p className="education-card-description">
+                {stage.description}
+              </p>
+            )}
+          </article>
+        ))}
       </div>
     </div>
   );

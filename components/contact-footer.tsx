@@ -1,4 +1,5 @@
 import {
+  ArrowUpRight,
   Facebook,
   Github,
   Instagram,
@@ -6,36 +7,26 @@ import {
   Mail,
   MapPin,
   Phone,
+  type LucideIcon,
 } from "lucide-react";
+import type { ContactContent } from "@/lib/portfolio-content";
 
-const socialLinks = [
-  {
-    label: "GitHub",
-    href: "https://github.com/your-username",
-    Icon: Github,
-  },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/your-username",
-    Icon: Linkedin,
-  },
-  {
-    label: "Facebook",
-    href: "https://www.facebook.com/your-username",
-    Icon: Facebook,
-  },
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/your-username",
-    Icon: Instagram,
-  },
-];
+const socialIcons: Record<string, LucideIcon> = {
+  github: Github,
+  linkedin: Linkedin,
+  facebook: Facebook,
+  instagram: Instagram,
+};
 
 const verbs = ["BUILD", "TALK", "CREATE", "DESIGN", "CODE"];
-const email = "hello@example.com";
-const phone = "+00 000 000 0000";
 
-export default function ContactFooter() {
+export default function ContactFooter({
+  contact,
+  displayName,
+}: {
+  contact: ContactContent;
+  displayName: string;
+}) {
   return (
     <section
       className="contact-section"
@@ -58,9 +49,9 @@ export default function ContactFooter() {
             </span>
           </h2>
           <p className="contact-invitation">
-            Have something in mind?
+            {contact.invitation}
           </p>
-          <a className="contact-cta" href={`mailto:${email}`}>
+          <a className="contact-cta" href={`mailto:${contact.email}`}>
             <Mail size={17} strokeWidth={1.8} aria-hidden="true" />
             <span>Let’s talk</span>
           </a>
@@ -69,37 +60,46 @@ export default function ContactFooter() {
         <div className="contact-footer">
           <div className="contact-footer-content">
             <nav className="contact-social-links" aria-label="Social profiles">
-              {socialLinks.map(({ label, href, Icon }) => (
+              {contact.socialLinks.map(({ label, href }, index) => {
+                const Icon = socialIcons[label.toLowerCase()] ?? ArrowUpRight;
+                return (
                 <a
                   className="contact-social-link"
                   href={href}
-                  key={label}
+                  key={`${label}-${index}`}
                   aria-label={label}
                   target="_blank"
                   rel="noreferrer"
                 >
                   <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
                 </a>
-              ))}
+                );
+              })}
             </nav>
             <address className="contact-details">
-              <a href={`mailto:${email}`}>
+              <a href={`mailto:${contact.email}`}>
                 <Mail size={15} strokeWidth={1.7} aria-hidden="true" />
-                <span>{email}</span>
+                <span>{contact.email}</span>
               </a>
-              <a href={`tel:${phone.replace(/[^\d+]/g, "")}`}>
-                <Phone size={15} strokeWidth={1.7} aria-hidden="true" />
-                <span>{phone}</span>
-              </a>
-              <span>
-                <MapPin size={15} strokeWidth={1.7} aria-hidden="true" />
-                <span>Your city, Country</span>
-              </span>
+              {contact.phone && (
+                <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>
+                  <Phone size={15} strokeWidth={1.7} aria-hidden="true" />
+                  <span>{contact.phone}</span>
+                </a>
+              )}
+              {contact.location && (
+                <span>
+                  <MapPin size={15} strokeWidth={1.7} aria-hidden="true" />
+                  <span>{contact.location}</span>
+                </span>
+              )}
             </address>
           </div>
 
           <div className="contact-legal">
-            <span>© 2026 Karl Marteja. All rights reserved.</span>
+            <span>
+              © {new Date().getFullYear()} {displayName}. All rights reserved.
+            </span>
           </div>
         </div>
       </div>

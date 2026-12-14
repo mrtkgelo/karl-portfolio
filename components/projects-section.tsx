@@ -1,13 +1,13 @@
 "use client";
 
 import { ArrowRight, ArrowUpRight, Github, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import ProjectCard from "@/components/project-card";
 import {
   getProjectTitle,
-  projects,
   type Project,
 } from "@/data/portfolio";
 
@@ -15,14 +15,17 @@ const previewLimit = 5;
 
 export default function ProjectsSection({
   mode = "preview",
+  projects,
 }: {
   mode?: "preview" | "full";
+  projects: Project[];
 }) {
   const isFullPage = mode === "full";
   const shouldReduceMotion = useReducedMotion();
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const visibleProjects = isFullPage ? projects : projects.slice(0, previewLimit);
+  const remainingCount = projects.length - visibleProjects.length;
   const selectedProjectIndex = selectedProject
     ? projects.indexOf(selectedProject)
     : -1;
@@ -48,15 +51,16 @@ export default function ProjectsSection({
         <div className="project-section-inner">
           <header className="project-heading">
             <div>
+              <p className="project-eyebrow">A few things I&apos;ve been building</p>
               <Heading className="project-section-title" id="projects-title">
-                Selected work<span>.</span>
+                What I&apos;ve Cooked<span>.</span>
               </Heading>
             </div>
           </header>
 
           {visibleProjects.length > 0 ? (
             <div
-              className={`project-grid${visibleProjects.length === 1 ? " project-grid--single" : ""}`}
+              className={`project-grid project-grid--${mode}${visibleProjects.length === 1 ? " project-grid--single" : ""}`}
             >
               {visibleProjects.map((project, index) => (
                 <ProjectCard
@@ -69,14 +73,23 @@ export default function ProjectsSection({
             </div>
           ) : (
             <div className="project-empty">
-              <p>More work coming soon.</p>
+              <span className="project-empty-index">01 — 00</span>
+              <p>The next good idea starts here.</p>
+              <span>New work is on its way.</span>
             </div>
           )}
 
           {!isFullPage && (
             <div className="project-more">
+              <span>
+                {remainingCount > 0
+                  ? `${remainingCount} more ${remainingCount === 1 ? "project" : "projects"} to explore`
+                  : "A growing collection of work"}
+              </span>
               <Link className="project-more-link" href="/projects">
-                View all projects
+                {remainingCount > 0
+                  ? `View ${remainingCount} more ${remainingCount === 1 ? "project" : "projects"}`
+                  : `View all projects (${projects.length.toString().padStart(2, "0")})`}
                 <ArrowRight size={17} strokeWidth={1.7} aria-hidden="true" />
               </Link>
             </div>
@@ -122,7 +135,10 @@ export default function ProjectsSection({
               transition={{ duration: shouldReduceMotion ? 0 : 0.22 }}
             >
               <div className="project-dialog-topline">
-                <span>Project details</span>
+                <span>
+                  PROJECT {selectedProjectIndex + 1} /{" "}
+                  {projects.length.toString().padStart(2, "0")}
+                </span>
                 <button
                   className="project-dialog-close"
                   type="button"
@@ -134,9 +150,23 @@ export default function ProjectsSection({
                 </button>
               </div>
 
+              {selectedProject.image && (
+                <Image
+                  className="project-dialog-image"
+                  src={selectedProject.image}
+                  alt={`${selectedProjectTitle} system screenshot`}
+                  width={1200}
+                  height={675}
+                  unoptimized
+                />
+              )}
               <p className="project-dialog-category">
-                {selectedProject.category ?? "Project placeholder"}{" "}
-                <span>·</span> {selectedProject.year ?? "Coming soon"}
+                {selectedProject.category ?? "Project"}{" "}
+                {selectedProject.date && (
+                  <>
+                    <span>·</span> {selectedProject.date}
+                  </>
+                )}
               </p>
               <h2 className="project-dialog-title">
                 {selectedProjectTitle}
@@ -145,12 +175,6 @@ export default function ProjectsSection({
                 {selectedProject.description ??
                   "Project details will be added soon."}
               </p>
-              {selectedProject.details && (
-                <p className="project-dialog-details">
-                  {selectedProject.details}
-                </p>
-              )}
-
               {(selectedProject.technologies?.length ?? 0) > 0 && (
                 <div className="project-dialog-tech">
                   <span>BUILT WITH</span>

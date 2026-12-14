@@ -22,6 +22,7 @@ import ExperienceTimeline from "@/components/experience-timeline";
 import OfflineEditorCanvas from "@/components/offline-editor-canvas";
 import ProjectsSection from "@/components/projects-section";
 import StackSection from "@/components/stack-section";
+import type { PortfolioContent } from "@/lib/portfolio-content";
 
 type Dashboard = "dev" | "offline";
 const colorThemes = ["day", "night", "neutral"] as const;
@@ -80,7 +81,7 @@ const loadingStages = [
   "READY",
 ];
 
-export default function LandingHero() {
+export default function LandingHero({ content }: { content: PortfolioContent }) {
   const shouldReduceMotion = useReducedMotion();
   const [isLoading, setIsLoading] = useState(true);
   const [loadingStage, setLoadingStage] = useState(0);
@@ -146,8 +147,9 @@ export default function LandingHero() {
     window.dispatchEvent(new Event(themeChangeEvent));
   }, []);
 
-  const dashboardLinks = navigation[dashboard];
-  const links = dashboardLinks;
+  const links = navigation[dashboard].filter(
+    (item) => item.href !== "#education" || content.educationStages.length > 0,
+  );
 
   const toggleTheme = () => {
     const nextTheme =
@@ -213,13 +215,13 @@ export default function LandingHero() {
             <a
               className="brand"
               href="#home"
-              aria-label={`${isOffline ? "Kairo Hues" : "Karl Marteja"}, home`}
+              aria-label={`${isOffline ? "Kairo Hues" : content.displayName}, home`}
             >
               <span className="logo-mark" aria-hidden="true">
                 k.
               </span>
               <span className="brand-name">
-                {isOffline ? "KAIRO.HUES" : "KARL MARTEJA"}
+                {isOffline ? "KAIRO.HUES" : content.displayName}
               </span>
             </a>
 
@@ -287,10 +289,10 @@ export default function LandingHero() {
             {isOffline ? (
               <OfflineEditorCanvas />
             ) : (
-              <ExperienceTimeline />
+              <ExperienceTimeline experienceGroups={content.experienceGroups} />
             )}
           </section>
-          {!isOffline && (
+          {!isOffline && content.educationStages.length > 0 && (
             <section
               className="next-section education-section-shell"
               id="education"
@@ -301,10 +303,13 @@ export default function LandingHero() {
           )}
           {!isOffline && (
             <>
-              <ProjectsSection />
-              <StackSection />
-              <CertificationsSection />
-              <ContactFooter />
+              <ProjectsSection projects={content.projects} />
+              <StackSection groups={content.stackGroups} />
+              <CertificationsSection folders={content.certificationFolders} />
+              <ContactFooter
+                contact={content.contact}
+                displayName={content.displayName}
+              />
             </>
           )}
         </main>

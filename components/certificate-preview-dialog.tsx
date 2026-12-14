@@ -62,12 +62,15 @@ export default function CertificatePreviewDialog({
               </button>
             </div>
             <div className="certification-dialog-image">
-              <Image
-                src={certificate.image}
-                alt={certificate.alt}
-                fill
-                sizes="(max-width: 760px) 94vw, 80vw"
-              />
+              {certificate.image && (
+                <Image
+                  src={certificate.image}
+                  alt={certificate.alt}
+                  fill
+                  sizes="(max-width: 760px) 94vw, 80vw"
+                  unoptimized
+                />
+              )}
             </div>
             <h2>{certificate.title}</h2>
             <p>
