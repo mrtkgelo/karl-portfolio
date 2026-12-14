@@ -489,6 +489,18 @@ button {
   text-transform: uppercase;
 }
 
+.education-card-course {
+  margin-top: clamp(18px, 2.5vw, 28px);
+}
+
+.education-card-stage {
+  margin: 0;
+  color: var(--green);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
 .education-card-meta {
   display: flex;
   flex-wrap: wrap;
@@ -500,13 +512,11 @@ button {
 }
 
 .education-card-program {
-  margin: clamp(18px, 2.5vw, 28px) 0 0;
-  color: var(--green);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.11em;
+  margin: 4px 0 0;
+  color: var(--cream-foreground);
+  font-size: 0.9rem;
+  font-weight: 500;
   line-height: 1.5;
-  text-transform: uppercase;
 }
 
 .education-card-description {
@@ -527,6 +537,10 @@ button {
     padding: 20px 14px;
   }
 
+  .education-card-heading {
+    gap: 12px;
+  }
+
   .education-card-heading.has-logo {
     grid-template-columns: 48px minmax(0, 1fr);
   }
@@ -537,6 +551,10 @@ button {
 
   .education-card-school h3 {
     font-size: clamp(1.1rem, 4.5vw, 1.8rem);
+  }
+
+  .education-card-course {
+    margin-top: 16px;
   }
 }
 
@@ -549,16 +567,32 @@ button {
     padding: 16px 10px;
   }
 
+  .education-card-heading {
+    gap: 8px;
+  }
+
   .education-card-heading.has-logo {
-    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-columns: 32px minmax(0, 1fr);
   }
 
   .education-card-logo {
-    width: 40px;
+    width: 32px;
   }
 
   .education-card-school h3 {
-    font-size: clamp(1rem, 4.8vw, 1.35rem);
+    font-size: clamp(0.95rem, 4.2vw, 1.2rem);
+  }
+
+  .education-card-stage {
+    font-size: 0.9rem;
+  }
+
+  .education-card-program {
+    font-size: 0.82rem;
+  }
+
+  .education-card-description {
+    font-size: 0.82rem;
   }
 }
 

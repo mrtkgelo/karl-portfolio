@@ -25,6 +25,7 @@ export type EducationStage = {
   id: string;
   label: string;
   institution: string;
+  logo: string;
   program: string;
   dates: string;
   location: string;
@@ -148,6 +149,7 @@ export const defaultPortfolioContent: PortfolioContent = {
       id: "senior-high",
       label: "Senior High School",
       institution: "Add your school name",
+      logo: "",
       program: "Add your strand",
       dates: "Add years attended",
       location: "Add location",
@@ -157,6 +159,7 @@ export const defaultPortfolioContent: PortfolioContent = {
       id: "college",
       label: "College",
       institution: "Add your college",
+      logo: "",
       program: "Add your program",
       dates: "Add years attended",
       location: "Add location",
@@ -410,6 +413,7 @@ export function parsePortfolioContent(value: unknown): PortfolioContent {
       id: requiredText(stage.id, `${label} id`, 80),
       label: requiredText(stage.label, `${label} label`, 120),
       institution: requiredText(stage.institution, `${label} institution`, 160),
+      logo: imageSource(stage.logo ?? "", `${label} logo`),
       program: requiredText(stage.program, `${label} program`, 160),
       dates: text(stage.dates, `${label} dates`, 80),
       location: text(stage.location ?? "", `${label} location`, 160),

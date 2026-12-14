@@ -292,7 +292,11 @@ export default function StudioEditor({
 
   const uploadImage = async (
     file: File,
-    imageType: "certificates" | "experience-logos" | "stack-logos",
+    imageType:
+      | "certificates"
+      | "education-logos"
+      | "experience-logos"
+      | "stack-logos",
     uploadId: string,
   ): Promise<string | null> => {
     setUploadError(null);
@@ -355,6 +359,15 @@ export default function StudioEditor({
   ) => {
     const logo = await uploadImage(file, "experience-logos", uploadId);
     if (logo) updateExperience(groupIndex, entryIndex, { logo });
+  };
+
+  const uploadEducationLogo = async (
+    stageIndex: number,
+    file: File,
+    uploadId: string,
+  ) => {
+    const logo = await uploadImage(file, "education-logos", uploadId);
+    if (logo) updateEducation(stageIndex, { logo });
   };
 
   const uploadStackLogo = async (
@@ -428,6 +441,7 @@ export default function StudioEditor({
       id: createId("education"),
       label: "",
       institution: "",
+      logo: "",
       program: "",
       dates: "",
       location: "",
@@ -693,6 +707,11 @@ export default function StudioEditor({
               onAdd={addEducation}
               addLabel="Add education"
             />
+            {uploadError && (
+              <p className="studio-form-error" role="alert">
+                {uploadError}
+              </p>
+            )}
             <div className="studio-record-list">
               {content.educationStages.map((stage, index) => (
                 <article className="studio-record" key={stage.id}>
@@ -743,6 +762,49 @@ export default function StudioEditor({
                       wide
                     />
                   </div>
+                  <label className="studio-upload-field">
+                    <span>School logo (optional)</span>
+                    <input
+                      accept="image/*"
+                      type="file"
+                      disabled={uploading === `education:${index}`}
+                      onChange={(event) => {
+                        const file = event.target.files?.[0];
+                        if (file) {
+                          void uploadEducationLogo(
+                            index,
+                            file,
+                            `education:${index}`,
+                          );
+                        }
+                        event.currentTarget.value = "";
+                      }}
+                    />
+                    <small>
+                      {uploading === `education:${index}`
+                        ? "Uploading…"
+                        : "Choose an image, up to 10 MB. It will be center-cropped to a square."}
+                    </small>
+                  </label>
+                  {stage.logo && (
+                    <div className="studio-logo-preview">
+                      <Image
+                        src={stage.logo}
+                        alt=""
+                        width={56}
+                        height={56}
+                        unoptimized
+                      />
+                      <button
+                        className="studio-secondary-button"
+                        type="button"
+                        onClick={() => updateEducation(index, { logo: "" })}
+                      >
+                        <Trash2 size={15} aria-hidden="true" />
+                        Remove logo
+                      </button>
+                    </div>
+                  )}
                 </article>
               ))}
             </div>
