@@ -3677,6 +3677,12 @@ summary:focus-visible {
   color: var(--muted);
 }
 
+@media (max-width: 760px) {
+  .experience-heading {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
   .experience-intro {
     max-width: 36rem;
     margin: 0;
@@ -3803,11 +3809,14 @@ summary:focus-visible {
   display: none;
 }
 
+@media (prefers-reduced-motion: reduce) {
   .experience-tab,
   .experience-tab::after {
     transition: none;
   }
+}
 
+@media (max-width: 760px) {
   .education-facts {
     grid-template-columns: minmax(0, 1fr);
   }
