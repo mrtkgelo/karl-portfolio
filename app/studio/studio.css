@@ -1022,216 +1022,6 @@
   font-size: 0.82rem;
 }
 
-.studio-dashboard[data-theme="light"] {
-  color: #252b25;
-  background: #f2f4ef;
-}
-
-.studio-dashboard[data-theme="light"] .studio-sidebar,
-.studio-dashboard[data-theme="light"] .studio-topbar {
-  color: #252b25;
-  background: rgb(249 250 246 / 94%);
-}
-
-.studio-dashboard[data-theme="light"] .studio-brand,
-.studio-dashboard[data-theme="light"] .studio-breadcrumb strong,
-.studio-dashboard[data-theme="light"] .studio-welcome h1,
-.studio-dashboard[data-theme="light"] .studio-section-heading h2,
-.studio-dashboard[data-theme="light"] .studio-offline-panel h2 {
-  color: #252b25;
-}
-
-.studio-dashboard[data-theme="light"] .studio-brand small,
-.studio-dashboard[data-theme="light"] .studio-breadcrumb,
-.studio-dashboard[data-theme="light"] .studio-muted,
-.studio-dashboard[data-theme="light"] .studio-content-stats,
-.studio-dashboard[data-theme="light"] .studio-offline-panel p {
-  color: #667064;
-}
-
-.studio-dashboard[data-theme="light"] .studio-nav-item {
-  color: #596258;
-}
-
-.studio-dashboard[data-theme="light"] .studio-nav-item:hover,
-.studio-dashboard[data-theme="light"] .studio-nav-item.is-active {
-  border-color: #bed4bd;
-  color: #263d2a;
-  background: #e4eee2;
-}
-
-.studio-dashboard[data-theme="light"] .studio-editor-panel,
-.studio-dashboard[data-theme="light"] .studio-record,
-.studio-dashboard[data-theme="light"] .studio-nested-record {
-  border-color: #d4dacf;
-  color: #252b25;
-  background: #fbfcf9;
-}
-
-.studio-dashboard[data-theme="light"] .studio-field,
-.studio-dashboard[data-theme="light"] .studio-upload-field,
-.studio-dashboard[data-theme="light"] .studio-checkbox,
-.studio-dashboard[data-theme="light"] .studio-links-heading h3,
-.studio-dashboard[data-theme="light"] .studio-record-heading > span,
-.studio-dashboard[data-theme="light"] .studio-nested-heading > span {
-  color: #4e594d;
-}
-
-.studio-dashboard[data-theme="light"] .studio-field input,
-.studio-dashboard[data-theme="light"] .studio-field textarea,
-.studio-dashboard[data-theme="light"] .studio-login-form input {
-  border-color: #cbd3c7;
-  color: #252b25;
-  background: #fff;
-}
-
-.studio-dashboard[data-theme="light"] .studio-icon-button,
-.studio-dashboard[data-theme="light"] .studio-mode-switch,
-.studio-dashboard[data-theme="light"] .studio-theme-switch {
-  border-color: #cbd3c7;
-  color: #4e594d;
-  background: #f7f9f4;
-}
-
-.studio-dashboard[data-theme="light"] .studio-mode-switch button,
-.studio-dashboard[data-theme="light"] .studio-theme-switch button {
-  color: #596258;
-}
-
-.studio-dashboard[data-theme="light"] .studio-mode-switch button.is-active,
-.studio-dashboard[data-theme="light"] .studio-theme-switch button.is-active {
-  border-color: #b6ceb4;
-  color: #27452c;
-  background: #e4eee2;
-}
-
-.studio-dashboard[data-theme="light"] .studio-secondary-button {
-  border-color: #cbd3c7;
-  color: #344135;
-  background: #f7f9f4;
-}
-
-.studio-dashboard[data-theme="light"] .studio-user strong,
-.studio-dashboard[data-theme="light"] .studio-logout,
-.studio-dashboard[data-theme="light"] .studio-view-site {
-  color: #4e594d;
-}
-
-.studio-dashboard[data-theme="light"] .studio-user small,
-.studio-dashboard[data-theme="light"] .studio-content-footer {
-  color: #727d70;
-}
-
-.studio-dashboard[data-theme="light"] .studio-image-preview {
-  background: #edf0e9;
-}
-
-@media (prefers-color-scheme: light) {
-  .studio-dashboard[data-theme="system"] {
-    color: #252b25;
-    background: #f2f4ef;
-  }
-
-  .studio-dashboard[data-theme="system"] .studio-sidebar,
-  .studio-dashboard[data-theme="system"] .studio-topbar {
-    color: #252b25;
-    background: rgb(249 250 246 / 94%);
-  }
-
-  .studio-dashboard[data-theme="system"] .studio-brand,
-  .studio-dashboard[data-theme="system"] .studio-breadcrumb strong,
-  .studio-dashboard[data-theme="system"] .studio-welcome h1,
-  .studio-dashboard[data-theme="system"] .studio-section-heading h2,
-  .studio-dashboard[data-theme="system"] .studio-offline-panel h2 {
-    color: #252b25;
-  }
-
-  .studio-dashboard[data-theme="system"] .studio-brand small,
-  .studio-dashboard[data-theme="system"] .studio-breadcrumb,
-  .studio-dashboard[data-theme="system"] .studio-muted,
-  .studio-dashboard[data-theme="system"] .studio-content-stats,
-  .studio-dashboard[data-theme="system"] .studio-offline-panel p {
-    color: #667064;
-  }
-
-  .studio-dashboard[data-theme="system"] .studio-nav-item {
-    color: #596258;
-  }
-
-  .studio-dashboard[data-theme="system"] .studio-nav-item:hover,
-  .studio-dashboard[data-theme="system"] .studio-nav-item.is-active {
-    border-color: #bed4bd;
-    color: #263d2a;
-    background: #e4eee2;
-  }
-
-  .studio-dashboard[data-theme="system"] .studio-editor-panel,
-  .studio-dashboard[data-theme="system"] .studio-record,
-  .studio-dashboard[data-theme="system"] .studio-nested-record {
-    border-color: #d4dacf;
-    color: #252b25;
-    background: #fbfcf9;
-  }
-
-  .studio-dashboard[data-theme="system"] .studio-field,
-  .studio-dashboard[data-theme="system"] .studio-upload-field,
-  .studio-dashboard[data-theme="system"] .studio-checkbox,
-  .studio-dashboard[data-theme="system"] .studio-links-heading h3,
-  .studio-dashboard[data-theme="system"] .studio-record-heading > span,
-  .studio-dashboard[data-theme="system"] .studio-nested-heading > span {
-    color: #4e594d;
-  }
-
-  .studio-dashboard[data-theme="system"] .studio-field input,
-  .studio-dashboard[data-theme="system"] .studio-field textarea,
-  .studio-dashboard[data-theme="system"] .studio-login-form input {
-    border-color: #cbd3c7;
-    color: #252b25;
-    background: #fff;
-  }
-
-  .studio-dashboard[data-theme="system"] .studio-icon-button,
-  .studio-dashboard[data-theme="system"] .studio-mode-switch,
-  .studio-dashboard[data-theme="system"] .studio-theme-switch {
-    border-color: #cbd3c7;
-    color: #4e594d;
-    background: #f7f9f4;
-  }
-
-  .studio-dashboard[data-theme="system"] .studio-mode-switch button,
-  .studio-dashboard[data-theme="system"] .studio-theme-switch button {
-    color: #596258;
-  }
-
-  .studio-dashboard[data-theme="system"] .studio-mode-switch button.is-active,
-  .studio-dashboard[data-theme="system"] .studio-theme-switch button.is-active {
-    border-color: #b6ceb4;
-    color: #27452c;
-    background: #e4eee2;
-  }
-
-  .studio-dashboard[data-theme="system"] .studio-secondary-button {
-    border-color: #cbd3c7;
-    color: #344135;
-    background: #f7f9f4;
-  }
-
-  .studio-dashboard[data-theme="system"] .studio-user strong,
-  .studio-dashboard[data-theme="system"] .studio-logout,
-  .studio-dashboard[data-theme="system"] .studio-view-site {
-    color: #4e594d;
-  }
-
-  .studio-dashboard[data-theme="system"] .studio-user small,
-  .studio-dashboard[data-theme="system"] .studio-content-footer {
-    color: #727d70;
-  }
-
-  .studio-dashboard[data-theme="system"] .studio-image-preview {
-    background: #edf0e9;
-  }
-}
-
 @media (max-width: 900px) {
   .studio-topbar-actions {
     flex-wrap: wrap;
@@ -1257,4 +1047,320 @@
   .studio-theme-switch button {
     width: 28px;
   }
+}
+
+.studio-root {
+  --studio-background: #f4efe8;
+  --studio-ink: #202b25;
+  --studio-muted: #647168;
+  --studio-surface: #fffdfa;
+  --studio-raised: #f8f5ef;
+  --studio-field: #fffefa;
+  --studio-border: rgba(32, 43, 37, 0.13);
+  --studio-accent: #6b7f6e;
+  --studio-accent-hover: #586d5c;
+  --studio-accent-ink: #fffdfa;
+  --studio-soft: #e6ece5;
+  --studio-success-ink: #405d45;
+  --studio-success-background: #e6eee5;
+  --studio-danger-ink: #9e4b45;
+  --studio-danger-background: #f5e8e5;
+  color: var(--studio-ink);
+  background: var(--studio-background);
+}
+
+.studio-dashboard {
+  color-scheme: light;
+  color: var(--studio-ink);
+  background: var(--studio-background);
+}
+
+.studio-dashboard[data-theme="dark"] {
+  color-scheme: dark;
+  --studio-background: #293a31;
+  --studio-ink: #f4efe8;
+  --studio-muted: #c3cdc2;
+  --studio-surface: #34473c;
+  --studio-raised: #2e4037;
+  --studio-field: #26372e;
+  --studio-border: rgba(244, 239, 232, 0.16);
+  --studio-accent: #a7b8a7;
+  --studio-accent-hover: #d9e1d9;
+  --studio-accent-ink: #26342c;
+  --studio-soft: #405448;
+  --studio-success-ink: #d9e8d8;
+  --studio-success-background: #405448;
+  --studio-danger-ink: #f2b3ad;
+  --studio-danger-background: #553b38;
+}
+
+@media (prefers-color-scheme: dark) {
+  .studio-dashboard[data-theme="system"] {
+    color-scheme: dark;
+    --studio-background: #293a31;
+    --studio-ink: #f4efe8;
+    --studio-muted: #c3cdc2;
+    --studio-surface: #34473c;
+    --studio-raised: #2e4037;
+    --studio-field: #26372e;
+    --studio-border: rgba(244, 239, 232, 0.16);
+    --studio-accent: #a7b8a7;
+    --studio-accent-hover: #d9e1d9;
+    --studio-accent-ink: #26342c;
+    --studio-soft: #405448;
+    --studio-success-ink: #d9e8d8;
+    --studio-success-background: #405448;
+    --studio-danger-ink: #f2b3ad;
+    --studio-danger-background: #553b38;
+  }
+}
+
+.studio-root .studio-sidebar,
+.studio-root .studio-topbar {
+  border-color: transparent;
+  color: var(--studio-ink);
+  background: var(--studio-surface);
+}
+
+.studio-root .studio-sidebar-bottom {
+  border-color: transparent;
+}
+
+.studio-root .studio-brand,
+.studio-root .studio-breadcrumb strong,
+.studio-root .studio-welcome h1,
+.studio-root .studio-setup h1,
+.studio-root .studio-login-card h1,
+.studio-root .studio-section-heading h2,
+.studio-root .studio-offline-panel h2,
+.studio-root .studio-links-heading h3 {
+  color: var(--studio-ink);
+}
+
+.studio-root .studio-brand-mark {
+  border-color: var(--studio-border);
+  color: var(--studio-accent);
+}
+
+.studio-root .studio-brand small,
+.studio-root .studio-user small,
+.studio-root .studio-breadcrumb,
+.studio-root .studio-muted,
+.studio-root .studio-content-stats,
+.studio-root .studio-offline-panel p,
+.studio-root .studio-record-heading > span,
+.studio-root .studio-nested-heading > span,
+.studio-root .studio-upload-field small,
+.studio-root .studio-content-footer {
+  color: var(--studio-muted);
+}
+
+.studio-root .studio-nav-item {
+  color: var(--studio-muted);
+}
+
+.studio-root .studio-nav-item:hover,
+.studio-root .studio-nav-item.is-active {
+  border-color: transparent;
+  color: var(--studio-ink);
+  background: var(--studio-soft);
+}
+
+.studio-root .studio-nav-item.is-active > svg {
+  color: var(--studio-accent);
+}
+
+.studio-root .studio-user strong,
+.studio-root .studio-logout,
+.studio-root .studio-view-site {
+  color: var(--studio-ink);
+}
+
+.studio-root .studio-user {
+  padding: 11px;
+  border: 1px solid var(--studio-border);
+  border-radius: 14px;
+  background: var(--studio-raised);
+}
+
+.studio-root .studio-user-dot {
+  background: var(--studio-accent);
+  box-shadow: none;
+}
+
+.studio-root .studio-logout:hover,
+.studio-root .studio-view-site:hover,
+.studio-root .studio-back-link:hover {
+  color: var(--studio-accent);
+}
+
+.studio-root .studio-save-button,
+.studio-root .studio-primary-button {
+  color: var(--studio-accent-ink);
+  background: var(--studio-accent);
+}
+
+.studio-root .studio-save-button:hover,
+.studio-root .studio-primary-button:hover {
+  background: var(--studio-accent-hover);
+}
+
+.studio-root .studio-secondary-button {
+  border-color: var(--studio-border);
+  color: var(--studio-ink);
+  background: var(--studio-surface);
+}
+
+.studio-root .studio-secondary-button:hover {
+  border-color: var(--studio-accent);
+  background: var(--studio-soft);
+}
+
+.studio-root .studio-welcome h1 > span,
+.studio-root .studio-setup h1 > span,
+.studio-root .studio-login-card h1 > span {
+  color: var(--studio-accent);
+}
+
+.studio-root .studio-content-stats strong {
+  color: var(--studio-ink);
+}
+
+.studio-root .studio-editor-panel,
+.studio-root .studio-record,
+.studio-root .studio-nested-record,
+.studio-root .studio-login-card {
+  border-color: var(--studio-border);
+  color: var(--studio-ink);
+  background: var(--studio-surface);
+  box-shadow: 0 14px 36px rgba(32, 43, 37, 0.07);
+}
+
+.studio-root .studio-editor-panel {
+  border-radius: 18px;
+}
+
+.studio-root .studio-record {
+  border-radius: 14px;
+}
+
+.studio-root .studio-nested-record {
+  border-radius: 12px;
+  background: var(--studio-raised);
+}
+
+.studio-root .studio-field,
+.studio-root .studio-upload-field,
+.studio-root .studio-checkbox,
+.studio-root .studio-login-form > label {
+  color: var(--studio-ink);
+}
+
+.studio-root .studio-field input,
+.studio-root .studio-field textarea,
+.studio-root .studio-login-form input {
+  border-color: var(--studio-border);
+  color: var(--studio-ink);
+  background: var(--studio-field);
+}
+
+.studio-root .studio-field input:focus,
+.studio-root .studio-field textarea:focus,
+.studio-root .studio-login-form input:focus {
+  border-color: var(--studio-accent);
+}
+
+.studio-root .studio-field input::placeholder,
+.studio-root .studio-field textarea::placeholder {
+  color: var(--studio-muted);
+}
+
+.studio-root .studio-tip {
+  border-color: transparent;
+  color: var(--studio-muted);
+  background: var(--studio-soft);
+}
+
+.studio-root .studio-tip code,
+.studio-root .studio-setup code {
+  color: var(--studio-ink);
+}
+
+.studio-root .studio-icon-button,
+.studio-root .studio-mode-switch,
+.studio-root .studio-theme-switch {
+  border-color: var(--studio-border);
+  color: var(--studio-ink);
+  background: var(--studio-raised);
+}
+
+.studio-root .studio-mode-switch button,
+.studio-root .studio-theme-switch button {
+  color: var(--studio-muted);
+}
+
+.studio-root .studio-mode-switch button:hover,
+.studio-root .studio-theme-switch button:hover {
+  color: var(--studio-ink);
+}
+
+.studio-root .studio-mode-switch button.is-active,
+.studio-root .studio-theme-switch button.is-active {
+  border-color: transparent;
+  color: var(--studio-accent-ink);
+  background: var(--studio-accent);
+}
+
+.studio-root .studio-mode-switch button:focus-visible,
+.studio-root .studio-theme-switch button:focus-visible {
+  outline-color: var(--studio-accent);
+}
+
+.studio-root .studio-add-inline {
+  color: var(--studio-accent);
+  background: var(--studio-soft);
+}
+
+.studio-root .studio-add-inline:hover {
+  background: color-mix(in srgb, var(--studio-accent) 18%, var(--studio-soft));
+}
+
+.studio-root .studio-checkbox input {
+  accent-color: var(--studio-accent);
+}
+
+.studio-root .studio-upload-field input,
+.studio-root .studio-upload-field {
+  color: var(--studio-muted);
+}
+
+.studio-root .studio-image-preview {
+  background: var(--studio-raised);
+}
+
+.studio-root .studio-project-image-preview img {
+  border-color: var(--studio-border);
+}
+
+.studio-root .studio-save-success {
+  border-color: transparent;
+  color: var(--studio-success-ink);
+  background: var(--studio-success-background);
+}
+
+.studio-root .studio-form-error {
+  border-color: transparent;
+  color: var(--studio-danger-ink);
+  background: var(--studio-danger-background);
+}
+
+.studio-root .studio-login-card {
+  border-radius: 20px;
+}
+
+.studio-root .studio-login-note,
+.studio-root .studio-loading,
+.studio-root .studio-back-link,
+.studio-root .studio-setup > p:not(.studio-eyebrow) {
+  color: var(--studio-muted);
 }

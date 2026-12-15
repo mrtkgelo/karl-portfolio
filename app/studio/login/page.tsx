@@ -17,7 +17,6 @@ export default function StudioLoginPage() {
         <span aria-hidden="true">←</span> Back to portfolio
       </Link>
       <section className="studio-login-card">
-        <p className="studio-eyebrow">PRIVATE WORKSPACE / KARL.M</p>
         <h1>Portfolio studio<span>.</span></h1>
         <p className="studio-muted">
           Sign in with the editor account that was added in Supabase.
