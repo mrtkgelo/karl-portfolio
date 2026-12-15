@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import PixelAmbience from "@/components/pixel-ambience";
 import {
   useRef,
   useState,
@@ -125,103 +126,115 @@ export default function StackSection({ groups }: { groups: StackGroup[] }) {
       id="stack"
       aria-labelledby="stack-title"
     >
-      <div className="stack-particles" aria-hidden="true">
-        <span className="stack-particle stack-particle--1" />
-        <span className="stack-particle stack-particle--2" />
-        <span className="stack-particle stack-particle--3" />
-        <span className="stack-particle stack-particle--4" />
-        <span className="stack-particle stack-particle--5" />
-        <span className="stack-particle stack-particle--6" />
-        <span className="stack-particle stack-particle--7" />
-        <span className="stack-particle stack-particle--8" />
-      </div>
+      <PixelAmbience variant="fish" />
       <div className="stack-inner">
         <header className="stack-heading">
-          <div>
-            <h2 className="stack-title" id="stack-title">
-              My stack<span>.</span>
-            </h2>
-          </div>
+          <h2 className="stack-title" id="stack-title">
+            My stack<span>.</span>
+          </h2>
         </header>
 
-        <div className="stack-orbit">
-          <div className="stack-orbit-glow" aria-hidden="true" />
-          {hoveredCategory && (
-            <span className="stack-orbit-category" aria-hidden="true">
-              {hoveredCategory}
-            </span>
-          )}
-          {groups.map((group, groupIndex) => {
-            const direction = groupIndex % 2 === 0 ? "reverse" : "normal";
-            const counterDirection =
-              direction === "normal" ? "reverse" : "normal";
-            const trackStyle = {
-              "--orbit-duration": orbitDuration,
-              "--orbit-direction": direction,
-              "--orbit-counter-direction": counterDirection,
-            } as CSSProperties;
-
-            return (
-              <ul
-                className={`stack-orbit-track stack-orbit-track--${groupIndex + 1}`}
+        <div className="stack-showcase">
+          <div className="stack-groups">
+            {groups.map((group) => (
+              <section
+                className="stack-group"
                 key={group.title}
-                style={trackStyle}
-                aria-label={`${group.title} orbit`}
                 onPointerEnter={() => setHoveredCategory(group.title)}
                 onPointerLeave={() => setHoveredCategory(null)}
-                onFocus={() => setHoveredCategory(group.title)}
-                onBlur={() => setHoveredCategory(null)}
               >
-                <li
-                  className="stack-orbit-hit"
-                  key={`${group.title}-hit-area`}
-                  aria-hidden="true"
-                >
-                  <svg viewBox="0 0 100 100">
-                    <circle cx="50" cy="50" r="49" />
-                  </svg>
-                </li>
-                {group.technologies.map((technology, technologyIndex) => {
-                  const angle =
-                    group.phase +
-                    (360 * technologyIndex) / group.technologies.length;
+                <h3 className="stack-group-title">{group.title}</h3>
+                <ul className="stack-group-list">
+                  {group.technologies.map((technology) => (
+                    <li key={technology.name}>{technology.name}</li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
 
-                  return (
+          <div className="stack-orbit">
+            <div className="stack-orbit-glow" aria-hidden="true" />
+            {hoveredCategory && (
+              <span className="stack-orbit-category" aria-hidden="true">
+                {hoveredCategory}
+              </span>
+            )}
+            {groups.map((group, groupIndex) => {
+              const direction = groupIndex % 2 === 0 ? "reverse" : "normal";
+              const counterDirection =
+                direction === "normal" ? "reverse" : "normal";
+              const trackStyle = {
+                "--orbit-duration": orbitDuration,
+                "--orbit-direction": direction,
+                "--orbit-counter-direction": counterDirection,
+              } as CSSProperties;
+
+              return (
+                <ul
+                  className={`stack-orbit-track stack-orbit-track--${groupIndex + 1}`}
+                  key={group.title}
+                  style={trackStyle}
+                  aria-label={`${group.title} orbit`}
+                  onPointerEnter={() => setHoveredCategory(group.title)}
+                  onPointerLeave={() => setHoveredCategory(null)}
+                  onFocus={() => setHoveredCategory(group.title)}
+                  onBlur={() => setHoveredCategory(null)}
+                >
+                  <li
+                    className="stack-orbit-hit"
+                    key={`${group.title}-hit-area`}
+                    aria-hidden="true"
+                  >
+                    <svg viewBox="0 0 100 100">
+                      <circle cx="50" cy="50" r="49" />
+                    </svg>
+                  </li>
+                  {group.technologies.map((technology, technologyIndex) => {
+                    const angle =
+                      group.phase +
+                      (360 * technologyIndex) / group.technologies.length;
+
+                    return (
+                      <li
+                        className="stack-orbit-node"
+                        key={`${technology.name}-${technologyIndex}`}
+                        style={
+                          { "--orbit-angle": `${angle}deg` } as CSSProperties
+                        }
+                      >
+                        <OrbitLogo technology={technology} />
+                      </li>
+                    );
+                  })}
+                  {(
+                    orbitSparkAngles[groupIndex % orbitSparkAngles.length] ??
+                    []
+                  ).map((angle, sparkIndex) => (
                     <li
-                      className="stack-orbit-node"
-                      key={`${technology.name}-${technologyIndex}`}
+                      className="stack-orbit-node stack-orbit-spark"
+                      key={`${group.title}-spark-${sparkIndex}`}
+                      aria-hidden="true"
                       style={
                         { "--orbit-angle": `${angle}deg` } as CSSProperties
                       }
                     >
-                      <OrbitLogo technology={technology} />
+                      <span className="stack-orbit-spark-dot" />
                     </li>
-                  );
-                })}
-                {(orbitSparkAngles[groupIndex % orbitSparkAngles.length] ?? []).map((angle, sparkIndex) => (
-                  <li
-                    className="stack-orbit-node stack-orbit-spark"
-                    key={`${group.title}-spark-${sparkIndex}`}
-                    aria-hidden="true"
-                    style={
-                      { "--orbit-angle": `${angle}deg` } as CSSProperties
-                    }
-                  >
-                    <span className="stack-orbit-spark-dot" />
-                  </li>
-                ))}
-              </ul>
-            );
-          })}
+                  ))}
+                </ul>
+              );
+            })}
 
-          <div
-            className="stack-orbit-core"
-            role="img"
-            aria-label="Portfolio monogram"
-          >
-            <span className="stack-orbit-core-mark" aria-hidden="true">
-              k.
-            </span>
+            <div
+              className="stack-orbit-core"
+              role="img"
+              aria-label="Portfolio monogram"
+            >
+              <span className="stack-orbit-core-mark" aria-hidden="true">
+                k.
+              </span>
+            </div>
           </div>
         </div>
       </div>
