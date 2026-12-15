@@ -45,9 +45,7 @@ const themeChangeEvent = "portfolio-studio-theme-change";
 
 function getStoredStudioTheme(): StudioTheme {
   const savedTheme = window.localStorage.getItem(themeStorageKey);
-  return savedTheme === "light" || savedTheme === "dark" || savedTheme === "system"
-    ? savedTheme
-    : "light";
+  return savedTheme === "light" || savedTheme === "dark" ? savedTheme : "system";
 }
 
 function subscribeToStudioTheme(onChange: () => void) {
@@ -117,11 +115,13 @@ function Field({
 }
 
 function SectionHeading({
+  eyebrow,
   title,
   description,
   onAdd,
   addLabel,
 }: {
+  eyebrow: string;
   title: string;
   description: string;
   onAdd?: () => void;
@@ -130,6 +130,7 @@ function SectionHeading({
   return (
     <header className="studio-section-heading">
       <div>
+        <p className="studio-eyebrow">{eyebrow}</p>
         <h2>{title}</h2>
         <p className="studio-muted">{description}</p>
       </div>
@@ -516,6 +517,7 @@ export default function StudioEditor({
         return (
           <>
             <SectionHeading
+              eyebrow="01 / IDENTITY"
               title="Profile"
               description="Update the name displayed across your portfolio."
             />
@@ -538,6 +540,7 @@ export default function StudioEditor({
         return (
           <>
             <SectionHeading
+              eyebrow="02 / CAREER"
               title="Experience"
               description="Add roles, volunteering, freelance work, and leadership."
               onAdd={addExperienceGroup}
@@ -547,6 +550,7 @@ export default function StudioEditor({
               {content.experienceGroups.map((group, groupIndex) => (
                 <article className="studio-record" key={group.id}>
                   <div className="studio-record-heading">
+                    <span>GROUP {String(groupIndex + 1).padStart(2, "0")}</span>
                     <RemoveButton
                       label={`Remove ${group.title || "experience group"}`}
                       onClick={() =>
@@ -578,6 +582,7 @@ export default function StudioEditor({
                   {group.experiences.map((experience, entryIndex) => (
                     <div className="studio-nested-record" key={experience.id}>
                       <div className="studio-record-heading">
+                        <span>ROLE {String(entryIndex + 1).padStart(2, "0")}</span>
                         <RemoveButton
                           label={`Remove ${experience.title || "experience"}`}
                           onClick={() =>
@@ -704,6 +709,7 @@ export default function StudioEditor({
         return (
           <>
             <SectionHeading
+              eyebrow="03 / LEARNING"
               title="Education"
               description="Manage schools, programs, dates, locations, and descriptions shown in your education journey."
               onAdd={addEducation}
@@ -718,6 +724,7 @@ export default function StudioEditor({
               {content.educationStages.map((stage, index) => (
                 <article className="studio-record" key={stage.id}>
                   <div className="studio-record-heading">
+                    <span>STAGE {String(index + 1).padStart(2, "0")}</span>
                     <RemoveButton
                       label={`Remove ${stage.label || "education stage"}`}
                       onClick={() => removeEducation(index)}
@@ -815,6 +822,7 @@ export default function StudioEditor({
         return (
           <>
             <SectionHeading
+              eyebrow="04 / SELECTED WORK"
               title="Projects"
               description="Manage project details, screenshots, links, and technology tags."
               onAdd={addProject}
@@ -824,6 +832,7 @@ export default function StudioEditor({
               {content.projects.map((project, index) => (
                 <article className="studio-record" key={`${project.slug}-${index}`}>
                   <div className="studio-record-heading">
+                    <span>PROJECT {String(index + 1).padStart(2, "0")}</span>
                     <RemoveButton
                       label={`Remove ${project.title || project.slug}`}
                       onClick={() => removeProject(index)}
@@ -957,6 +966,7 @@ export default function StudioEditor({
         return (
           <>
             <SectionHeading
+              eyebrow="05 / TOOLKIT"
               title="Tech stack"
               description="Update orbit groups and select icon files already in public/stack."
             />
@@ -968,6 +978,9 @@ export default function StudioEditor({
             <div className="studio-record-list">
               {content.stackGroups.map((group, groupIndex) => (
                 <article className="studio-record" key={`${group.title}-${groupIndex}`}>
+                  <div className="studio-record-heading">
+                    <span>ORBIT {String(groupIndex + 1).padStart(2, "0")}</span>
+                  </div>
                   <Field
                     label="Group title"
                     value={group.title}
@@ -1052,6 +1065,7 @@ export default function StudioEditor({
         return (
           <>
             <SectionHeading
+              eyebrow="06 / CREDENTIALS"
               title="Certifications"
               description="Create folders and add certificate details with an uploaded scan."
               onAdd={addFolder}
@@ -1066,6 +1080,7 @@ export default function StudioEditor({
               {content.certificationFolders.map((folder, folderIndex) => (
                 <article className="studio-record" key={folder.id}>
                   <div className="studio-record-heading">
+                    <span>FOLDER {String(folderIndex + 1).padStart(2, "0")}</span>
                     <RemoveButton
                       label={`Remove ${folder.title || "certificate folder"}`}
                       onClick={() =>
@@ -1153,6 +1168,10 @@ export default function StudioEditor({
                     return (
                       <div className="studio-nested-record" key={certificate.id}>
                         <div className="studio-record-heading">
+                          <span>
+                            CERTIFICATE{" "}
+                            {String(certificateIndex + 1).padStart(2, "0")}
+                          </span>
                           <RemoveButton
                             label={`Remove ${certificate.title || "certificate"}`}
                             onClick={() =>
@@ -1274,6 +1293,7 @@ export default function StudioEditor({
         return (
           <>
             <SectionHeading
+              eyebrow="07 / SAY HELLO"
               title="Contact & links"
               description="Update your contact details and public social profiles."
             />
@@ -1424,8 +1444,9 @@ export default function StudioEditor({
               <small>CONTENT STUDIO</small>
             </span>
           </Link>
+          <div className="studio-sidebar-label">WORKSPACE</div>
           <nav className="studio-section-nav" aria-label="Portfolio content">
-            {sections.map(({ id, label, Icon }) => (
+            {sections.map(({ id, label, Icon }, index) => (
               <button
                 className={`studio-nav-item${activeSection === id ? " is-active" : ""}`}
                 key={id}
@@ -1435,6 +1456,7 @@ export default function StudioEditor({
               >
                 <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
                 <span>{label}</span>
+                <small>{String(index + 1).padStart(2, "0")}</small>
               </button>
             ))}
           </nav>
@@ -1443,6 +1465,7 @@ export default function StudioEditor({
               <span className="studio-user-dot" />
               <span>
                 <strong>{email}</strong>
+                <small>OWNER ACCESS</small>
               </span>
             </div>
             <button
@@ -1522,6 +1545,7 @@ export default function StudioEditor({
           <section className="studio-content">
             <div className="studio-welcome">
               <div>
+                <p className="studio-eyebrow">YOUR PORTFOLIO, YOUR WORDS</p>
                 <h1>Make it yours<span>.</span></h1>
                 <p>
                   Edit your profile, work, credentials, and contact details.

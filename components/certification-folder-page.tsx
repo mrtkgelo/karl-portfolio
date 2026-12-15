@@ -45,9 +45,10 @@ export default function CertificationFolderPage({
 
           <div className="certification-page-count">
             <span>
-              <strong>{folder.certificates.length}</strong>{" "}
+              <strong>{folder.certificates.length.toString().padStart(2, "0")}</strong>{" "}
               {folder.certificates.length === 1 ? "certificate" : "certificates"}
             </span>
+            <span>FOLDER / {folder.id.toUpperCase()}</span>
           </div>
 
           {folder.certificates.length > 0 ? (

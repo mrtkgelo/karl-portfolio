@@ -20,6 +20,7 @@ async function StudioContent() {
   if (!isSupabaseConfigured()) {
     return (
       <main className="studio-setup">
+        <p className="studio-eyebrow">STUDIO SETUP REQUIRED</p>
         <h1>Connect your content store<span>.</span></h1>
         <p>
           Add your Supabase project URL and anon key to <code>.env.local</code>,

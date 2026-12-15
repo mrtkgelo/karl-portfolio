@@ -51,6 +51,7 @@ export default function ProjectsSection({
         <div className="project-section-inner">
           <header className="project-heading">
             <div>
+              <p className="project-eyebrow">A few things I&apos;ve been building</p>
               <Heading className="project-section-title" id="projects-title">
                 What I&apos;ve Cooked<span>.</span>
               </Heading>
@@ -72,6 +73,7 @@ export default function ProjectsSection({
             </div>
           ) : (
             <div className="project-empty">
+              <span className="project-empty-index">01 — 00</span>
               <p>The next good idea starts here.</p>
               <span>New work is on its way.</span>
             </div>
@@ -87,7 +89,7 @@ export default function ProjectsSection({
               <Link className="project-more-link" href="/projects">
                 {remainingCount > 0
                   ? `View ${remainingCount} more ${remainingCount === 1 ? "project" : "projects"}`
-                  : "View all projects"}
+                  : `View all projects (${projects.length.toString().padStart(2, "0")})`}
                 <ArrowRight size={17} strokeWidth={1.7} aria-hidden="true" />
               </Link>
             </div>
@@ -133,6 +135,10 @@ export default function ProjectsSection({
               transition={{ duration: shouldReduceMotion ? 0 : 0.22 }}
             >
               <div className="project-dialog-topline">
+                <span>
+                  PROJECT {selectedProjectIndex + 1} /{" "}
+                  {projects.length.toString().padStart(2, "0")}
+                </span>
                 <button
                   className="project-dialog-close"
                   type="button"

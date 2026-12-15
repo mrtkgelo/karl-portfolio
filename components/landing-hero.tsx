@@ -87,7 +87,6 @@ export default function LandingHero({ content }: { content: PortfolioContent }) 
   const [loadingStage, setLoadingStage] = useState(0);
   const [isCompact, setIsCompact] = useState(false);
   const [dashboard, setDashboard] = useState<Dashboard>("dev");
-  const [activeSection, setActiveSection] = useState("#experience");
   const theme = useSyncExternalStore(
     subscribeToTheme,
     getThemeSnapshot,
@@ -138,7 +137,11 @@ export default function LandingHero({ content }: { content: PortfolioContent }) 
       savedTheme ??
       (storedTheme === "dark"
         ? "night"
-        : "day");
+        : storedTheme === "light"
+          ? "day"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "night"
+            : "day");
 
     document.documentElement.dataset.theme = initialTheme;
     window.dispatchEvent(new Event(themeChangeEvent));
@@ -147,43 +150,6 @@ export default function LandingHero({ content }: { content: PortfolioContent }) 
   const links = navigation[dashboard].filter(
     (item) => item.href !== "#education" || content.educationStages.length > 0,
   );
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const activeEntry = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort(
-            (a, b) =>
-              Math.abs(
-                a.boundingClientRect.top +
-                  a.boundingClientRect.height / 2 -
-                  window.innerHeight / 2,
-              ) -
-              Math.abs(
-                b.boundingClientRect.top +
-                  b.boundingClientRect.height / 2 -
-                  window.innerHeight / 2,
-              ),
-          )[0];
-
-        if (activeEntry) setActiveSection(`#${activeEntry.target.id}`);
-      },
-      { rootMargin: "-42% 0px -42% 0px" },
-    );
-
-    navigation[dashboard]
-      .filter(
-        (item) =>
-          item.href !== "#education" || content.educationStages.length > 0,
-      )
-      .forEach(({ href }) => {
-        const section = document.querySelector<HTMLElement>(href);
-        if (section) observer.observe(section);
-      });
-
-    return () => observer.disconnect();
-  }, [dashboard, content.educationStages.length]);
 
   const toggleTheme = () => {
     const nextTheme =
@@ -261,12 +227,7 @@ export default function LandingHero({ content }: { content: PortfolioContent }) 
 
             <nav className="desktop-nav" aria-label="Primary navigation">
               {links.map((item) => (
-                <a
-                  aria-current={activeSection === item.href ? "location" : undefined}
-                  className={activeSection === item.href ? "is-active" : undefined}
-                  key={item.label}
-                  href={item.href}
-                >
+                <a key={item.label} href={item.href}>
                   {item.label}
                 </a>
               ))}
@@ -276,12 +237,7 @@ export default function LandingHero({ content }: { content: PortfolioContent }) 
               <summary aria-label="Toggle navigation">Menu</summary>
               <nav className="mobile-nav" aria-label="Mobile navigation">
                 {links.map((item) => (
-                  <a
-                    aria-current={activeSection === item.href ? "location" : undefined}
-                    className={activeSection === item.href ? "is-active" : undefined}
-                    key={item.label}
-                    href={item.href}
-                  >
+                  <a key={item.label} href={item.href}>
                     {item.label}
                   </a>
                 ))}
@@ -303,11 +259,9 @@ export default function LandingHero({ content }: { content: PortfolioContent }) 
                 type="button"
                 aria-label={`Switch to ${isOffline ? "developer" : "Life Offline"} dashboard`}
                 aria-pressed={isOffline}
-                onClick={() => {
-                  const nextDashboard = isOffline ? "dev" : "offline";
-                  setDashboard(nextDashboard);
-                  setActiveSection(navigation[nextDashboard][0].href);
-                }}
+                onClick={() =>
+                  setDashboard(isOffline ? "dev" : "offline")
+                }
               >
                 <span>{isOffline ? "DEV MODE" : "LIFE OFFLINE"}</span>
                 <ArrowRightLeft size={15} strokeWidth={1.7} aria-hidden="true" />

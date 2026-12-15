@@ -185,6 +185,7 @@ export default function ExperienceTimeline({
     <div className="next-section-inner experience-section">
       <header className="experience-heading">
         <div>
+          <p className="experience-eyebrow">Undergraduate experience log</p>
           <Heading className="next-section-title" id="next-section-title">
             Experience
           </Heading>
