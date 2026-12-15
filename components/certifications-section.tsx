@@ -6,6 +6,7 @@ import { ArrowRight, FolderOpen } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import CertificatePreviewDialog from "@/components/certificate-preview-dialog";
+import PixelAmbience from "@/components/pixel-ambience";
 import {
   type Certificate,
 } from "@/data/certifications";
@@ -33,6 +34,7 @@ export default function CertificationsSection({
         id="certification"
         aria-labelledby="certifications-title"
       >
+        <PixelAmbience variant="fish" />
         <div className="certifications-inner">
           <motion.header
             className="certifications-heading"

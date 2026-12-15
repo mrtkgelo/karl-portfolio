@@ -6,6 +6,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import ProjectCard from "@/components/project-card";
+import PixelAmbience from "@/components/pixel-ambience";
 import {
   getProjectTitle,
   type Project,
@@ -48,6 +49,7 @@ export default function ProjectsSection({
         id={isFullPage ? undefined : "projects"}
         aria-labelledby="projects-title"
       >
+        {!isFullPage && <PixelAmbience variant="birds" />}
         <div className="project-section-inner">
           <header className="project-heading">
             <div>

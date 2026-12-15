@@ -22,6 +22,7 @@ import ExperienceTimeline from "@/components/experience-timeline";
 import OfflineEditorCanvas from "@/components/offline-editor-canvas";
 import ProjectsSection from "@/components/projects-section";
 import StackSection from "@/components/stack-section";
+import PixelAmbience from "@/components/pixel-ambience";
 import type { PortfolioContent } from "@/lib/portfolio-content";
 
 type Dashboard = "dev" | "offline";
@@ -274,7 +275,11 @@ export default function LandingHero({ content }: { content: PortfolioContent }) 
             id="home"
             aria-label="Home"
           >
-            {!isOffline && <div className="hero-ambience" aria-hidden="true" />}
+            {!isOffline && (
+              <div className="hero-ambience" aria-hidden="true">
+                <PixelAmbience variant="cloud" />
+              </div>
+            )}
             <AsciiWordmark
               wordmark={isOffline ? "KAIRO.HUES" : "KARL MARTEJA"}
               animateIn={!isLoading}
@@ -286,6 +291,7 @@ export default function LandingHero({ content }: { content: PortfolioContent }) 
             id={firstSection.id}
             aria-labelledby="next-section-title"
           >
+            {!isOffline && <PixelAmbience variant="birds" />}
             {isOffline ? (
               <OfflineEditorCanvas />
             ) : (
@@ -298,6 +304,7 @@ export default function LandingHero({ content }: { content: PortfolioContent }) 
               id="education"
               aria-labelledby="education-title"
             >
+              <PixelAmbience variant="birds" />
               <EducationJourney stages={content.educationStages} />
             </section>
           )}
