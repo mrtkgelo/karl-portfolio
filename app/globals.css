@@ -334,6 +334,11 @@ button {
   --pixel-tail: color-mix(in srgb, var(--green) 58%, transparent);
   --pixel-tooth: color-mix(in srgb, var(--cream) 88%, transparent);
   --pixel-eye: var(--foreground);
+  --pixel-highlight: color-mix(in srgb, var(--cream) 92%, transparent);
+  --pixel-light: color-mix(in srgb, #8ab7cf 82%, transparent);
+  --pixel-blue: color-mix(in srgb, #397da0 78%, transparent);
+  --pixel-orange: color-mix(in srgb, #e67b3c 88%, transparent);
+  --pixel-red: color-mix(in srgb, #b84a45 82%, transparent);
 }
 
 .pixel-sprite {
