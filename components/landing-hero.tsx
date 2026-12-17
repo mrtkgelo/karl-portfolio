@@ -277,7 +277,7 @@ export default function LandingHero({ content }: { content: PortfolioContent }) 
           >
             {!isOffline && (
               <div className="hero-ambience" aria-hidden="true">
-                <PixelAmbience variant="cloud" />
+                <PixelAmbience variant="sky" />
               </div>
             )}
             <AsciiWordmark
@@ -291,7 +291,7 @@ export default function LandingHero({ content }: { content: PortfolioContent }) 
             id={firstSection.id}
             aria-labelledby="next-section-title"
           >
-            {!isOffline && <PixelAmbience variant="birds" />}
+            {!isOffline && <PixelAmbience variant="sky" />}
             {isOffline ? (
               <OfflineEditorCanvas />
             ) : (
@@ -304,7 +304,7 @@ export default function LandingHero({ content }: { content: PortfolioContent }) 
               id="education"
               aria-labelledby="education-title"
             >
-              <PixelAmbience variant="birds" />
+              <PixelAmbience variant="sky" />
               <EducationJourney stages={content.educationStages} />
             </section>
           )}

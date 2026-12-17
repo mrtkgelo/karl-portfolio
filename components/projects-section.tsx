@@ -49,7 +49,7 @@ export default function ProjectsSection({
         id={isFullPage ? undefined : "projects"}
         aria-labelledby="projects-title"
       >
-        {!isFullPage && <PixelAmbience variant="birds" />}
+        <PixelAmbience variant="sky" />
         <div className="project-section-inner">
           <header className="project-heading">
             <div>

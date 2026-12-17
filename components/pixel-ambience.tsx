@@ -1,5 +1,5 @@
-type PixelVariant = "cloud" | "birds" | "fish";
-type PixelArt = PixelVariant | "koi" | "shark";
+type PixelVariant = "cloud" | "birds" | "fish" | "sky";
+type PixelArt = Exclude<PixelVariant, "sky"> | "koi" | "shark";
 
 const sprites: Record<PixelArt, string[]> = {
   cloud: [
@@ -139,10 +139,10 @@ function PixelSprite({ variant }: { variant: PixelArt }) {
   );
 }
 
-export default function PixelAmbience({
+function PixelAmbienceLayer({
   variant,
 }: {
-  variant: PixelVariant;
+  variant: Exclude<PixelVariant, "sky">;
 }) {
   const copies = 6;
 
@@ -171,4 +171,21 @@ export default function PixelAmbience({
       ))}
     </div>
   );
+}
+
+export default function PixelAmbience({
+  variant,
+}: {
+  variant: PixelVariant;
+}) {
+  if (variant === "sky") {
+    return (
+      <>
+        <PixelAmbienceLayer variant="cloud" />
+        <PixelAmbienceLayer variant="birds" />
+      </>
+    );
+  }
+
+  return <PixelAmbienceLayer variant={variant} />;
 }
