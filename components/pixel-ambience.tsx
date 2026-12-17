@@ -1,60 +1,79 @@
 type PixelVariant = "cloud" | "birds" | "fish";
-type PixelArt = PixelVariant | "shark";
+type PixelArt = PixelVariant | "koi" | "shark";
 
 const sprites: Record<PixelArt, string[]> = {
   cloud: [
-    "...............ssss...............",
-    ".............ssssssss.............",
-    "..........ssssssssssssss...........",
-    "........ssssssssssssssssss..........",
-    ".....ssssssssssssssssssssssss.......",
-    "...ssssssssssssssssssssssssssssss....",
+    "................hhmmmm................",
+    "..............hhsssssmmmm.............",
+    "..........lllsssssssssssmmmm..........",
+    "........llsssshhhhssssssssssmm........",
+    ".....lllsssssssssssshhhhsssssssmm.....",
+    "...lllssssssssssssssssssssssssssmmm...",
+    "..llllssssssssssssssssssssssssssssmm..",
+    "...llssssssssssssssssssssssssssssm...",
   ],
   birds: [
-    "........s..............s........",
-    ".......sms............sms.......",
-    "......smssm..........smssm......",
-    ".....sm...sm........sm...sm.....",
-    "....sm.....sm......sm.....sm....",
-    "...sm.......sm....sm.......sm...",
-    "..sm.........sm..sm.........sm..",
-    ".sm...........smm...........sm.",
+    ".........h............h.........",
+    "......hhhshm........hmshhh......",
+    "....hhssssshm......mhsssshh....",
+    "...hssshhssshm....mhsshhsssh...",
+    "..hsmss.....hsm..msh.....ssmsh..",
+    ".dsmss........hmh........ssmsd.",
+    "..wssm.........m.........mssw...",
+    "...mssm......h...h......mssm...",
+    "....hsm................ms.h....",
   ],
   fish: [
-    "................d.................",
-    "...............mmm................",
-    "..............msssm...............",
-    ".........m...msssssm...............",
-    ".....tt..mssssssssssm..............",
-    "...tttttmsssssssssssssm............",
-    "ttttttttmsssssssssssssssssm.........",
-    "ttttttttmsssssddssssssssssssm.......",
-    "ttttttttmssssssssssssssssssseem.....",
-    "ttttttttmssssssswwssssssssssssm.....",
-    "...tttttmsssssssssssssssssssm........",
-    ".....tt..mssssssssssssssm............",
-    ".........m...mssssssm................",
-    "............mmmmmmm..................",
+    "...................m................",
+    "..................moo...............",
+    ".................mooom..............",
+    "..........tt....mssssm..............",
+    ".....tttttttt...msssssm.............",
+    "...tttttttttttmmsssssssm............",
+    "..ttttttttttttmsssoossmmeeem........",
+    ".tttttttttttttmsssssssmwwsm.........",
+    "..ttttttttttttmsssossmssossm........",
+    "...tttttttttttmossssomssssm.........",
+    "......tttttttmssossssmooom..........",
+    "..........tttmsssssssm..............",
+    "............mosssooom...............",
+    ".............mmmmm................",
+  ],
+  koi: [
+    "...................m................",
+    "..................mwm...............",
+    ".................mwwwm..............",
+    "..........tt....moooom..............",
+    ".....tttttttt...moooom..............",
+    "....tttttttttttmsssssm..............",
+    "...tttttttttttmssrssssmeeem.........",
+    "..tttttttttttmsssssoosswwwsm........",
+    "...ttttttttttmsssoossssoossm........",
+    ".....tttttttmssrssssrrrrsssm........",
+    ".......tttttmsssssssssssssm.........",
+    ".........ttmsooosssssooosm..........",
+    "...........msssssssssssm............",
+    "............mmmmmwmmmm..............",
   ],
   shark: [
-    "......................d............................",
-    ".....................mmm...........................",
-    "....................msssm..........................",
-    "...................msssssm.........................",
-    "..............m...msssssssm........................",
-    "........ttt...mssssssssssssm.......................",
-    "...tttttttm..msssssssssssssssm.....................",
-    "tttttttttm.mssssssssssssssssssm....................",
-    "tttttttttmssssssssssssssssssssssmm.................",
-    "tttttttttmssssssssssssssssssssssssssmm.............",
-    "tttttttttmssssssssssssssssssssssssssssssm..........",
-    "tttttttttmssssssssssssddddssssssssssssssseem.......",
-    "tttttttttmsssssssssssssswwssssssssssssssssssm......",
-    "tttttttttmsssssssssssssssssssssssssssssssssssmm....",
-    "....tttttm...msssssssssssssssssssssssm..............",
-    "......tt.....msssssssssssssssssssssm................",
-    "..............mssssssssssm..........................",
-    "...............mmmmmmmm.............................",
+    "..........................d.....................",
+    ".........................ddd....................",
+    ".......................ddbbddd..................",
+    ".....................ddbbbbbbddd................",
+    "..................dddbbbbbbbbbbddd..............",
+    "..............dddbbbbbllllbbbbbbbbddd...........",
+    "........ttt.ddbbbbbbllhhllbbbbbbbbbbddd.........",
+    ".....ttttttdbbbbbbbbbllllbbbbbbbbbbbbbbddd......",
+    "...ttttttttbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbddd...",
+    ".ttttttttttbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbddd.",
+    "tttttttttttbbbbbbbbbbbbllllbbbbbbbbbbbbbbbbbbb.",
+    "ttttttttttbbbbbbbbbblllllddbbbbbbbbeeeebbbbbb.",
+    ".ttttttttbbbbbbbbbbbllddddllbbbbbbbwwwwbbbbb...",
+    "..ttttttbbbbbbbbbbbllllllllbbbbbbbbbbbbbbdd...",
+    "...ttttbbbbbbbbbbbbbbbbbbbbbllllbbbbbbdd......",
+    ".....ttdbbbbbbbbbbbbbbbbbbbllllbbdddd.........",
+    "......ddbbbbbbbbbbbbbbbbbdddddd................",
+    "........dddddddddddddddd.......................",
   ],
 };
 
@@ -68,13 +87,18 @@ function PixelSprite({ variant }: { variant: PixelArt }) {
     t: "var(--pixel-tail)",
     w: "var(--pixel-tooth)",
     e: "var(--pixel-eye)",
+    h: "var(--pixel-highlight)",
+    l: "var(--pixel-light)",
+    b: "var(--pixel-blue)",
+    o: "var(--pixel-orange)",
+    r: "var(--pixel-red)",
   };
   const cells = rows.flatMap((row, y) =>
     [...row].flatMap((pixel, x) =>
       pixel === "." ? [] : [{ pixel, x, y }],
     ),
   );
-  const tail = variant === "fish" || variant === "shark";
+  const tail = variant === "fish" || variant === "koi" || variant === "shark";
 
   return (
     <svg
@@ -134,7 +158,13 @@ export default function PixelAmbience({
         >
           <PixelSprite
             variant={
-              variant === "fish" && index % 2 === 1 ? "shark" : variant
+              variant === "fish"
+                ? index % 3 === 1
+                  ? "shark"
+                  : index % 3 === 2
+                    ? "koi"
+                    : "fish"
+                : variant
             }
           />
         </span>
