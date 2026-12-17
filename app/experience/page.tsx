@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
 import ExperienceTimeline from "@/components/experience-timeline";
+import PixelAmbience from "@/components/pixel-ambience";
 import { getPortfolioContent } from "@/lib/portfolio-content";
 
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ async function ExperienceContent() {
   const content = await getPortfolioContent();
   return (
     <main className="experience-page">
+      <PixelAmbience variant="sky" />
       <div className="experience-page-toolbar">
         <Link
           className="experience-page-close"
